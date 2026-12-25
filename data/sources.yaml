@@ -318,3 +318,7 @@ sources:
   - {id: wisden_permutations, status: unreachable, check: none, accessed: 2026-12-26, publisher: Wisden,
      title: "WTC 2025-27 permutations ahead of Boxing Day Tests (HTTP 403)",
      url: "https://www.wisden.com/series/world-test-championship-2025-27/cricket-news/wtc-2025-27-permutations-what-each-team-needs-reach-final"}
+  # ---- Phase 2: historical Test results for the match model (not used for WTC results) ----
+  - {id: cricsheet_tests_male, status: secondary, check: fetched, accessed: 2026-12-26, publisher: Cricsheet,
+     title: "Men's Test match archive, JSON (ODC-BY 1.0); basis of data/historical/tests.csv",
+     url: "https://cricsheet.org/downloads/tests_male_json.zip"}

@@ -1,4 +1,4 @@
-# WTC Predictor: Phase 1 qualification engine
+# WTC Predictor: qualification engine and probability forecast
 
 A Python engine for the **ICC World Test Championship 2025-27**. It computes the
 standings from verified match results, applies the official ICC scoring,
@@ -8,8 +8,16 @@ and reports which teams qualify for the final (top two) or are still in contenti
 The data snapshot is the table as of **26 December 2026, before the Boxing Day
 Tests**: 54 Tests played and 17 still to play.
 
-Phase 1 does **not** include a frontend, a machine-learning model or a Monte Carlo
-simulation.
+- **Phase 1** (deterministic): standings, ICC rules, scenarios, qualification status.
+- **Phase 2** (probabilistic): a match-outcome model fitted to historical Tests, a
+  Monte Carlo simulation of the rest of the cycle, and an exact probability-weighted
+  cross-check. Results and method: [SIMULATION_REPORT.md](SIMULATION_REPORT.md).
+
+**Pre-Boxing Day forecast (26 Dec 2026):** South Africa 93.6%, New Zealand 55.3%,
+Australia 41.1%, **India 9.9%**, England 0.1%. A 5-0 series win over Australia lifts
+India to 76.0%, 4-0 with a draw to 52.7%, 4-1 to 39.8%. Indian fans should want
+Australia to beat New Zealand at the MCG (+1.7 points) and England to beat South
+Africa at Centurion (+1.8).
 
 ---
 
@@ -59,6 +67,34 @@ Duplicate match ids in a scenario file are rejected rather than silently overwri
 and a hypothetical deduction for a team that already has a recorded ICC penalty in
 that match is rejected unless you explicitly override it (which replaces it).
 
+### Phase 2: probability forecast
+
+```bash
+.venv/Scripts/python -m pip install -e ".[dev]" -c constraints.txt   # adds numpy, scipy
+python -m wtc simulate                     # 100,000 seasons, seed 20261226, ~10 min
+python -m wtc simulate --n 200000 --seed 7 --out results/alt
+python -m pytest tests/test_simulation.py  # model, Monte Carlo and exact cross-checks
+```
+
+`simulate` fits the match model, runs the Monte Carlo simulation for the baseline,
+the five India series scenarios and each Boxing Day result, checks every figure
+against exact probability-weighted enumeration, and writes:
+
+| File | Contents |
+|---|---|
+| `results/forecast_2026-12-26.json` | full forecast: model, backtest, match probabilities, all teams, India scenarios, Boxing Day impacts, convergence and consistency checks. **The pre-Boxing Day forecast; kept unchanged for later comparison.** |
+| `results/simulation-results.json` | headline numbers in the video's schema v1.0.0 (`video/data/simulation-results.json`), with the extra sections under `extras` |
+
+To rebuild the historical data from Cricsheet (optional; the CSV is committed):
+
+```bash
+curl -LO https://cricsheet.org/downloads/tests_male_json.zip
+python -I tools/build_history.py tests_male_json.zip data/historical
+```
+
+The same seed gives exactly the same numbers. A new data snapshot is a new
+`forecast_<date>.json`, so earlier forecasts are never overwritten.
+
 ---
 
 ## Project structure
@@ -70,7 +106,10 @@ data/
   results.yaml     54 completed Tests: result, venue, dates, per-match deductions, sources
   fixtures.yaml    17 remaining Tests: venue, dates, sources
   standings.yaml   published table as of 26 Dec 2026, official checkpoints, source conflicts
+  historical/      tests.csv: Cricsheet Test results 2010-2026 between the nine teams (+ meta)
 scenarios/         example scenario files
+results/           Phase 2 outputs (forecast_<date>.json, simulation-results.json)
+tools/             build_history.py: rebuild data/historical from the Cricsheet archive
 src/wtc/
   yamlio.py        YAML loading that rejects duplicate mapping keys
   models.py        domain types: Team codes, Series, Match, Outcome, Deduction, TeamRecord
@@ -82,6 +121,9 @@ src/wtc/
   data_loader.py   load and cross-validate the YAML data
   report.py        text and JSON output
   cli.py           command-line interface (python -m wtc)
+  model.py         Phase 2 match model (ordered logit), backtest, model selection
+  simulation.py    Monte Carlo + exact probability-weighted enumeration
+  forecast.py      Phase 2 pipeline and JSON export
 tests/             unit tests (synthetic) + tests against the real data
 audit/             independent cross-checks and benchmarks (do not import wtc)
 ```

@@ -1,0 +1,10 @@
+{
+  "source": "https://cricsheet.org/downloads/tests_male_json.zip",
+  "licence": "Open Data Commons Attribution License 1.0 (Cricsheet)",
+  "archive_sha256": "46e365db612a4b54516ed8df3c29727614dc9cf1371622a935f56c88d2100ee5",
+  "first_year": "2010",
+  "matches": 641,
+  "latest_start": "2026-12-17",
+  "filter": "men's Tests between the nine WTC 2025-27 teams",
+  "home_rule": "host board from city/venue table in tools/build_history.py; UAE venues and third-country venues (WTC finals) are neutral (neutral=1, home/away order arbitrary)"
+}

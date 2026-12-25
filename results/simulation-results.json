@@ -1,0 +1,663 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "cycle": "2025-27",
+    "generatedAt": "2026-12-25T22:10:27Z",
+    "dataAsOf": "2026-12-26",
+    "isPlaceholder": false,
+    "repoUrl": "github.com/Prathmesh8280/WTC-Predictor",
+    "methodology": "Ordered-logit model on Cricsheet Tests since 2010; 100,000 Monte Carlo seasons with ICC tie-breaks"
+  },
+  "focusTeam": {
+    "code": "IND",
+    "name": "India"
+  },
+  "standings": [
+    {
+      "rank": 1,
+      "code": "SA",
+      "name": "South Africa",
+      "played": 10,
+      "won": 7,
+      "lost": 3,
+      "drawn": 0,
+      "points": 84,
+      "pointsAvailable": 120,
+      "pct": 70.0
+    },
+    {
+      "rank": 2,
+      "code": "NZ",
+      "name": "New Zealand",
+      "played": 10,
+      "won": 5,
+      "lost": 1,
+      "drawn": 4,
+      "points": 76,
+      "pointsAvailable": 120,
+      "pct": 63.33
+    },
+    {
+      "rank": 3,
+      "code": "AUS",
+      "name": "Australia",
+      "played": 15,
+      "won": 9,
+      "lost": 5,
+      "drawn": 1,
+      "points": 112,
+      "pointsAvailable": 180,
+      "pct": 62.22
+    },
+    {
+      "rank": 4,
+      "code": "IND",
+      "name": "India",
+      "played": 13,
+      "won": 5,
+      "lost": 4,
+      "drawn": 4,
+      "points": 76,
+      "pointsAvailable": 156,
+      "pct": 48.72
+    },
+    {
+      "rank": 5,
+      "code": "ENG",
+      "name": "England",
+      "played": 17,
+      "won": 8,
+      "lost": 8,
+      "drawn": 1,
+      "points": 86,
+      "pointsAvailable": 204,
+      "pct": 42.16
+    },
+    {
+      "rank": 6,
+      "code": "BAN",
+      "name": "Bangladesh",
+      "played": 10,
+      "won": 3,
+      "lost": 5,
+      "drawn": 2,
+      "points": 44,
+      "pointsAvailable": 120,
+      "pct": 36.67
+    },
+    {
+      "rank": 7,
+      "code": "WI",
+      "name": "West Indies",
+      "played": 14,
+      "won": 3,
+      "lost": 8,
+      "drawn": 3,
+      "points": 46,
+      "pointsAvailable": 168,
+      "pct": 27.38
+    },
+    {
+      "rank": 8,
+      "code": "SL",
+      "name": "Sri Lanka",
+      "played": 8,
+      "won": 1,
+      "lost": 3,
+      "drawn": 4,
+      "points": 13,
+      "pointsAvailable": 96,
+      "pct": 13.54
+    },
+    {
+      "rank": 9,
+      "code": "PAK",
+      "name": "Pakistan",
+      "played": 11,
+      "won": 3,
+      "lost": 7,
+      "drawn": 1,
+      "points": 16,
+      "pointsAvailable": 132,
+      "pct": 12.12
+    }
+  ],
+  "remainingFixtures": [
+    {
+      "opponentCode": "AUS",
+      "opponentName": "Australia",
+      "venue": "home",
+      "tests": 5,
+      "window": "21 Jan - 3 Mar 2027"
+    }
+  ],
+  "simulation": {
+    "iterations": 100000,
+    "qualificationProbability": 0.0979,
+    "finishDistribution": [
+      {
+        "rank": 1,
+        "probability": 0.0089
+      },
+      {
+        "rank": 2,
+        "probability": 0.0889
+      },
+      {
+        "rank": 3,
+        "probability": 0.2356
+      },
+      {
+        "rank": 4,
+        "probability": 0.4741
+      },
+      {
+        "rank": 5,
+        "probability": 0.1851
+      },
+      {
+        "rank": 6,
+        "probability": 0.0072
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "5W",
+      "label": "Five wins",
+      "detail": "5-0",
+      "probability": 0.7604
+    },
+    {
+      "id": "4W1D",
+      "label": "Four wins, one draw",
+      "detail": "4-0, 1 draw",
+      "probability": 0.5275
+    },
+    {
+      "id": "4W1L",
+      "label": "Four wins, one loss",
+      "detail": "4-1",
+      "probability": 0.3975
+    },
+    {
+      "id": "3W2D",
+      "label": "Three wins, two draws",
+      "detail": "3-0, 2 draws",
+      "probability": 0.2973
+    },
+    {
+      "id": "3W2L",
+      "label": "Three wins, two losses",
+      "detail": "3-2",
+      "probability": 0.0005
+    }
+  ],
+  "takeaway": "India 10% now; a 5-0 sweep of Australia lifts that to 76%.",
+  "extras": {
+    "seed": 20261226,
+    "qualificationAllTeams": [
+      {
+        "code": "SA",
+        "name": "South Africa",
+        "probability": 0.936,
+        "monteCarlo": 0.9354
+      },
+      {
+        "code": "NZ",
+        "name": "New Zealand",
+        "probability": 0.553,
+        "monteCarlo": 0.5542
+      },
+      {
+        "code": "AUS",
+        "name": "Australia",
+        "probability": 0.4111,
+        "monteCarlo": 0.4117
+      },
+      {
+        "code": "IND",
+        "name": "India",
+        "probability": 0.0989,
+        "monteCarlo": 0.0979
+      },
+      {
+        "code": "ENG",
+        "name": "England",
+        "probability": 0.0009,
+        "monteCarlo": 0.0008
+      },
+      {
+        "code": "BAN",
+        "name": "Bangladesh",
+        "probability": 0.0,
+        "monteCarlo": 0.0
+      },
+      {
+        "code": "PAK",
+        "name": "Pakistan",
+        "probability": 0.0,
+        "monteCarlo": 0.0
+      },
+      {
+        "code": "SL",
+        "name": "Sri Lanka",
+        "probability": 0.0,
+        "monteCarlo": 0.0
+      },
+      {
+        "code": "WI",
+        "name": "West Indies",
+        "probability": 0.0,
+        "monteCarlo": 0.0
+      }
+    ],
+    "matchProbabilities": [
+      {
+        "matchId": "AUS-NZ-T3",
+        "home": "AUS",
+        "away": "NZ",
+        "venue": "MCG, Melbourne",
+        "start": "2026-12-26",
+        "end": "2026-12-30",
+        "dateConfirmed": true,
+        "pHomeWin": 0.5948,
+        "pAwayWin": 0.2508,
+        "pDraw": 0.1543
+      },
+      {
+        "matchId": "SA-ENG-T2",
+        "home": "SA",
+        "away": "ENG",
+        "venue": "SuperSport Park, Centurion",
+        "start": "2026-12-26",
+        "end": "2026-12-30",
+        "dateConfirmed": true,
+        "pHomeWin": 0.5772,
+        "pAwayWin": 0.2648,
+        "pDraw": 0.1581
+      },
+      {
+        "matchId": "SA-ENG-T3",
+        "home": "SA",
+        "away": "ENG",
+        "venue": "Newlands, Cape Town",
+        "start": "2027-01-03",
+        "end": "2027-01-07",
+        "dateConfirmed": true,
+        "pHomeWin": 0.5772,
+        "pAwayWin": 0.2648,
+        "pDraw": 0.1581
+      },
+      {
+        "matchId": "AUS-NZ-T4",
+        "home": "AUS",
+        "away": "NZ",
+        "venue": "SCG, Sydney",
+        "start": "2027-01-04",
+        "end": "2027-01-08",
+        "dateConfirmed": true,
+        "pHomeWin": 0.5948,
+        "pAwayWin": 0.2508,
+        "pDraw": 0.1543
+      },
+      {
+        "matchId": "IND-AUS-T1",
+        "home": "IND",
+        "away": "AUS",
+        "venue": "VCA Stadium, Nagpur",
+        "start": "2027-01-21",
+        "end": "2027-01-25",
+        "dateConfirmed": true,
+        "pHomeWin": 0.4864,
+        "pAwayWin": 0.3417,
+        "pDraw": 0.1719
+      },
+      {
+        "matchId": "IND-AUS-T2",
+        "home": "IND",
+        "away": "AUS",
+        "venue": "MA Chidambaram Stadium, Chennai",
+        "start": "2027-01-29",
+        "end": "2027-02-02",
+        "dateConfirmed": true,
+        "pHomeWin": 0.4864,
+        "pAwayWin": 0.3417,
+        "pDraw": 0.1719
+      },
+      {
+        "matchId": "NZ-SL-T1",
+        "home": "NZ",
+        "away": "SL",
+        "venue": "Bay Oval, Mount Maunganui",
+        "start": "2027-02-04",
+        "end": "2027-02-08",
+        "dateConfirmed": true,
+        "pHomeWin": 0.6991,
+        "pAwayWin": 0.1746,
+        "pDraw": 0.1263
+      },
+      {
+        "matchId": "IND-AUS-T3",
+        "home": "IND",
+        "away": "AUS",
+        "venue": "Barsapara Cricket Stadium, Guwahati",
+        "start": "2027-02-11",
+        "end": "2027-02-15",
+        "dateConfirmed": true,
+        "pHomeWin": 0.4864,
+        "pAwayWin": 0.3417,
+        "pDraw": 0.1719
+      },
+      {
+        "matchId": "NZ-SL-T2",
+        "home": "NZ",
+        "away": "SL",
+        "venue": "Seddon Park, Hamilton",
+        "start": "2027-02-12",
+        "end": "2027-02-16",
+        "dateConfirmed": true,
+        "pHomeWin": 0.6991,
+        "pAwayWin": 0.1746,
+        "pDraw": 0.1263
+      },
+      {
+        "matchId": "BAN-ENG-T1",
+        "home": "BAN",
+        "away": "ENG",
+        "venue": "Shere Bangla National Stadium, Mirpur",
+        "start": "2027-02-14",
+        "end": "2027-02-18",
+        "dateConfirmed": true,
+        "pHomeWin": 0.2274,
+        "pAwayWin": 0.6255,
+        "pDraw": 0.1471
+      },
+      {
+        "matchId": "IND-AUS-T4",
+        "home": "IND",
+        "away": "AUS",
+        "venue": "JSCA International Stadium Complex, Ranchi",
+        "start": "2027-02-19",
+        "end": "2027-02-23",
+        "dateConfirmed": true,
+        "pHomeWin": 0.4864,
+        "pAwayWin": 0.3417,
+        "pDraw": 0.1719
+      },
+      {
+        "matchId": "BAN-ENG-T2",
+        "home": "BAN",
+        "away": "ENG",
+        "venue": "Sylhet International Cricket Stadium",
+        "start": "2027-02-22",
+        "end": "2027-02-26",
+        "dateConfirmed": true,
+        "pHomeWin": 0.2274,
+        "pAwayWin": 0.6255,
+        "pDraw": 0.1471
+      },
+      {
+        "matchId": "IND-AUS-T5",
+        "home": "IND",
+        "away": "AUS",
+        "venue": "Narendra Modi Stadium, Ahmedabad",
+        "start": "2027-02-27",
+        "end": "2027-03-03",
+        "dateConfirmed": true,
+        "pHomeWin": 0.4864,
+        "pAwayWin": 0.3417,
+        "pDraw": 0.1719
+      },
+      {
+        "matchId": "PAK-NZ-T1",
+        "home": "PAK",
+        "away": "NZ",
+        "venue": "TBC",
+        "start": null,
+        "end": null,
+        "dateConfirmed": false,
+        "pHomeWin": 0.331,
+        "pAwayWin": 0.4984,
+        "pDraw": 0.1706
+      },
+      {
+        "matchId": "PAK-NZ-T2",
+        "home": "PAK",
+        "away": "NZ",
+        "venue": "TBC",
+        "start": null,
+        "end": null,
+        "dateConfirmed": false,
+        "pHomeWin": 0.331,
+        "pAwayWin": 0.4984,
+        "pDraw": 0.1706
+      },
+      {
+        "matchId": "SL-SA-T1",
+        "home": "SL",
+        "away": "SA",
+        "venue": "Galle International Stadium",
+        "start": "2027-03-03",
+        "end": "2027-03-07",
+        "dateConfirmed": true,
+        "pHomeWin": 0.2843,
+        "pAwayWin": 0.5531,
+        "pDraw": 0.1626
+      },
+      {
+        "matchId": "SL-SA-T2",
+        "home": "SL",
+        "away": "SA",
+        "venue": "Pallekele International Cricket Stadium, Kandy",
+        "start": "2027-03-11",
+        "end": "2027-03-15",
+        "dateConfirmed": true,
+        "pHomeWin": 0.2843,
+        "pAwayWin": 0.5531,
+        "pDraw": 0.1626
+      }
+    ],
+    "boxingDay": {
+      "matches": [
+        {
+          "matchId": "AUS-NZ-T3",
+          "title": "Australia v New Zealand, MCG",
+          "outcomes": [
+            {
+              "result": "AUS",
+              "label": "Australia win",
+              "modelProbability": 0.5948,
+              "india": 0.11559,
+              "indiaMonteCarlo": 0.11645,
+              "impactPP": 1.67,
+              "allTeams": {
+                "AUS": 0.536347,
+                "BAN": 0.0,
+                "ENG": 0.000934,
+                "IND": 0.11559,
+                "NZ": 0.413713,
+                "PAK": 0.0,
+                "SA": 0.933417,
+                "SL": 0.0,
+                "WI": 0.0
+              }
+            },
+            {
+              "result": "NZ",
+              "label": "New Zealand win",
+              "modelProbability": 0.2508,
+              "india": 0.059602,
+              "indiaMonteCarlo": 0.06005,
+              "impactPP": -3.93,
+              "allTeams": {
+                "AUS": 0.159625,
+                "BAN": 0.0,
+                "ENG": 0.000909,
+                "IND": 0.059602,
+                "NZ": 0.842648,
+                "PAK": 0.0,
+                "SA": 0.937217,
+                "SL": 0.0,
+                "WI": 0.0
+              }
+            },
+            {
+              "result": "draw",
+              "label": "Draw",
+              "modelProbability": 0.1543,
+              "india": 0.098314,
+              "indiaMonteCarlo": 0.09907,
+              "impactPP": -0.06,
+              "allTeams": {
+                "AUS": 0.337424,
+                "BAN": 0.0,
+                "ENG": 0.001025,
+                "IND": 0.098314,
+                "NZ": 0.619216,
+                "PAK": 0.0,
+                "SA": 0.94402,
+                "SL": 0.0,
+                "WI": 0.0
+              }
+            }
+          ],
+          "bestForIndia": "AUS"
+        },
+        {
+          "matchId": "SA-ENG-T2",
+          "title": "South Africa v England, Centurion",
+          "outcomes": [
+            {
+              "result": "SA",
+              "label": "South Africa win",
+              "modelProbability": 0.5772,
+              "india": 0.090172,
+              "indiaMonteCarlo": 0.09151,
+              "impactPP": -0.87,
+              "allTeams": {
+                "AUS": 0.39227,
+                "BAN": 0.0,
+                "ENG": 0.0,
+                "IND": 0.090172,
+                "NZ": 0.53615,
+                "PAK": 0.0,
+                "SA": 0.981408,
+                "SL": 0.0,
+                "WI": 0.0
+              }
+            },
+            {
+              "result": "ENG",
+              "label": "England win",
+              "modelProbability": 0.2648,
+              "india": 0.116707,
+              "indiaMonteCarlo": 0.11772,
+              "impactPP": 1.78,
+              "allTeams": {
+                "AUS": 0.447034,
+                "BAN": 0.0,
+                "ENG": 0.003556,
+                "IND": 0.116707,
+                "NZ": 0.586503,
+                "PAK": 0.0,
+                "SA": 0.846199,
+                "SL": 0.0,
+                "WI": 0.0
+              }
+            },
+            {
+              "result": "draw",
+              "label": "Draw",
+              "modelProbability": 0.1581,
+              "india": 0.100809,
+              "indiaMonteCarlo": 0.10173,
+              "impactPP": 0.19,
+              "allTeams": {
+                "AUS": 0.419952,
+                "BAN": 0.0,
+                "ENG": 0.0,
+                "IND": 0.100809,
+                "NZ": 0.558589,
+                "PAK": 0.0,
+                "SA": 0.920649,
+                "SL": 0.0,
+                "WI": 0.0
+              }
+            }
+          ],
+          "bestForIndia": "ENG"
+        }
+      ],
+      "joint": [
+        {
+          "AUS-NZ-T3": "AUS",
+          "SA-ENG-T2": "ENG",
+          "india": 0.130097,
+          "impactPP": 3.12
+        },
+        {
+          "AUS-NZ-T3": "AUS",
+          "SA-ENG-T2": "draw",
+          "india": 0.117033,
+          "impactPP": 1.82
+        },
+        {
+          "AUS-NZ-T3": "draw",
+          "SA-ENG-T2": "ENG",
+          "india": 0.115291,
+          "impactPP": 1.64
+        },
+        {
+          "AUS-NZ-T3": "AUS",
+          "SA-ENG-T2": "SA",
+          "india": 0.108539,
+          "impactPP": 0.97
+        },
+        {
+          "AUS-NZ-T3": "draw",
+          "SA-ENG-T2": "draw",
+          "india": 0.100024,
+          "impactPP": 0.11
+        },
+        {
+          "AUS-NZ-T3": "draw",
+          "SA-ENG-T2": "SA",
+          "india": 0.090058,
+          "impactPP": -0.88
+        },
+        {
+          "AUS-NZ-T3": "NZ",
+          "SA-ENG-T2": "ENG",
+          "india": 0.085827,
+          "impactPP": -1.31
+        },
+        {
+          "AUS-NZ-T3": "NZ",
+          "SA-ENG-T2": "draw",
+          "india": 0.062821,
+          "impactPP": -3.61
+        },
+        {
+          "AUS-NZ-T3": "NZ",
+          "SA-ENG-T2": "SA",
+          "india": 0.046691,
+          "impactPP": -5.22
+        }
+      ]
+    },
+    "boxingDayBestForIndia": {
+      "AUS-NZ-T3": "AUS",
+      "SA-ENG-T2": "ENG"
+    },
+    "assumptions": [
+      "Standings and recorded penalties as of 26 Dec 2026, before the Boxing Day Tests.",
+      "No further over-rate penalties in any remaining Test.",
+      "Results of different Tests are independent given the model probabilities.",
+      "Ties (about 1 in 1,000 Tests) and abandonments are not simulated.",
+      "Pakistan v New Zealand is modelled as a Pakistan home series (venue TBC).",
+      "Team strength is fixed at its 26 Dec 2026 estimate for the rest of the cycle.",
+      "A tie that survives series wins and away PCT needs ICC Test rankings at the end of the window; such seasons are counted as unresolved, not assigned."
+    ]
+  }
+}

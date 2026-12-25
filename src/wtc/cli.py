@@ -53,6 +53,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         sp.add_argument("--json", action="store_true")
     sub.add_parser("fixtures")
+    sim = sub.add_parser("simulate", help="Phase 2 probability forecast and JSON export")
+    sim.add_argument("--n", type=int, default=100_000, help="Monte Carlo seasons (default 100,000)")
+    sim.add_argument("--seed", type=int, default=20261226)
+    sim.add_argument("--out", default="results", help="output directory (default results/)")
+    sim.add_argument("--repo-url", default="github.com/Prathmesh8280/WTC-Predictor")
 
     a = p.parse_args(argv)
     try:
@@ -63,6 +68,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "fixtures":
         print(render_fixtures(ds.fixtures))
+        return 0
+
+    if a.cmd == "simulate":
+        from .forecast import default_history, run, write  # needs numpy/scipy
+
+        hist = (Path(a.data) / "historical" / "tests.csv") if a.data else default_history()
+        full = run(ds, hist, n=a.n, seed=a.seed)
+        for path in write(full, Path(a.out), a.repo_url):
+            print(f"wrote {path}")
         return 0
 
     matches = ds.matches

@@ -1,0 +1,642 @@
+cricsheet_id,start,end,home,away,neutral,result,venue,city
+387572,2010-01-03,2010-01-07,SA,ENG,0,draw,"Newlands, Cape Town",Cape Town
+406200,2010-01-03,2010-01-06,AUS,PAK,0,AUS,Sydney Cricket Ground,
+387573,2010-01-14,2010-01-17,SA,ENG,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+406201,2010-01-14,2010-01-18,AUS,PAK,0,AUS,"Bellerive Oval, Hobart",Hobart
+434256,2010-01-17,2010-01-21,BAN,IND,0,IND,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+434257,2010-01-24,2010-01-27,BAN,IND,0,IND,"Shere Bangla National Stadium, Mirpur",Mirpur
+441825,2010-02-06,2010-02-09,IND,SA,0,SA,"Vidarbha Cricket Association Stadium, Jamtha, Nagpur",Nagpur
+441826,2010-02-14,2010-02-18,IND,SA,0,IND,"Eden Gardens, Kolkata",Kolkata
+423786,2010-02-15,2010-02-19,NZ,BAN,0,NZ,"Seddon Park, Hamilton",Hamilton
+426423,2010-03-12,2010-03-16,BAN,ENG,0,ENG,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+423789,2010-03-19,2010-03-23,NZ,AUS,0,AUS,"Basin Reserve, Wellington",Wellington
+426424,2010-03-20,2010-03-24,BAN,ENG,0,ENG,"Shere Bangla National Stadium, Mirpur",Mirpur
+423790,2010-03-27,2010-03-31,NZ,AUS,0,AUS,"Seddon Park, Hamilton",Hamilton
+426401,2010-05-27,2010-05-31,ENG,BAN,0,ENG,Lord's,London
+426402,2010-06-04,2010-06-06,ENG,BAN,0,ENG,Old Trafford,Manchester
+439152,2010-06-10,2010-06-13,WI,SA,0,SA,"Queen's Park Oval, Port of Spain, Trinidad",Trinidad
+439153,2010-06-18,2010-06-22,WI,SA,0,draw,"Warner Park, St Kitts",St Kitts
+439154,2010-06-26,2010-06-29,WI,SA,0,SA,Kensington Oval,Barbados
+426394,2010-07-13,2010-07-16,AUS,PAK,1,AUS,Lord's,London
+456669,2010-07-18,2010-07-22,SL,IND,0,SL,Galle International Stadium,
+426395,2010-07-21,2010-07-24,AUS,PAK,1,PAK,Headingley,Leeds
+456670,2010-07-26,2010-07-30,SL,IND,0,draw,Sinhalese Sports Club Ground,Colombo
+426413,2010-07-29,2010-08-01,ENG,PAK,0,ENG,Trent Bridge,Nottingham
+456671,2010-08-03,2010-08-07,SL,IND,0,IND,"P Saravanamuttu Stadium, Colombo",Colombo
+426414,2010-08-06,2010-08-09,ENG,PAK,0,ENG,Edgbaston,Birmingham
+426415,2010-08-18,2010-08-21,ENG,PAK,0,PAK,The Oval,London
+426416,2010-08-26,2010-08-29,ENG,PAK,0,ENG,Lord's,London
+464526,2010-10-01,2010-10-05,IND,AUS,0,IND,"Punjab Cricket Association Stadium, Mohali, Chandigarh",Chandigarh
+464527,2010-10-09,2010-10-13,IND,AUS,0,IND,"M Chinnaswamy Stadium, Bangalore",Bangalore
+464531,2010-11-04,2010-11-08,IND,NZ,0,draw,"Sardar Patel Stadium, Motera, Ahmedabad",Ahmedabad
+461571,2010-11-12,2010-11-16,PAK,SA,1,draw,Dubai International Cricket Stadium,
+464532,2010-11-12,2010-11-16,IND,NZ,0,draw,"Rajiv Gandhi International Stadium, Uppal",Hyderabad
+464987,2010-11-15,2010-11-19,SL,WI,0,draw,Galle International Stadium,
+461572,2010-11-20,2010-11-24,PAK,SA,1,draw,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+464533,2010-11-20,2010-11-23,IND,NZ,0,IND,"Vidarbha Cricket Association Stadium, Jamtha, Nagpur",Nagpur
+464988,2010-11-23,2010-11-27,SL,WI,0,draw,"R Premadasa Stadium, Colombo",Colombo
+428749,2010-11-25,2010-11-29,AUS,ENG,0,draw,Brisbane Cricket Ground,Brisbane
+464989,2010-12-01,2010-12-05,SL,WI,0,draw,Pallekele International Cricket Stadium,
+428750,2010-12-03,2010-12-07,AUS,ENG,0,ENG,Adelaide Oval,
+428751,2010-12-16,2010-12-19,AUS,ENG,0,AUS,"WACA, Perth",Perth
+463146,2010-12-16,2010-12-20,SA,IND,0,SA,"SuperSport Park, Centurion",Centurion
+428752,2010-12-26,2010-12-29,AUS,ENG,0,ENG,Melbourne Cricket Ground,
+463147,2010-12-26,2010-12-29,SA,IND,0,IND,"Kingsmead, Durban",Durban
+463148,2011-01-02,2011-01-06,SA,IND,0,draw,"Newlands, Cape Town",Cape Town
+428753,2011-01-03,2011-01-07,AUS,ENG,0,ENG,Sydney Cricket Ground,
+473921,2011-01-07,2011-01-09,NZ,PAK,0,PAK,"Seddon Park, Hamilton",Hamilton
+473922,2011-01-15,2011-01-19,NZ,PAK,0,draw,"Basin Reserve, Wellington",Wellington
+489218,2011-05-12,2011-05-15,WI,PAK,0,WI,"Providence Stadium, Guyana",Guyana
+489219,2011-05-20,2011-05-24,WI,PAK,0,PAK,"Warner Park, St Kitts",St Kitts
+474463,2011-05-26,2011-05-30,ENG,SL,0,ENG,"Sophia Gardens, Cardiff",Cardiff
+474464,2011-06-03,2011-06-07,ENG,SL,0,draw,Lord's,London
+474465,2011-06-16,2011-06-20,ENG,SL,0,draw,"The Rose Bowl, Southampton",Southampton
+489226,2011-06-20,2011-06-23,WI,IND,0,IND,Sabina Park,Jamaica
+489227,2011-06-28,2011-07-02,WI,IND,0,draw,Kensington Oval,Barbados
+489228,2011-07-06,2011-07-10,WI,IND,0,draw,"Windsor Park, Roseau",Dominica
+474472,2011-07-21,2011-07-25,ENG,IND,0,ENG,Lord's,London
+474473,2011-07-29,2011-08-01,ENG,IND,0,ENG,Trent Bridge,Nottingham
+474474,2011-08-10,2011-08-13,ENG,IND,0,ENG,Edgbaston,Birmingham
+474475,2011-08-18,2011-08-22,ENG,IND,0,ENG,The Oval,London
+516212,2011-08-31,2011-09-03,SL,AUS,0,AUS,Galle International Stadium,
+516213,2011-09-08,2011-09-12,SL,AUS,0,draw,Pallekele International Cricket Stadium,
+516214,2011-09-16,2011-09-20,SL,AUS,0,draw,Sinhalese Sports Club Ground,Colombo
+530424,2011-10-18,2011-10-22,PAK,SL,1,draw,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+531986,2011-10-21,2011-10-25,BAN,WI,0,draw,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+530425,2011-10-26,2011-10-29,PAK,SL,1,PAK,Dubai International Cricket Stadium,
+531987,2011-10-29,2011-11-02,BAN,WI,0,WI,"Shere Bangla National Stadium, Mirpur",Mirpur
+530426,2011-11-03,2011-11-07,PAK,SL,1,draw,Sharjah Cricket Stadium,
+535997,2011-11-06,2011-11-09,IND,WI,0,IND,"Feroz Shah Kotla, Delhi",Delhi
+514029,2011-11-09,2011-11-11,SA,AUS,0,SA,"Newlands, Cape Town",Cape Town
+535998,2011-11-14,2011-11-17,IND,WI,0,IND,"Eden Gardens, Kolkata",Kolkata
+514030,2011-11-17,2011-11-21,SA,AUS,0,AUS,"Wanderers Stadium, Johannesburg",Johannesburg
+535999,2011-11-22,2011-11-26,IND,WI,0,draw,"Wankhede Stadium, Mumbai",Mumbai
+518947,2011-12-01,2011-12-04,AUS,NZ,0,AUS,Brisbane Cricket Ground,Brisbane
+518948,2011-12-09,2011-12-12,AUS,NZ,0,NZ,"Bellerive Oval, Hobart",Hobart
+538072,2011-12-09,2011-12-12,BAN,PAK,0,PAK,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+514032,2011-12-15,2011-12-17,SA,SL,0,SA,"SuperSport Park, Centurion",Centurion
+538073,2011-12-17,2011-12-21,BAN,PAK,0,PAK,"Shere Bangla National Stadium, Mirpur",Mirpur
+514033,2011-12-26,2011-12-29,SA,SL,0,SL,"Kingsmead, Durban",Durban
+518950,2011-12-26,2011-12-29,AUS,IND,0,AUS,Melbourne Cricket Ground,
+514034,2012-01-03,2012-01-06,SA,SL,0,SA,"Newlands, Cape Town",Cape Town
+518951,2012-01-03,2012-01-06,AUS,IND,0,AUS,Sydney Cricket Ground,
+518952,2012-01-13,2012-01-15,AUS,IND,0,AUS,"WACA, Perth",Perth
+531628,2012-01-17,2012-01-19,ENG,PAK,1,PAK,Dubai International Cricket Stadium,
+518953,2012-01-24,2012-01-28,AUS,IND,0,AUS,Adelaide Oval,
+531629,2012-01-25,2012-01-28,ENG,PAK,1,PAK,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+531630,2012-02-03,2012-02-06,ENG,PAK,1,PAK,Dubai International Cricket Stadium,
+520603,2012-03-07,2012-03-11,NZ,SA,0,draw,"University Oval, Dunedin",Dunedin
+520604,2012-03-15,2012-03-17,NZ,SA,0,SA,"Seddon Park, Hamilton",Hamilton
+520605,2012-03-23,2012-03-27,NZ,SA,0,draw,"Basin Reserve, Wellington",Wellington
+521225,2012-03-26,2012-03-29,SL,ENG,0,SL,Galle International Stadium,
+521226,2012-04-03,2012-04-07,SL,ENG,0,ENG,"P Saravanamuttu Stadium, Colombo",Colombo
+540176,2012-04-07,2012-04-11,WI,AUS,0,AUS,Kensington Oval,Barbados
+540177,2012-04-15,2012-04-19,WI,AUS,0,draw,"Queen's Park Oval, Port of Spain, Trinidad",Trinidad
+540178,2012-04-23,2012-04-27,WI,AUS,0,AUS,"Windsor Park, Roseau",Dominica
+534205,2012-05-17,2012-05-21,ENG,WI,0,ENG,Lord's,London
+534206,2012-05-25,2012-05-28,ENG,WI,0,ENG,Trent Bridge,Nottingham
+534207,2012-06-07,2012-06-11,ENG,WI,0,draw,Edgbaston,Birmingham
+562444,2012-06-22,2012-06-25,SL,PAK,0,SL,Galle International Stadium,
+562445,2012-06-30,2012-07-04,SL,PAK,0,draw,Sinhalese Sports Club Ground,Colombo
+562446,2012-07-08,2012-07-12,SL,PAK,0,draw,Pallekele International Cricket Stadium,
+534225,2012-07-19,2012-07-23,ENG,SA,0,SA,The Oval,London
+560929,2012-07-25,2012-07-29,WI,NZ,0,WI,"Sir Vivian Richards Stadium, North Sound, Antigua",Antigua
+534226,2012-08-02,2012-08-06,ENG,SA,0,draw,Headingley,Leeds
+560930,2012-08-02,2012-08-05,WI,NZ,0,WI,Sabina Park,Jamaica
+534227,2012-08-16,2012-08-20,ENG,SA,0,SA,Lord's,London
+565817,2012-08-23,2012-08-26,IND,NZ,0,IND,"Rajiv Gandhi International Stadium, Uppal",Hyderabad
+565818,2012-08-31,2012-09-03,IND,NZ,0,IND,"M Chinnaswamy Stadium, Bangalore",Bangalore
+573007,2012-11-09,2012-11-13,AUS,SA,0,draw,Brisbane Cricket Ground,Brisbane
+587469,2012-11-13,2012-11-17,BAN,WI,0,WI,"Shere Bangla National Stadium, Mirpur",Mirpur
+565806,2012-11-15,2012-11-19,IND,ENG,0,IND,"Sardar Patel Stadium, Motera, Ahmedabad",Ahmedabad
+582192,2012-11-17,2012-11-19,SL,NZ,0,SL,Galle International Stadium,
+587470,2012-11-21,2012-11-25,BAN,WI,0,WI,"Sheikh Abu Naser Stadium, Khulna",Khulna
+573008,2012-11-22,2012-11-26,AUS,SA,0,draw,Adelaide Oval,
+565807,2012-11-23,2012-11-26,IND,ENG,0,ENG,"Wankhede Stadium, Mumbai",Mumbai
+582193,2012-11-25,2012-11-29,SL,NZ,0,NZ,"P Saravanamuttu Stadium, Colombo",Colombo
+573009,2012-11-30,2012-12-03,AUS,SA,0,SA,"WACA, Perth",Perth
+565808,2012-12-05,2012-12-09,IND,ENG,0,ENG,"Eden Gardens, Kolkata",Kolkata
+565809,2012-12-13,2012-12-17,IND,ENG,0,draw,"Vidarbha Cricket Association Stadium, Jamtha, Nagpur",Nagpur
+573011,2012-12-14,2012-12-18,AUS,SL,0,AUS,"Bellerive Oval, Hobart",Hobart
+573012,2012-12-26,2012-12-28,AUS,SL,0,AUS,Melbourne Cricket Ground,
+567356,2013-01-02,2013-01-04,SA,NZ,0,SA,"Newlands, Cape Town",Cape Town
+573013,2013-01-03,2013-01-06,AUS,SL,0,AUS,Sydney Cricket Ground,
+567357,2013-01-11,2013-01-14,SA,NZ,0,SA,"St George's Park, Port Elizabeth",Port Elizabeth
+567363,2013-02-01,2013-02-04,SA,PAK,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+567364,2013-02-14,2013-02-17,SA,PAK,0,SA,"Newlands, Cape Town",Cape Town
+567365,2013-02-22,2013-02-24,SA,PAK,0,SA,"SuperSport Park, Centurion",Centurion
+598812,2013-02-22,2013-02-26,IND,AUS,0,IND,MA Chidambaram Stadium,Chennai
+598813,2013-03-02,2013-03-05,IND,AUS,0,IND,"Rajiv Gandhi International Stadium, Uppal",Hyderabad
+569243,2013-03-06,2013-03-10,NZ,ENG,0,draw,"University Oval, Dunedin",Dunedin
+602472,2013-03-08,2013-03-12,SL,BAN,0,draw,Galle International Stadium,
+569244,2013-03-14,2013-03-18,NZ,ENG,0,draw,"Basin Reserve, Wellington",Wellington
+598814,2013-03-14,2013-03-18,IND,AUS,0,IND,"Punjab Cricket Association Stadium, Mohali, Chandigarh",Chandigarh
+602473,2013-03-16,2013-03-19,SL,BAN,0,SL,"R Premadasa Stadium, Colombo",Colombo
+569245,2013-03-22,2013-03-26,NZ,ENG,0,draw,"Eden Park, Auckland",Auckland
+598815,2013-03-22,2013-03-24,IND,AUS,0,IND,"Feroz Shah Kotla, Delhi",Delhi
+566921,2013-05-16,2013-05-19,ENG,NZ,0,ENG,Lord's,London
+566922,2013-05-24,2013-05-28,ENG,NZ,0,ENG,Headingley,Leeds
+566932,2013-07-10,2013-07-14,ENG,AUS,0,ENG,Trent Bridge,Nottingham
+566933,2013-07-18,2013-07-21,ENG,AUS,0,ENG,Lord's,London
+566934,2013-08-01,2013-08-05,ENG,AUS,0,draw,Old Trafford,Manchester
+566935,2013-08-09,2013-08-12,ENG,AUS,0,ENG,"Riverside Ground, Chester-le-Street",Chester-le-Street
+566936,2013-08-21,2013-08-25,ENG,AUS,0,draw,The Oval,London
+668949,2013-10-09,2013-10-13,BAN,NZ,0,draw,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+649087,2013-10-14,2013-10-17,PAK,SA,1,PAK,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+668951,2013-10-21,2013-10-25,BAN,NZ,0,draw,"Shere Bangla National Stadium, Mirpur",Mirpur
+649089,2013-10-23,2013-10-26,PAK,SA,1,SA,Dubai International Cricket Stadium,
+676525,2013-11-06,2013-11-08,IND,WI,0,IND,"Eden Gardens, Kolkata",Kolkata
+676527,2013-11-14,2013-11-16,IND,WI,0,IND,"Wankhede Stadium, Mumbai",Mumbai
+592397,2013-11-21,2013-11-24,AUS,ENG,0,AUS,Brisbane Cricket Ground,Brisbane
+661679,2013-12-03,2013-12-07,NZ,WI,0,draw,"University Oval, Dunedin",Dunedin
+592398,2013-12-05,2013-12-09,AUS,ENG,0,AUS,Adelaide Oval,
+661681,2013-12-11,2013-12-13,NZ,WI,0,NZ,"Basin Reserve, Wellington",Wellington
+592399,2013-12-13,2013-12-17,AUS,ENG,0,AUS,"WACA, Perth",Perth
+648665,2013-12-18,2013-12-22,SA,IND,0,draw,"Wanderers Stadium, Johannesburg",Johannesburg
+661683,2013-12-19,2013-12-22,NZ,WI,0,NZ,"Seddon Park, Hamilton",Hamilton
+592400,2013-12-26,2013-12-29,AUS,ENG,0,AUS,Melbourne Cricket Ground,
+648667,2013-12-26,2013-12-30,SA,IND,0,SA,"Kingsmead, Durban",Durban
+657647,2013-12-31,2014-01-04,PAK,SL,1,draw,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+592401,2014-01-03,2014-01-05,AUS,ENG,0,AUS,Sydney Cricket Ground,
+657649,2014-01-08,2014-01-12,PAK,SL,1,SL,Dubai International Cricket Stadium,
+657651,2014-01-16,2014-01-20,PAK,SL,1,PAK,Sharjah Cricket Stadium,
+690347,2014-01-27,2014-01-30,BAN,SL,0,SL,"Shere Bangla National Stadium, Mirpur",Mirpur
+690349,2014-02-04,2014-02-08,BAN,SL,0,draw,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+667651,2014-02-06,2014-02-09,NZ,IND,0,NZ,"Eden Park, Auckland",Auckland
+648673,2014-02-12,2014-02-15,SA,AUS,0,AUS,"SuperSport Park, Centurion",Centurion
+667653,2014-02-14,2014-02-18,NZ,IND,0,draw,"Basin Reserve, Wellington",Wellington
+648675,2014-02-20,2014-02-23,SA,AUS,0,SA,"St George's Park, Port Elizabeth",Port Elizabeth
+648677,2014-03-01,2014-03-05,SA,AUS,0,AUS,"Newlands, Cape Town",Cape Town
+730277,2014-06-08,2014-06-11,WI,NZ,0,NZ,Sabina Park,Jamaica
+667899,2014-06-12,2014-06-16,ENG,SL,0,draw,Lord's,London
+730279,2014-06-16,2014-06-20,WI,NZ,0,WI,"Queen's Park Oval, Port of Spain, Trinidad",Trinidad
+667901,2014-06-20,2014-06-24,ENG,SL,0,SL,Headingley,Leeds
+730281,2014-06-26,2014-06-30,WI,NZ,0,NZ,Kensington Oval,Barbados
+667711,2014-07-09,2014-07-13,ENG,IND,0,draw,Trent Bridge,Nottingham
+730089,2014-07-16,2014-07-20,SL,SA,0,SA,Galle International Stadium,
+667713,2014-07-17,2014-07-21,ENG,IND,0,IND,Lord's,London
+730091,2014-07-24,2014-07-28,SL,SA,0,draw,Sinhalese Sports Club Ground,Colombo
+667715,2014-07-27,2014-07-31,ENG,IND,0,ENG,"The Rose Bowl, Southampton",Southampton
+745153,2014-08-06,2014-08-10,SL,PAK,0,SL,Galle International Stadium,
+667717,2014-08-07,2014-08-09,ENG,IND,0,ENG,Old Trafford,Manchester
+745155,2014-08-14,2014-08-18,SL,PAK,0,SL,Sinhalese Sports Club Ground,Colombo
+667719,2014-08-15,2014-08-17,ENG,IND,0,ENG,The Oval,London
+730295,2014-09-05,2014-09-09,WI,BAN,0,WI,"Arnos Vale Ground, Kingstown",St Vincent
+730297,2014-09-13,2014-09-16,WI,BAN,0,WI,"Beausejour Stadium, Gros Islet, St Lucia",St Lucia
+727927,2014-10-22,2014-10-26,AUS,PAK,1,PAK,Dubai International Cricket Stadium,
+727929,2014-10-30,2014-11-03,AUS,PAK,1,PAK,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+742611,2014-11-09,2014-11-13,NZ,PAK,1,PAK,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+742613,2014-11-17,2014-11-21,NZ,PAK,1,draw,Dubai International Cricket Stadium,
+742615,2014-11-26,2014-11-30,NZ,PAK,1,NZ,Sharjah Cricket Stadium,
+754737,2014-12-09,2014-12-13,AUS,IND,0,AUS,Adelaide Oval,
+722329,2014-12-17,2014-12-20,SA,WI,0,SA,"SuperSport Park, Centurion",Centurion
+754739,2014-12-17,2014-12-20,AUS,IND,0,AUS,Brisbane Cricket Ground,Brisbane
+722331,2014-12-26,2014-12-30,SA,WI,0,draw,"St George's Park, Port Elizabeth",Port Elizabeth
+749777,2014-12-26,2014-12-29,NZ,SL,0,NZ,"Hagley Oval, Christchurch",Christchurch
+754741,2014-12-26,2014-12-30,AUS,IND,0,draw,Melbourne Cricket Ground,
+722333,2015-01-02,2015-01-06,SA,WI,0,SA,"Newlands, Cape Town",Cape Town
+749779,2015-01-03,2015-01-07,NZ,SL,0,NZ,"Basin Reserve, Wellington",Wellington
+754743,2015-01-06,2015-01-10,AUS,IND,0,draw,Sydney Cricket Ground,
+766929,2015-04-13,2015-04-17,WI,ENG,0,draw,"Sir Vivian Richards Stadium, North Sound, Antigua",Antigua
+766931,2015-04-21,2015-04-25,WI,ENG,0,ENG,"National Cricket Stadium, St George's, Grenada",Grenada
+858493,2015-04-28,2015-05-02,BAN,PAK,0,draw,"Sheikh Abu Naser Stadium, Khulna",Khulna
+766933,2015-05-01,2015-05-03,WI,ENG,0,WI,Kensington Oval,Barbados
+858495,2015-05-06,2015-05-09,BAN,PAK,0,PAK,"Shere Bangla National Stadium, Mirpur",Mirpur
+743939,2015-05-21,2015-05-25,ENG,NZ,0,ENG,Lord's,London
+743941,2015-05-29,2015-06-02,ENG,NZ,0,NZ,Headingley,Leeds
+810423,2015-06-03,2015-06-05,WI,AUS,0,AUS,"Windsor Park, Roseau",Dominica
+870729,2015-06-10,2015-06-14,BAN,IND,0,draw,"Khan Shaheb Osman Ali Stadium, Fatullah",Fatullah
+810425,2015-06-11,2015-06-14,WI,AUS,0,AUS,Sabina Park,Jamaica
+860263,2015-06-17,2015-06-21,SL,PAK,0,PAK,Galle International Stadium,
+860265,2015-06-25,2015-06-29,SL,PAK,0,SL,"P Saravanamuttu Stadium, Colombo",Colombo
+860267,2015-07-03,2015-07-07,SL,PAK,0,PAK,Pallekele International Cricket Stadium,
+743963,2015-07-08,2015-07-11,ENG,AUS,0,ENG,"Sophia Gardens, Cardiff",Cardiff
+743965,2015-07-16,2015-07-19,ENG,AUS,0,AUS,Lord's,London
+817213,2015-07-21,2015-07-25,BAN,SA,0,draw,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+743967,2015-07-29,2015-07-31,ENG,AUS,0,ENG,Edgbaston,Birmingham
+817215,2015-07-30,2015-08-03,BAN,SA,0,draw,"Shere Bangla National Stadium, Mirpur",Mirpur
+743969,2015-08-06,2015-08-08,ENG,AUS,0,ENG,Trent Bridge,Nottingham
+895773,2015-08-12,2015-08-15,SL,IND,0,SL,Galle International Stadium,
+743971,2015-08-20,2015-08-23,ENG,AUS,0,AUS,The Oval,London
+895775,2015-08-20,2015-08-24,SL,IND,0,IND,"P Saravanamuttu Stadium, Colombo",Colombo
+895777,2015-08-28,2015-09-01,SL,IND,0,IND,Sinhalese Sports Club Ground,Colombo
+902635,2015-10-13,2015-10-17,ENG,PAK,1,draw,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+915773,2015-10-14,2015-10-17,SL,WI,0,SL,Galle International Stadium,
+902637,2015-10-22,2015-10-26,ENG,PAK,1,PAK,Dubai International Cricket Stadium,
+915775,2015-10-22,2015-10-26,SL,WI,0,SL,"P Saravanamuttu Stadium, Colombo",Colombo
+902639,2015-11-01,2015-11-05,ENG,PAK,1,PAK,Sharjah Cricket Stadium,
+892509,2015-11-05,2015-11-09,AUS,NZ,0,AUS,Brisbane Cricket Ground,Brisbane
+903603,2015-11-05,2015-11-07,IND,SA,0,IND,"Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",Chandigarh
+892511,2015-11-13,2015-11-17,AUS,NZ,0,draw,"WACA, Perth",Perth
+903605,2015-11-14,2015-11-18,IND,SA,0,draw,"M Chinnaswamy Stadium, Bengaluru",Bangalore
+903607,2015-11-25,2015-11-27,IND,SA,0,IND,"Vidarbha Cricket Association Stadium, Jamtha, Nagpur",Nagpur
+892513,2015-11-27,2015-11-29,AUS,NZ,0,AUS,Adelaide Oval,
+903609,2015-12-03,2015-12-07,IND,SA,0,IND,"Feroz Shah Kotla, Delhi",Delhi
+892515,2015-12-10,2015-12-12,AUS,WI,0,AUS,"Bellerive Oval, Hobart",Hobart
+914203,2015-12-10,2015-12-14,NZ,SL,0,NZ,"University Oval, Dunedin",Dunedin
+914205,2015-12-18,2015-12-21,NZ,SL,0,NZ,"Seddon Park, Hamilton",Hamilton
+800461,2015-12-26,2015-12-30,SA,ENG,0,ENG,"Kingsmead, Durban",Durban
+892517,2015-12-26,2015-12-29,AUS,WI,0,AUS,Melbourne Cricket Ground,
+800463,2016-01-02,2016-01-06,SA,ENG,0,draw,"Newlands, Cape Town",Cape Town
+892519,2016-01-03,2016-01-07,AUS,WI,0,draw,Sydney Cricket Ground,
+800465,2016-01-14,2016-01-16,SA,ENG,0,ENG,"Wanderers Stadium, Johannesburg",Johannesburg
+800467,2016-01-22,2016-01-26,SA,ENG,0,SA,"SuperSport Park, Centurion",Centurion
+914237,2016-02-12,2016-02-15,NZ,AUS,0,AUS,"Basin Reserve, Wellington",Wellington
+914239,2016-02-20,2016-02-24,NZ,AUS,0,AUS,"Hagley Oval, Christchurch",Christchurch
+913613,2016-05-19,2016-05-21,ENG,SL,0,ENG,Headingley,Leeds
+913615,2016-05-27,2016-05-30,ENG,SL,0,ENG,"Riverside Ground, Chester-le-Street",Chester-le-Street
+913617,2016-06-09,2016-06-13,ENG,SL,0,draw,Lord's,London
+913641,2016-07-14,2016-07-17,ENG,PAK,0,PAK,Lord's,London
+1022593,2016-07-21,2016-07-24,WI,IND,0,IND,"Sir Vivian Richards Stadium, North Sound, Antigua",Antigua
+913643,2016-07-22,2016-07-25,ENG,PAK,0,ENG,Old Trafford,Manchester
+995451,2016-07-26,2016-07-30,SL,AUS,0,SL,Pallekele International Cricket Stadium,
+1022595,2016-07-30,2016-08-03,WI,IND,0,draw,Sabina Park,Jamaica
+913645,2016-08-03,2016-08-07,ENG,PAK,0,ENG,Edgbaston,Birmingham
+995453,2016-08-04,2016-08-06,SL,AUS,0,SL,Galle International Stadium,
+1022597,2016-08-09,2016-08-13,WI,IND,0,IND,"Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",St Lucia
+913647,2016-08-11,2016-08-14,ENG,PAK,0,PAK,The Oval,London
+995455,2016-08-13,2016-08-17,SL,AUS,0,SL,Sinhalese Sports Club Ground,Colombo
+1022599,2016-08-18,2016-08-22,WI,IND,0,draw,"Queen's Park Oval, Port of Spain, Trinidad",Trinidad
+936127,2016-08-19,2016-08-23,SA,NZ,0,draw,"Kingsmead, Durban",Durban
+936129,2016-08-27,2016-08-30,SA,NZ,0,SA,"SuperSport Park, Centurion",Centurion
+1030213,2016-09-22,2016-09-26,IND,NZ,0,IND,"Green Park, Kanpur",Kanpur
+1030215,2016-09-30,2016-10-03,IND,NZ,0,IND,"Eden Gardens, Kolkata",Kolkata
+1030217,2016-10-08,2016-10-11,IND,NZ,0,IND,"Holkar Cricket Stadium, Indore",Indore
+1050229,2016-10-13,2016-10-17,PAK,WI,1,PAK,Dubai International Cricket Stadium,
+1029825,2016-10-20,2016-10-24,BAN,ENG,0,ENG,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chittagong
+1050231,2016-10-21,2016-10-25,PAK,WI,1,PAK,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+1029827,2016-10-28,2016-10-30,BAN,ENG,0,BAN,"Shere Bangla National Stadium, Mirpur",Mirpur
+1050233,2016-10-30,2016-11-03,PAK,WI,1,WI,Sharjah Cricket Stadium,
+1000851,2016-11-03,2016-11-07,AUS,SA,0,SA,"WACA, Perth",Perth
+1034809,2016-11-09,2016-11-13,IND,ENG,0,draw,"Saurashtra Cricket Association Stadium, Rajkot",Rajkot
+1000853,2016-11-12,2016-11-15,AUS,SA,0,SA,"Bellerive Oval, Hobart",Hobart
+1019993,2016-11-17,2016-11-20,NZ,PAK,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1034811,2016-11-17,2016-11-21,IND,ENG,0,IND,"Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",Visakhapatnam
+1000855,2016-11-24,2016-11-27,AUS,SA,0,AUS,Adelaide Oval,
+1019995,2016-11-25,2016-11-29,NZ,PAK,0,NZ,"Seddon Park, Hamilton",Hamilton
+1034813,2016-11-26,2016-11-29,IND,ENG,0,IND,"Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",Chandigarh
+1034815,2016-12-08,2016-12-12,IND,ENG,0,IND,"Wankhede Stadium, Mumbai",Mumbai
+1000881,2016-12-15,2016-12-19,AUS,PAK,0,AUS,Brisbane Cricket Ground,Brisbane
+1034817,2016-12-16,2016-12-20,IND,ENG,0,IND,MA Chidambaram Stadium,Chennai
+1000883,2016-12-26,2016-12-30,AUS,PAK,0,AUS,Melbourne Cricket Ground,
+936147,2016-12-26,2016-12-30,SA,SL,0,SA,"St George's Park, Port Elizabeth",Port Elizabeth
+936149,2017-01-02,2017-01-05,SA,SL,0,SA,"Newlands, Cape Town",Cape Town
+1000885,2017-01-03,2017-01-07,AUS,PAK,0,AUS,Sydney Cricket Ground,
+1019985,2017-01-12,2017-01-16,NZ,BAN,0,NZ,"Basin Reserve, Wellington",Wellington
+936151,2017-01-12,2017-01-14,SA,SL,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1019987,2017-01-20,2017-01-23,NZ,BAN,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1041761,2017-02-09,2017-02-13,IND,BAN,0,IND,"Rajiv Gandhi International Stadium, Uppal",Hyderabad
+1062573,2017-02-23,2017-02-25,IND,AUS,0,AUS,"Maharashtra Cricket Association Stadium, Pune",Pune
+1062574,2017-03-04,2017-03-07,IND,AUS,0,IND,"M Chinnaswamy Stadium, Bengaluru",Bengaluru
+1083444,2017-03-07,2017-03-11,SL,BAN,0,SL,Galle International Stadium,
+1020041,2017-03-08,2017-03-12,NZ,SA,0,draw,"University Oval, Dunedin",Dunedin
+1083445,2017-03-15,2017-03-19,SL,BAN,0,BAN,"P Saravanamuttu Stadium, Colombo",Colombo
+1020043,2017-03-16,2017-03-18,NZ,SA,0,SA,"Basin Reserve, Wellington",Wellington
+1062575,2017-03-16,2017-03-20,IND,AUS,0,draw,"JSCA International Stadium Complex, Ranchi",Ranchi
+1020045,2017-03-25,2017-03-29,NZ,SA,0,draw,"Seddon Park, Hamilton",Hamilton
+1062576,2017-03-25,2017-03-28,IND,AUS,0,IND,"Himachal Pradesh Cricket Association Stadium, Dharamsala",Dharamsala
+1077953,2017-04-21,2017-04-25,WI,PAK,0,PAK,Sabina Park,Jamaica
+1077954,2017-04-30,2017-05-04,WI,PAK,0,WI,Kensington Oval,Barbados
+1077955,2017-05-10,2017-05-14,WI,PAK,0,PAK,"Windsor Park, Roseau",Dominica
+1031437,2017-07-06,2017-07-09,ENG,SA,0,ENG,Lord's,London
+1031439,2017-07-14,2017-07-17,ENG,SA,0,SA,Trent Bridge,Nottingham
+1109602,2017-07-26,2017-07-29,SL,IND,0,IND,Galle International Stadium,
+1031441,2017-07-27,2017-07-31,ENG,SA,0,ENG,The Oval,London
+1109603,2017-08-03,2017-08-06,SL,IND,0,IND,Sinhalese Sports Club Ground,Colombo
+1031443,2017-08-04,2017-08-07,ENG,SA,0,ENG,Old Trafford,Manchester
+1109604,2017-08-12,2017-08-14,SL,IND,0,IND,Pallekele International Cricket Stadium,
+1031659,2017-08-17,2017-08-19,ENG,WI,0,ENG,Edgbaston,Birmingham
+1031661,2017-08-25,2017-08-29,ENG,WI,0,WI,Headingley,Leeds
+1104284,2017-08-27,2017-08-30,BAN,AUS,0,BAN,"Shere Bangla National Stadium, Mirpur",Dhaka
+1104285,2017-09-04,2017-09-07,BAN,AUS,0,AUS,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chattogram
+1031663,2017-09-07,2017-09-09,ENG,WI,0,ENG,Lord's,London
+1075502,2017-09-28,2017-10-02,SA,BAN,0,SA,"Senwes Park, Potchefstroom",Potchefstroom
+1120284,2017-09-28,2017-10-02,SL,PAK,1,SL,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+1075503,2017-10-06,2017-10-08,SA,BAN,0,SA,"Mangaung Oval, Bloemfontein",Bloemfontein
+1120285,2017-10-06,2017-10-10,SL,PAK,1,SL,Dubai International Cricket Stadium,
+1122723,2017-11-16,2017-11-20,IND,SL,0,draw,"Eden Gardens, Kolkata",Kolkata
+1072305,2017-11-23,2017-11-27,AUS,ENG,0,AUS,Brisbane Cricket Ground,Brisbane
+1122724,2017-11-24,2017-11-27,IND,SL,0,IND,"Vidarbha Cricket Association Stadium, Jamtha, Nagpur",Nagpur
+1115793,2017-12-01,2017-12-04,NZ,WI,0,NZ,"Basin Reserve, Wellington",Wellington
+1072306,2017-12-02,2017-12-06,AUS,ENG,0,AUS,Adelaide Oval,
+1122725,2017-12-02,2017-12-06,IND,SL,0,draw,"Feroz Shah Kotla, Delhi",Delhi
+1115794,2017-12-09,2017-12-12,NZ,WI,0,NZ,"Seddon Park, Hamilton",Hamilton
+1072307,2017-12-14,2017-12-18,AUS,ENG,0,AUS,"WACA, Perth",Perth
+1072308,2017-12-26,2017-12-30,AUS,ENG,0,draw,Melbourne Cricket Ground,
+1072309,2018-01-04,2018-01-08,AUS,ENG,0,AUS,Sydney Cricket Ground,
+1122276,2018-01-05,2018-01-08,SA,IND,0,SA,"Newlands, Cape Town",Cape Town
+1122277,2018-01-13,2018-01-17,SA,IND,0,SA,"SuperSport Park, Centurion",Centurion
+1122278,2018-01-24,2018-01-27,SA,IND,0,IND,"Wanderers Stadium, Johannesburg",Johannesburg
+1130744,2018-01-31,2018-02-04,BAN,SL,0,draw,"Zahur Ahmed Chowdhury Stadium, Chittagong",Chattogram
+1130745,2018-02-08,2018-02-10,BAN,SL,0,SL,"Shere Bangla National Stadium, Mirpur",Dhaka
+1075982,2018-03-01,2018-03-05,SA,AUS,0,AUS,"Kingsmead, Durban",Durban
+1075983,2018-03-09,2018-03-12,SA,AUS,0,SA,"St George's Park, Port Elizabeth",Port Elizabeth
+1075984,2018-03-22,2018-03-25,SA,AUS,0,SA,"Newlands, Cape Town",Cape Town
+1115780,2018-03-22,2018-03-26,NZ,ENG,0,NZ,"Eden Park, Auckland",Auckland
+1075985,2018-03-30,2018-04-03,SA,AUS,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1115781,2018-03-30,2018-04-03,NZ,ENG,0,draw,"Hagley Oval, Christchurch",Christchurch
+1119535,2018-05-24,2018-05-27,ENG,PAK,0,PAK,Lord's,London
+1119536,2018-06-01,2018-06-03,ENG,PAK,0,ENG,Headingley,Leeds
+1135149,2018-06-06,2018-06-10,WI,SL,0,WI,"Queen's Park Oval, Port of Spain, Trinidad",Trinidad
+1135150,2018-06-14,2018-06-18,WI,SL,0,draw,"Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",St Lucia
+1135151,2018-06-23,2018-06-26,WI,SL,0,SL,Kensington Oval,Barbados
+1146717,2018-07-04,2018-07-06,WI,BAN,0,WI,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1142581,2018-07-12,2018-07-14,SL,SA,0,SL,Galle International Stadium,
+1146718,2018-07-12,2018-07-14,WI,BAN,0,WI,Sabina Park,Jamaica
+1142582,2018-07-20,2018-07-23,SL,SA,0,SL,Sinhalese Sports Club Ground,Colombo
+1119549,2018-08-01,2018-08-04,ENG,IND,0,ENG,Edgbaston,Birmingham
+1119550,2018-08-09,2018-08-12,ENG,IND,0,ENG,Lord's,London
+1119551,2018-08-18,2018-08-22,ENG,IND,0,IND,Trent Bridge,Nottingham
+1119552,2018-08-30,2018-09-02,ENG,IND,0,ENG,"The Rose Bowl, Southampton",Southampton
+1119553,2018-09-07,2018-09-11,ENG,IND,0,ENG,The Oval,London
+1157752,2018-10-04,2018-10-06,IND,WI,0,IND,"Saurashtra Cricket Association Stadium, Rajkot",Rajkot
+1157370,2018-10-07,2018-10-11,PAK,AUS,1,draw,Dubai International Cricket Stadium,
+1157753,2018-10-12,2018-10-14,IND,WI,0,IND,"Rajiv Gandhi International Stadium, Uppal",Hyderabad
+1157371,2018-10-16,2018-10-19,PAK,AUS,1,PAK,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+1140385,2018-11-06,2018-11-09,SL,ENG,0,ENG,Galle International Stadium,
+1140386,2018-11-14,2018-11-18,SL,ENG,0,ENG,Pallekele International Cricket Stadium,
+1157381,2018-11-16,2018-11-19,NZ,PAK,1,NZ,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+1153311,2018-11-22,2018-11-24,BAN,WI,0,BAN,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1140387,2018-11-23,2018-11-26,SL,ENG,0,ENG,Sinhalese Sports Club Ground,Colombo
+1157382,2018-11-24,2018-11-27,PAK,NZ,1,PAK,Dubai International Cricket Stadium,
+1153312,2018-11-30,2018-12-02,BAN,WI,0,BAN,"Shere Bangla National Stadium, Mirpur",Dhaka
+1157383,2018-12-03,2018-12-07,NZ,PAK,1,NZ,"Sheikh Zayed Stadium, Abu Dhabi",Abu Dhabi
+1144993,2018-12-06,2018-12-10,AUS,IND,0,IND,Adelaide Oval,
+1144994,2018-12-14,2018-12-18,AUS,IND,0,AUS,Perth Stadium,
+1153838,2018-12-15,2018-12-19,NZ,SL,0,draw,"Basin Reserve, Wellington",Wellington
+1144153,2018-12-26,2018-12-28,SA,PAK,0,SA,"SuperSport Park, Centurion",Centurion
+1144995,2018-12-26,2018-12-30,AUS,IND,0,IND,Melbourne Cricket Ground,Melbourne
+1153839,2018-12-26,2018-12-30,NZ,SL,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1144154,2019-01-03,2019-01-06,SA,PAK,0,SA,"Newlands, Cape Town",Cape Town
+1144996,2019-01-03,2019-01-07,AUS,IND,0,draw,Sydney Cricket Ground,Sydney
+1144155,2019-01-11,2019-01-14,SA,PAK,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1158062,2019-01-23,2019-01-26,WI,ENG,0,WI,Kensington Oval,Bridgetown
+1145000,2019-01-24,2019-01-26,AUS,SL,0,AUS,Brisbane Cricket Ground,Brisbane
+1158063,2019-01-31,2019-02-02,WI,ENG,0,WI,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1145001,2019-02-01,2019-02-04,AUS,SL,0,AUS,"Manuka Oval, Canberra",Canberra
+1158064,2019-02-09,2019-02-12,WI,ENG,0,ENG,"Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",Gros Islet
+1144164,2019-02-13,2019-02-16,SA,SL,0,SL,"Kingsmead, Durban",Durban
+1144165,2019-02-21,2019-02-23,SA,SL,0,SL,"St George's Park, Port Elizabeth",Port Elizabeth
+1153847,2019-02-28,2019-03-03,NZ,BAN,0,NZ,"Seddon Park, Hamilton",Hamilton
+1153848,2019-03-08,2019-03-12,NZ,BAN,0,NZ,"Basin Reserve, Wellington",Wellington
+1152846,2019-08-01,2019-08-05,ENG,AUS,0,AUS,Edgbaston,Birmingham
+1152847,2019-08-14,2019-08-18,ENG,AUS,0,draw,Lord's,London
+1192873,2019-08-14,2019-08-18,SL,NZ,0,SL,Galle International Stadium,Galle
+1152848,2019-08-22,2019-08-25,ENG,AUS,0,ENG,Headingley,Leeds
+1188628,2019-08-22,2019-08-25,WI,IND,0,IND,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1192874,2019-08-22,2019-08-26,SL,NZ,0,NZ,"P Saravanamuttu Stadium, Colombo",Colombo
+1188629,2019-08-30,2019-09-02,WI,IND,0,IND,Sabina Park,Kingston
+1152849,2019-09-04,2019-09-08,ENG,AUS,0,AUS,Old Trafford,Manchester
+1152850,2019-09-12,2019-09-15,ENG,AUS,0,ENG,The Oval,London
+1187007,2019-10-02,2019-10-06,IND,SA,0,IND,"Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",Visakhapatnam
+1187008,2019-10-10,2019-10-13,IND,SA,0,IND,"Maharashtra Cricket Association Stadium, Pune",Pune
+1187009,2019-10-19,2019-10-22,IND,SA,0,IND,"JSCA International Stadium Complex, Ranchi",Ranchi
+1187016,2019-11-14,2019-11-16,IND,BAN,0,IND,"Holkar Cricket Stadium, Indore",Indore
+1183530,2019-11-21,2019-11-24,AUS,PAK,0,AUS,Brisbane Cricket Ground,Brisbane
+1187671,2019-11-21,2019-11-25,NZ,ENG,0,NZ,"Bay Oval, Mount Maunganui",Mount Maunganui
+1187017,2019-11-22,2019-11-24,IND,BAN,0,IND,"Eden Gardens, Kolkata",Kolkata
+1183531,2019-11-29,2019-12-02,AUS,PAK,0,AUS,Adelaide Oval,Adelaide
+1187672,2019-11-29,2019-12-03,NZ,ENG,0,draw,"Seddon Park, Hamilton",Hamilton
+1206635,2019-12-11,2019-12-15,PAK,SL,0,draw,Rawalpindi Cricket Stadium,Rawalpindi
+1183532,2019-12-12,2019-12-15,AUS,NZ,0,AUS,Perth Stadium,Perth
+1206636,2019-12-19,2019-12-23,PAK,SL,0,PAK,"National Stadium, Karachi",Karachi
+1183533,2019-12-26,2019-12-29,AUS,NZ,0,AUS,Melbourne Cricket Ground,Melbourne
+1185304,2019-12-26,2019-12-29,SA,ENG,0,SA,"SuperSport Park, Centurion",Centurion
+1183534,2020-01-03,2020-01-06,AUS,NZ,0,AUS,Sydney Cricket Ground,Sydney
+1185305,2020-01-03,2020-01-07,SA,ENG,0,ENG,"Newlands, Cape Town",Cape Town
+1185306,2020-01-16,2020-01-20,SA,ENG,0,ENG,"St George's Park, Port Elizabeth",Port Elizabeth
+1185307,2020-01-24,2020-01-27,SA,ENG,0,ENG,"Wanderers Stadium, Johannesburg",Johannesburg
+1213062,2020-02-07,2020-02-10,PAK,BAN,0,PAK,Rawalpindi Cricket Stadium,Rawalpindi
+1187685,2020-02-21,2020-02-24,NZ,IND,0,NZ,"Basin Reserve, Wellington",Wellington
+1187686,2020-02-29,2020-03-02,NZ,IND,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1225247,2020-07-08,2020-07-12,ENG,WI,0,WI,"The Rose Bowl, Southampton",Southampton
+1225248,2020-07-16,2020-07-20,ENG,WI,0,ENG,Old Trafford,Manchester
+1225249,2020-07-24,2020-07-28,ENG,WI,0,ENG,Old Trafford,Manchester
+1198241,2020-08-05,2020-08-09,ENG,PAK,0,ENG,Old Trafford,Manchester
+1198242,2020-08-13,2020-08-17,ENG,PAK,0,draw,"The Rose Bowl, Southampton",Southampton
+1198243,2020-08-21,2020-08-25,ENG,PAK,0,draw,"The Rose Bowl, Southampton",Southampton
+1233957,2020-12-03,2020-12-06,NZ,WI,0,NZ,"Seddon Park, Hamilton",Hamilton
+1233958,2020-12-11,2020-12-14,NZ,WI,0,NZ,"Basin Reserve, Wellington",Wellington
+1223869,2020-12-17,2020-12-19,AUS,IND,0,AUS,Adelaide Oval,Adelaide
+1223870,2020-12-26,2020-12-29,AUS,IND,0,IND,Melbourne Cricket Ground,Melbourne
+1233962,2020-12-26,2020-12-30,NZ,PAK,0,NZ,"Bay Oval, Mount Maunganui",Mount Maunganui
+1237356,2020-12-26,2020-12-29,SA,SL,0,SA,"SuperSport Park, Centurion",Centurion
+1233963,2021-01-03,2021-01-06,NZ,PAK,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1237357,2021-01-03,2021-01-05,SA,SL,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1223871,2021-01-07,2021-01-11,AUS,IND,0,draw,Sydney Cricket Ground,Sydney
+1243015,2021-01-14,2021-01-18,SL,ENG,0,ENG,Galle International Stadium,Galle
+1223872,2021-01-15,2021-01-19,AUS,IND,0,IND,Brisbane Cricket Ground,Brisbane
+1243016,2021-01-22,2021-01-25,SL,ENG,0,ENG,Galle International Stadium,Galle
+1243017,2021-01-26,2021-01-29,PAK,SA,0,PAK,"National Stadium, Karachi",Karachi
+1244025,2021-02-03,2021-02-07,BAN,WI,0,WI,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1243018,2021-02-04,2021-02-08,PAK,SA,0,PAK,Rawalpindi Cricket Stadium,Rawalpindi
+1243384,2021-02-05,2021-02-09,IND,ENG,0,ENG,MA Chidambaram Stadium,Chennai
+1244026,2021-02-11,2021-02-14,BAN,WI,0,WI,"Shere Bangla National Stadium, Mirpur",Dhaka
+1243385,2021-02-13,2021-02-17,IND,ENG,0,IND,MA Chidambaram Stadium,Chennai
+1243386,2021-02-24,2021-02-25,IND,ENG,0,IND,"Narendra Modi Stadium, Ahmedabad",Ahmedabad
+1243387,2021-03-04,2021-03-06,IND,ENG,0,IND,"Narendra Modi Stadium, Ahmedabad",Ahmedabad
+1252073,2021-03-21,2021-03-25,WI,SL,0,draw,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1252074,2021-03-29,2021-04-02,WI,SL,0,draw,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1255828,2021-04-21,2021-04-25,SL,BAN,0,draw,Pallekele International Cricket Stadium,Pallekele
+1255829,2021-04-29,2021-05-03,SL,BAN,0,SL,Pallekele International Cricket Stadium,Kandy
+1249210,2021-06-02,2021-06-06,ENG,NZ,0,draw,Lord's,London
+1249211,2021-06-10,2021-06-13,ENG,NZ,0,NZ,Edgbaston,Birmingham
+1263149,2021-06-10,2021-06-12,WI,SA,0,SA,"Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",Gros Islet
+1249875,2021-06-18,2021-06-23,IND,NZ,1,NZ,"The Rose Bowl, Southampton",Southampton
+1263150,2021-06-18,2021-06-21,WI,SA,0,SA,"Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",Gros Islet
+1239543,2021-08-04,2021-08-08,ENG,IND,0,draw,Trent Bridge,Nottingham
+1239544,2021-08-12,2021-08-16,ENG,IND,0,IND,Lord's,London
+1263169,2021-08-12,2021-08-15,WI,PAK,0,WI,Sabina Park,Kingston
+1263170,2021-08-20,2021-08-24,WI,PAK,0,PAK,Sabina Park,Kingston
+1239545,2021-08-25,2021-08-28,ENG,IND,0,ENG,Headingley,Leeds
+1239546,2021-09-02,2021-09-06,ENG,IND,0,IND,The Oval,London
+1288345,2021-11-21,2021-11-25,SL,WI,0,SL,Galle International Stadium,Galle
+1278674,2021-11-25,2021-11-29,IND,NZ,0,draw,"Green Park, Kanpur",Kanpur
+1277977,2021-11-26,2021-11-30,BAN,PAK,0,PAK,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1288346,2021-11-29,2021-12-03,SL,WI,0,SL,Galle International Stadium,Galle
+1278675,2021-12-03,2021-12-06,IND,NZ,0,IND,"Wankhede Stadium, Mumbai",Mumbai
+1277978,2021-12-04,2021-12-08,BAN,PAK,0,PAK,"Shere Bangla National Stadium, Mirpur",Dhaka
+1263462,2021-12-08,2021-12-11,AUS,ENG,0,AUS,Brisbane Cricket Ground,Brisbane
+1263463,2021-12-16,2021-12-20,AUS,ENG,0,AUS,Adelaide Oval,Adelaide
+1263464,2021-12-26,2021-12-28,AUS,ENG,0,AUS,Melbourne Cricket Ground,Melbourne
+1277079,2021-12-26,2021-12-30,SA,IND,0,IND,"SuperSport Park, Centurion",Centurion
+1288979,2022-01-01,2022-01-05,NZ,BAN,0,BAN,"Bay Oval, Mount Maunganui",Mount Maunganui
+1277080,2022-01-03,2022-01-06,SA,IND,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1263465,2022-01-05,2022-01-09,AUS,ENG,0,draw,Sydney Cricket Ground,Sydney
+1288980,2022-01-09,2022-01-11,NZ,BAN,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1277081,2022-01-11,2022-01-14,SA,IND,0,SA,"Newlands, Cape Town",Cape Town
+1263466,2022-01-14,2022-01-16,AUS,ENG,0,AUS,"Bellerive Oval, Hobart",Hobart
+1288981,2022-02-17,2022-02-19,NZ,SA,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1288982,2022-02-25,2022-03-01,NZ,SA,0,SA,"Hagley Oval, Christchurch",Christchurch
+1278682,2022-03-04,2022-03-06,IND,SL,0,IND,"Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",Chandigarh
+1288310,2022-03-04,2022-03-08,PAK,AUS,0,draw,Rawalpindi Cricket Stadium,Rawalpindi
+1256726,2022-03-08,2022-03-12,WI,ENG,0,draw,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1278683,2022-03-12,2022-03-14,IND,SL,0,IND,"M Chinnaswamy Stadium, Bengaluru",Bengaluru
+1288311,2022-03-12,2022-03-16,PAK,AUS,0,draw,"National Stadium, Karachi",Karachi
+1256727,2022-03-16,2022-03-20,WI,ENG,0,draw,Kensington Oval,Bridgetown
+1288312,2022-03-21,2022-03-25,PAK,AUS,0,AUS,"Gaddafi Stadium, Lahore",Lahore
+1256728,2022-03-24,2022-03-27,WI,ENG,0,WI,"National Cricket Stadium, St George's, Grenada",St George's
+1277100,2022-03-31,2022-04-04,SA,BAN,0,SA,"Kingsmead, Durban",Durban
+1277101,2022-04-08,2022-04-11,SA,BAN,0,SA,"St George's Park, Gqeberha",Gqeberha
+1308488,2022-05-15,2022-05-19,BAN,SL,0,draw,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1308489,2022-05-23,2022-05-27,BAN,SL,0,SL,"Shere Bangla National Stadium, Mirpur",Dhaka
+1276901,2022-06-02,2022-06-05,ENG,NZ,0,ENG,Lord's,London
+1276902,2022-06-10,2022-06-14,ENG,NZ,0,ENG,Trent Bridge,Nottingham
+1317147,2022-06-16,2022-06-19,WI,BAN,0,WI,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1276903,2022-06-23,2022-06-27,ENG,NZ,0,ENG,Headingley,Leeds
+1317148,2022-06-24,2022-06-27,WI,BAN,0,WI,"Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",Gros Islet
+1307301,2022-06-29,2022-07-01,SL,AUS,0,AUS,Galle International Stadium,Galle
+1320741,2022-07-01,2022-07-05,ENG,IND,0,ENG,Edgbaston,Birmingham
+1307302,2022-07-08,2022-07-11,SL,AUS,0,SL,Galle International Stadium,Galle
+1320953,2022-07-16,2022-07-20,SL,PAK,0,PAK,Galle International Stadium,Galle
+1320954,2022-07-24,2022-07-28,SL,PAK,0,SL,Galle International Stadium,Galle
+1276916,2022-08-17,2022-08-19,ENG,SA,0,SA,Lord's,London
+1276917,2022-08-25,2022-08-27,ENG,SA,0,ENG,Old Trafford,Manchester
+1276918,2022-09-08,2022-09-12,ENG,SA,0,ENG,The Oval,London
+1317484,2022-11-30,2022-12-04,AUS,WI,0,AUS,Perth Stadium,Perth
+1330871,2022-12-01,2022-12-05,PAK,ENG,0,ENG,Rawalpindi Cricket Stadium,Rawalpindi
+1317485,2022-12-08,2022-12-11,AUS,WI,0,AUS,Adelaide Oval,Adelaide
+1330872,2022-12-09,2022-12-12,PAK,ENG,0,ENG,Multan Cricket Stadium,Multan
+1340848,2022-12-14,2022-12-18,BAN,IND,0,IND,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1317492,2022-12-17,2022-12-18,AUS,SA,0,AUS,Brisbane Cricket Ground,Brisbane
+1330873,2022-12-17,2022-12-20,PAK,ENG,0,ENG,"National Bank Cricket Arena, Karachi",Karachi
+1340849,2022-12-22,2022-12-25,BAN,IND,0,IND,"Shere Bangla National Stadium, Mirpur",Dhaka
+1317493,2022-12-26,2022-12-29,AUS,SA,0,AUS,Melbourne Cricket Ground,Melbourne
+1339609,2022-12-26,2022-12-30,PAK,NZ,0,draw,"National Bank Cricket Arena, Karachi",Karachi
+1339610,2023-01-02,2023-01-06,PAK,NZ,0,draw,"National Bank Cricket Arena, Karachi",Karachi
+1317494,2023-01-04,2023-01-08,AUS,SA,0,draw,Sydney Cricket Ground,Sydney
+1348652,2023-02-09,2023-02-11,IND,AUS,0,IND,"Vidarbha Cricket Association Stadium, Jamtha, Nagpur",Nagpur
+1322355,2023-02-16,2023-02-19,NZ,ENG,0,ENG,"Bay Oval, Mount Maunganui",Mount Maunganui
+1348653,2023-02-17,2023-02-19,IND,AUS,0,IND,Arun Jaitley Stadium,Delhi
+1322356,2023-02-24,2023-02-28,NZ,ENG,0,NZ,"Basin Reserve, Wellington",Wellington
+1339599,2023-02-28,2023-03-02,SA,WI,0,SA,"SuperSport Park, Centurion",Centurion
+1348654,2023-03-01,2023-03-03,IND,AUS,0,AUS,"Holkar Cricket Stadium, Indore",Indore
+1339600,2023-03-08,2023-03-11,SA,WI,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1322357,2023-03-09,2023-03-13,NZ,SL,0,NZ,"Hagley Oval, Christchurch",Christchurch
+1348655,2023-03-09,2023-03-13,IND,AUS,0,draw,"Narendra Modi Stadium, Ahmedabad",Ahmedabad
+1322358,2023-03-17,2023-03-20,NZ,SL,0,NZ,"Basin Reserve, Wellington",Wellington
+1358412,2023-06-07,2023-06-11,AUS,IND,1,AUS,The Oval,London
+1336043,2023-06-16,2023-06-20,ENG,AUS,0,AUS,Edgbaston,Birmingham
+1336044,2023-06-28,2023-07-02,ENG,AUS,0,AUS,Lord's,London
+1336045,2023-07-06,2023-07-09,ENG,AUS,0,ENG,Headingley,Leeds
+1381212,2023-07-12,2023-07-14,WI,IND,0,IND,"Windsor Park, Roseau",Roseau
+1385685,2023-07-16,2023-07-20,SL,PAK,0,PAK,Galle International Stadium,Galle
+1336046,2023-07-19,2023-07-23,ENG,AUS,0,draw,Old Trafford,Manchester
+1381213,2023-07-20,2023-07-24,WI,IND,0,draw,"Queen's Park Oval, Port of Spain, Trinidad",Port of Spain
+1385686,2023-07-24,2023-07-27,SL,PAK,0,PAK,Sinhalese Sports Club Ground,Colombo
+1336047,2023-07-27,2023-07-31,ENG,AUS,0,ENG,The Oval,London
+1395703,2023-11-28,2023-12-02,BAN,NZ,0,BAN,Sylhet International Cricket Stadium,Sylhet
+1395704,2023-12-06,2023-12-09,BAN,NZ,0,NZ,"Shere Bangla National Stadium, Mirpur",Dhaka
+1375842,2023-12-14,2023-12-17,AUS,PAK,0,AUS,Perth Stadium,Perth
+1375843,2023-12-26,2023-12-29,AUS,PAK,0,AUS,Melbourne Cricket Ground,Melbourne
+1387603,2023-12-26,2023-12-28,SA,IND,0,SA,"SuperSport Park, Centurion",Centurion
+1375844,2024-01-03,2024-01-06,AUS,PAK,0,AUS,Sydney Cricket Ground,Sydney
+1387604,2024-01-03,2024-01-04,SA,IND,0,IND,"Newlands, Cape Town",Cape Town
+1375845,2024-01-17,2024-01-19,AUS,WI,0,AUS,Adelaide Oval,Adelaide
+1375846,2024-01-25,2024-01-28,AUS,WI,0,WI,Brisbane Cricket Ground,Brisbane
+1389399,2024-01-25,2024-01-28,IND,ENG,0,ENG,"Rajiv Gandhi International Stadium, Uppal",Hyderabad
+1389400,2024-02-02,2024-02-05,IND,ENG,0,IND,"Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",Visakhapatnam
+1388221,2024-02-04,2024-02-07,NZ,SA,0,NZ,"Bay Oval, Mount Maunganui",Mount Maunganui
+1388222,2024-02-13,2024-02-16,NZ,SA,0,NZ,"Seddon Park, Hamilton",Hamilton
+1389401,2024-02-15,2024-02-18,IND,ENG,0,IND,"Niranjan Shah Stadium, Rajkot",Rajkot
+1389402,2024-02-23,2024-02-26,IND,ENG,0,IND,"JSCA International Stadium Complex, Ranchi",Ranchi
+1388226,2024-02-29,2024-03-03,NZ,AUS,0,AUS,"Basin Reserve, Wellington",Wellington
+1389403,2024-03-07,2024-03-09,IND,ENG,0,IND,"Himachal Pradesh Cricket Association Stadium, Dharamsala",Dharamsala
+1388227,2024-03-08,2024-03-11,NZ,AUS,0,AUS,"Hagley Oval, Christchurch",Christchurch
+1419830,2024-03-22,2024-03-25,BAN,SL,0,SL,Sylhet International Cricket Stadium,Sylhet
+1419831,2024-03-30,2024-04-03,BAN,SL,0,SL,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1385691,2024-07-10,2024-07-12,ENG,WI,0,ENG,Lord's,London
+1385692,2024-07-18,2024-07-21,ENG,WI,0,ENG,Trent Bridge,Nottingham
+1385693,2024-07-26,2024-07-28,ENG,WI,0,ENG,Edgbaston,Birmingham
+1433365,2024-08-07,2024-08-11,WI,SA,0,draw,"Queen's Park Oval, Port of Spain, Trinidad",Port of Spain
+1433366,2024-08-15,2024-08-17,WI,SA,0,SA,"Providence Stadium, Guyana",Providence
+1385694,2024-08-21,2024-08-24,ENG,SL,0,ENG,Old Trafford,Manchester
+1442213,2024-08-21,2024-08-25,PAK,BAN,0,BAN,Rawalpindi Cricket Stadium,Rawalpindi
+1385695,2024-08-29,2024-09-01,ENG,SL,0,ENG,Lord's,London
+1442214,2024-08-30,2024-09-03,PAK,BAN,0,BAN,Rawalpindi Cricket Stadium,Rawalpindi
+1385696,2024-09-06,2024-09-09,ENG,SL,0,SL,The Oval,London
+1447096,2024-09-18,2024-09-23,SL,NZ,0,SL,Galle International Stadium,Galle
+1439891,2024-09-19,2024-09-22,IND,BAN,0,IND,MA Chidambaram Stadium,Chennai
+1447097,2024-09-26,2024-09-29,SL,NZ,0,SL,Galle International Stadium,Galle
+1439892,2024-09-27,2024-10-01,IND,BAN,0,IND,"Green Park, Kanpur",Kanpur
+1442215,2024-10-07,2024-10-11,PAK,ENG,0,ENG,Multan Cricket Stadium,Multan
+1442216,2024-10-15,2024-10-19,PAK,ENG,0,PAK,Multan Cricket Stadium,Multan
+1439896,2024-10-16,2024-10-20,IND,NZ,0,NZ,"M Chinnaswamy Stadium, Bengaluru",Bengaluru
+1453293,2024-10-21,2024-10-24,BAN,SA,0,SA,"Shere Bangla National Stadium, Mirpur",Dhaka
+1439897,2024-10-24,2024-10-26,IND,NZ,0,NZ,"Maharashtra Cricket Association Stadium, Pune",Pune
+1442217,2024-10-24,2024-10-26,PAK,ENG,0,PAK,Rawalpindi Cricket Stadium,Rawalpindi
+1453294,2024-10-29,2024-10-31,BAN,SA,0,SA,"Zahur Ahmed Chowdhury Stadium, Chattogram",Chattogram
+1439898,2024-11-01,2024-11-03,IND,NZ,0,NZ,"Wankhede Stadium, Mumbai",Mumbai
+1426555,2024-11-22,2024-11-25,AUS,IND,0,IND,Perth Stadium,Perth
+1433378,2024-11-22,2024-11-26,WI,BAN,0,WI,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1432209,2024-11-27,2024-11-30,SA,SL,0,SA,"Kingsmead, Durban",Durban
+1428554,2024-11-28,2024-12-01,NZ,ENG,0,ENG,"Hagley Oval, Christchurch",Christchurch
+1433379,2024-11-30,2024-12-03,WI,BAN,0,BAN,Sabina Park,Kingston
+1432210,2024-12-05,2024-12-09,SA,SL,0,SA,"St George's Park, Gqeberha",Gqeberha
+1426556,2024-12-06,2024-12-08,AUS,IND,0,AUS,Adelaide Oval,Adelaide
+1428555,2024-12-06,2024-12-08,NZ,ENG,0,ENG,"Basin Reserve, Wellington",Wellington
+1426557,2024-12-14,2024-12-18,AUS,IND,0,draw,Brisbane Cricket Ground,Brisbane
+1428556,2024-12-14,2024-12-17,NZ,ENG,0,NZ,"Seddon Park, Hamilton",Hamilton
+1426558,2024-12-26,2024-12-30,AUS,IND,0,AUS,Melbourne Cricket Ground,Melbourne
+1432217,2024-12-26,2024-12-29,SA,PAK,0,SA,"SuperSport Park, Centurion",Centurion
+1426559,2025-01-03,2025-01-05,AUS,IND,0,AUS,Sydney Cricket Ground,Sydney
+1432218,2025-01-03,2025-01-06,SA,PAK,0,SA,"Newlands, Cape Town",Cape Town
+1442218,2025-01-17,2025-01-19,PAK,WI,0,PAK,Multan Cricket Stadium,Multan
+1442219,2025-01-25,2025-01-27,PAK,WI,0,WI,Multan Cricket Stadium,Multan
+1459906,2025-01-29,2025-02-01,SL,AUS,0,AUS,Galle International Stadium,Galle
+1459907,2025-02-06,2025-02-09,SL,AUS,0,AUS,Galle International Stadium,Galle
+1449769,2025-06-11,2025-06-14,AUS,SA,1,SA,Lord's,London
+1485503,2025-06-17,2025-06-21,SL,BAN,0,draw,Galle International Stadium,Galle
+1448349,2025-06-20,2025-06-24,ENG,IND,0,ENG,Headingley,Leeds
+1472517,2025-06-25,2025-06-27,WI,AUS,0,AUS,Kensington Oval,Bridgetown
+1485504,2025-06-25,2025-06-28,SL,BAN,0,SL,Sinhalese Sports Club Ground,Colombo
+1448350,2025-07-02,2025-07-06,ENG,IND,0,IND,Edgbaston,Birmingham
+1472518,2025-07-03,2025-07-06,WI,AUS,0,AUS,"National Cricket Stadium, St George's, Grenada",St George's
+1448351,2025-07-10,2025-07-14,ENG,IND,0,ENG,Lord's,London
+1472519,2025-07-12,2025-07-14,WI,AUS,0,AUS,Sabina Park,Kingston
+1448352,2025-07-23,2025-07-27,ENG,IND,0,draw,Old Trafford,Manchester
+1448353,2025-07-31,2025-08-04,ENG,IND,0,IND,The Oval,London
+1479569,2025-10-02,2025-10-04,IND,WI,0,IND,"Narendra Modi Stadium, Ahmedabad",Ahmedabad
+1479570,2025-10-10,2025-10-14,IND,WI,0,IND,Arun Jaitley Stadium,Delhi
+1501893,2025-10-12,2025-10-15,PAK,SA,0,PAK,"Gaddafi Stadium, Lahore",Lahore
+1501894,2025-10-20,2025-10-23,PAK,SA,0,SA,Rawalpindi Cricket Stadium,Rawalpindi
+1479571,2025-11-14,2025-11-16,IND,SA,0,SA,"Eden Gardens, Kolkata",Kolkata
+1455611,2025-11-21,2025-11-22,AUS,ENG,0,AUS,Perth Stadium,Perth
+1479572,2025-11-22,2025-11-26,IND,SA,0,SA,"Barsapara Cricket Stadium, Guwahati",Guwahati
+1491732,2025-12-02,2025-12-06,NZ,WI,0,draw,"Hagley Oval, Christchurch",Christchurch
+1455612,2025-12-04,2025-12-07,AUS,ENG,0,AUS,Brisbane Cricket Ground,Brisbane
+1491733,2025-12-10,2025-12-12,NZ,WI,0,NZ,"Basin Reserve, Wellington",Wellington
+1455613,2025-12-17,2025-12-21,AUS,ENG,0,AUS,Adelaide Oval,Adelaide
+1491734,2025-12-18,2025-12-22,NZ,WI,0,NZ,"Bay Oval, Mount Maunganui",Mount Maunganui
+1455614,2025-12-26,2025-12-27,AUS,ENG,0,ENG,Melbourne Cricket Ground,Melbourne
+1455615,2026-01-04,2026-01-08,AUS,ENG,0,AUS,Sydney Cricket Ground,Sydney
+1532486,2026-05-08,2026-05-12,BAN,PAK,0,BAN,"Shere Bangla National Stadium, Mirpur",Dhaka
+1532487,2026-05-16,2026-05-20,BAN,PAK,0,BAN,Sylhet International Cricket Stadium,Sylhet
+1496571,2026-06-04,2026-06-07,ENG,NZ,0,ENG,Lord's,London
+1496572,2026-06-17,2026-06-21,ENG,NZ,0,NZ,The Oval,London
+1496573,2026-06-25,2026-06-29,ENG,NZ,0,NZ,Trent Bridge,Nottingham
+1538311,2026-06-25,2026-06-28,WI,SL,0,WI,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1538312,2026-07-03,2026-07-07,WI,SL,0,draw,"Sir Vivian Richards Stadium, North Sound, Antigua",North Sound
+1538630,2026-07-25,2026-07-28,WI,PAK,0,WI,"Brian Lara Stadium, Tarouba, Trinidad",Tarouba
+1538631,2026-08-02,2026-08-05,WI,PAK,0,PAK,"Queen's Park Oval, Port of Spain, Trinidad",Port of Spain
+1527273,2026-08-13,2026-08-16,AUS,BAN,0,BAN,"Marrara Cricket Ground, Darwin",Darwin
+1544001,2026-08-15,2026-08-19,SL,IND,0,IND,Galle International Stadium,Galle
+1496582,2026-08-19,2026-08-21,ENG,PAK,0,ENG,Headingley,Leeds
+1527274,2026-08-22,2026-08-23,AUS,BAN,0,AUS,"Great Barrier Reef Arena, Mackay",Mackay
+1544002,2026-08-23,2026-08-27,SL,IND,0,draw,Sinhalese Sports Club Ground,Colombo
+1496583,2026-08-27,2026-08-30,ENG,PAK,0,ENG,Lord's,London
+1496584,2026-09-09,2026-09-12,ENG,PAK,0,ENG,Edgbaston,Birmingham
+1525659,2026-10-09,2026-10-13,SA,AUS,0,AUS,"Kingsmead, Durban",Durban
+1525660,2026-10-18,2026-10-22,SA,AUS,0,SA,"St George's Park, Gqeberha",Gqeberha
+1525661,2026-10-27,2026-10-31,SA,AUS,0,SA,"Newlands, Cape Town",Cape Town
+1553295,2026-10-28,2026-10-31,BAN,WI,0,WI,"Shere Bangla National Stadium, Mirpur",Dhaka
+1553296,2026-11-05,2026-11-09,BAN,WI,0,draw,Sylhet International Cricket Stadium,Sylhet
+1550711,2026-11-09,2026-11-13,PAK,SL,0,draw,Rawalpindi Cricket Stadium,Rawalpindi
+1525662,2026-11-15,2026-11-19,SA,BAN,0,SA,"Wanderers Stadium, Johannesburg",Johannesburg
+1550712,2026-11-17,2026-11-20,PAK,SL,0,PAK,Rawalpindi Cricket Stadium,Rawalpindi
+1539442,2026-11-19,2026-11-23,NZ,IND,0,draw,"Basin Reserve, Wellington",Wellington
+1525663,2026-11-23,2026-11-25,SA,BAN,0,SA,"SuperSport Park, Centurion",Centurion
+1539443,2026-11-27,2026-12-01,NZ,IND,0,draw,"Hagley Oval, Christchurch",Christchurch
+1528711,2026-12-09,2026-12-13,AUS,NZ,0,draw,Perth Stadium,Perth
+1525671,2026-12-17,2026-12-20,SA,ENG,0,ENG,"Wanderers Stadium, Johannesburg",Johannesburg
+1528712,2026-12-17,2026-12-21,AUS,NZ,0,NZ,Adelaide Oval,Adelaide
