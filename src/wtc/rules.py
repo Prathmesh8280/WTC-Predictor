@@ -12,6 +12,7 @@ rounding to two decimals happens only for display.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 
@@ -34,6 +35,13 @@ FINALISTS = 2
 # series-wins and away-PCT criteria. The two official documents disagree:
 RANKINGS_DATE_COMPETITION_REGULATIONS = "2027-04-01"  # Reg. 9.6
 RANKINGS_DATE_PLAYING_CONDITIONS = "2027-04-30"  # PC 16.12.4 (Oct 2026)
+
+# End of the Competition Window. The same two documents disagree again, and only
+# matters count under Reg. 4.2 that are "completed within the Competition Window".
+# The engine deliberately does not choose between them: it reports any fixture that
+# falls between the two dates so a human can resolve it (validation report, AUD-06).
+WINDOW_END_COMPETITION_REGULATIONS = date(2027, 3, 31)  # CR: "June 2025 to end of March 2027"
+WINDOW_END_PLAYING_CONDITIONS = date(2027, 4, 30)  # PC 16.12.4 / 16.13.1: "Friday 30 April 2027"
 
 
 def points_for(match: Match, team: str) -> int:

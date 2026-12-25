@@ -3,7 +3,10 @@
     python -m wtc standings                     # table as of the data snapshot
     python -m wtc fixtures                      # remaining fixtures
     python -m wtc scenario scenarios/india_5_0.yaml
-    python -m wtc scenario FILE --rankings rankings.yaml --exact-limit 12 --json
+    python -m wtc scenario FILE --rankings rankings.yaml --method match --json
+
+The data directory is found automatically in a source checkout or an editable
+install; otherwise pass --data or set $WTC_DATA_DIR.
 """
 
 from __future__ import annotations
@@ -12,24 +15,23 @@ import argparse
 import sys
 from pathlib import Path
 
-import yaml
-
-from .data_loader import DATA_DIR, load_dataset
-from .qualification import DEFAULT_EXACT_LIMIT, evaluate
+from .data_loader import find_data_dir, load_dataset
+from .qualification import DEFAULT_MAX_COMBINATIONS, evaluate
 from .report import render_fixtures, render_text, to_json
 from .scenario import apply_scenario, load_scenario
+from .yamlio import load_yaml
 
 
 def _load_rankings(path: str | None) -> dict[str, int] | None:
     if not path:
         return None
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    raw = load_yaml(path) or {}
     return {str(k).upper(): int(v) for k, v in (raw.get("rankings") or raw).items()}
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="wtc", description="WTC 2025-27 qualification engine")
-    p.add_argument("--data", default=str(DATA_DIR), help="data directory")
+    p.add_argument("--data", default=None, help="data directory (default: $WTC_DATA_DIR or ./data)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     for name in ("standings", "scenario"):
@@ -37,12 +39,27 @@ def main(argv: list[str] | None = None) -> int:
         if name == "scenario":
             sp.add_argument("file", help="scenario YAML file")
         sp.add_argument("--rankings", help="YAML of ICC Test ranking positions (tie-break 3)")
-        sp.add_argument("--exact-limit", type=int, default=DEFAULT_EXACT_LIMIT)
+        sp.add_argument(
+            "--max-combinations",
+            type=int,
+            default=DEFAULT_MAX_COMBINATIONS,
+            help="largest number of series-level combinations enumerated exactly "
+            f"(default {DEFAULT_MAX_COMBINATIONS:,}); above it, conservative bounds are used",
+        )
+        sp.add_argument(
+            "--method",
+            choices=("series", "match", "bounds"),
+            help="force a qualification method instead of choosing automatically",
+        )
         sp.add_argument("--json", action="store_true")
     sub.add_parser("fixtures")
 
     a = p.parse_args(argv)
-    ds = load_dataset(Path(a.data))
+    try:
+        ds = load_dataset(Path(a.data) if a.data else find_data_dir())
+    except FileNotFoundError as e:
+        print(str(e), file=sys.stderr)
+        return 2
 
     if a.cmd == "fixtures":
         print(render_fixtures(ds.fixtures))
@@ -55,8 +72,19 @@ def main(argv: list[str] | None = None) -> int:
         matches = apply_scenario(matches, sc)
         title = f"WTC 2025-27 standings - scenario: {sc.name}"
 
-    ev = evaluate(ds.series, matches, _load_rankings(a.rankings), a.exact_limit)
-    print(to_json(ev) if a.json else render_text(ev, title))
+    ev = evaluate(
+        ds.series,
+        matches,
+        _load_rankings(a.rankings),
+        max_combinations=a.max_combinations,
+        method=a.method,
+    )
+    if a.json:
+        print(to_json(ev, ds.warnings))
+    else:
+        print(render_text(ev, title))
+        for w in ds.warnings:
+            print(f"Data note: {w}")
     return 0
 
 

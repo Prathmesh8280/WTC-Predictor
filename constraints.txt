@@ -1,0 +1,11 @@
+# Exact versions the test suite was last run against (2026-12-26, CPython 3.14.4).
+# Use for a reproducible environment:
+#     pip install -e ".[dev]" -c constraints.txt
+# The dependency ranges in pyproject.toml stay deliberately loose; this file pins.
+PyYAML==6.0.5
+pytest==9.2.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+colorama==0.4.6

@@ -20,23 +20,19 @@ import pytest
 import yaml
 
 from helpers import match, series
-from wtc.data_loader import DATA_DIR, load_dataset
+from wtc.data_loader import find_data_dir
 from wtc.qualification import Status, evaluate
 from wtc.rules import points_percentage, to_percent_2dp
 from wtc.scenario import HypotheticalDeduction, Scenario, apply_scenario, load_scenario
+from wtc.yamlio import DuplicateKeyError
 from wtc.standings import compute_records
 from wtc.tiebreak import AWAY_PCT, SERIES_WINS, rank_teams
 
 IND_AUS = [f"IND-AUS-T{i}" for i in range(1, 6)]
 
 
-@pytest.fixture(scope="module")
-def ds():
-    return load_dataset()
-
-
 def _raw(name):
-    return yaml.safe_load((DATA_DIR / name).read_text(encoding="utf-8"))
+    return yaml.safe_load((find_data_dir() / name).read_text(encoding="utf-8"))
 
 
 def _row(table, team):
@@ -155,8 +151,9 @@ def test_match_dates_are_consistent():
     played = _raw("results.yaml")["matches"]
     fixtures = _raw("fixtures.yaml")["matches"]
     for m in played:
-        assert m["start"] < snapshot and m["end"] >= m["start"], m["id"]
-        assert m["end"] - m["start"] <= timedelta(days=4), m["id"]
+        assert m["start"] < snapshot, m["id"]
+        # AUD-07 regression: `end` is the scheduled last day, never the actual finish.
+        assert m["end"] - m["start"] == timedelta(days=4), m["id"]
     for m in fixtures:
         assert m["start"] >= snapshot, m["id"]
     # Tests within a series are in chronological order.
@@ -399,27 +396,45 @@ def test_duplicate_match_in_data_is_rejected(ds):
         compute_records(ds.series, moved)
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-01: duplicate YAML keys silently keep the last value")
 def test_duplicate_outcome_in_scenario_file_is_rejected(tmp_path: Path):
+    """AUD-01 regression: a repeated match id must not silently win."""
     f = tmp_path / "dup.yaml"
     f.write_text("outcomes:\n  IND-AUS-T1: IND\n  IND-AUS-T1: AUS\n", encoding="utf-8")
-    with pytest.raises(ValueError):
+    with pytest.raises(DuplicateKeyError, match="IND-AUS-T1"):
         load_scenario(f)
+    # A file without duplicates still loads.
+    ok = tmp_path / "ok.yaml"
+    ok.write_text("outcomes:\n  IND-AUS-T1: IND\n  IND-AUS-T2: AUS\n", encoding="utf-8")
+    assert load_scenario(ok).outcomes == {"IND-AUS-T1": "IND", "IND-AUS-T2": "AUS"}
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-02: a recorded penalty can be entered again")
 def test_recorded_penalty_cannot_be_added_twice(ds):
-    with pytest.raises(ValueError):
-        apply_scenario(ds.matches, Scenario(deductions=[
-            HypotheticalDeduction("ENG-IND-T3", "ENG", 2)]))
+    """AUD-02 regression: England's recorded -2 at Lord's must not be doubled."""
+    dup = Scenario(deductions=[HypotheticalDeduction("ENG-IND-T3", "ENG", 2)])
+    with pytest.raises(ValueError, match="already has a recorded deduction"):
+        apply_scenario(ds.matches, dup)
+    # The recorded total is unchanged by the failed attempt.
+    assert compute_records(ds.series, ds.completed)["ENG"].deductions == 14
+    # An explicit override replaces the recorded deduction instead of adding to it.
+    changed = apply_scenario(ds.matches, dup, allow_override=True)
+    assert compute_records(ds.series, [m for m in changed if m.is_played])["ENG"].deductions == 14
+    bigger = Scenario(deductions=[HypotheticalDeduction("ENG-IND-T3", "ENG", 5)])
+    changed = apply_scenario(ds.matches, bigger, allow_override=True)
+    assert compute_records(ds.series, [m for m in changed if m.is_played])["ENG"].deductions == 17
+    # Two hypothetical deductions for the same team in one match are rejected outright.
+    twice = Scenario(outcomes={"IND-AUS-T1": "IND"}, deductions=[
+        HypotheticalDeduction("IND-AUS-T1", "IND", 1),
+        HypotheticalDeduction("IND-AUS-T1", "IND", 2)])
+    with pytest.raises(ValueError, match="more than one hypothetical deduction"):
+        apply_scenario(ds.matches, twice)
 
 
 # --------------------------------------------------------------------------------------
 # 6. Qualification status before the Boxing Day Tests
 # --------------------------------------------------------------------------------------
 
-def test_status_of_teams_that_bounds_get_right(ds):
-    ev = evaluate(ds.series, ds.matches)
+def test_status_before_boxing_day(ds, live):
+    ev = live
     # Independent exhaustive enumeration (audit/independent_exact.py, 979,776 combinations)
     for t in ("SA", "NZ", "AUS", "IND", "ENG"):
         assert ev.outlook[t].status is Status.IN_CONTENTION, t
@@ -427,12 +442,14 @@ def test_status_of_teams_that_bounds_get_right(ds):
         assert ev.outlook[t].status is Status.ELIMINATED, t
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-03: bounds mode reports BAN in contention; "
-                                       "exhaustive enumeration shows BAN is eliminated")
-def test_bangladesh_is_eliminated_before_boxing_day(ds):
+def test_bangladesh_is_eliminated_before_boxing_day(ds, live):
     # BAN max 68/144 = 47.22 needs SA, AUS, IND, NZ all below it or SA above and the rest
     # below. AUS (< 124.67 pts) and IND (< 102 pts) cannot both stay below 47.22: their
     # five Tests against each other give them at least 40 points combined, but they can
     # take at most 12 + 24 = 36 between them.
-    ev = evaluate(ds.series, ds.matches)
-    assert ev.outlook["BAN"].status is Status.ELIMINATED
+    assert live.method == "series"
+    assert live.outlook["BAN"].status is Status.ELIMINATED
+    assert live.outlook["BAN"].combinations_top_two == 0
+    # The conservative fallback cannot see this and still says "in contention".
+    bounds = evaluate(ds.series, ds.matches, method="bounds")
+    assert bounds.outlook["BAN"].status is Status.IN_CONTENTION

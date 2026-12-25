@@ -3,7 +3,8 @@
 # id      HOME-AWAY-T<n>  (unique: each home/away pairing is a single series)
 # series  ICC series number (Competition Regulations, Schedule 1; see series.yaml)
 # result  winning team code, or draw / tie / excluded
-# start/end  officially published match dates (scheduled window; `note` records an early finish)
+# start/end  the scheduled five-day window: `end` is always `start` + 4 days.
+#            An early finish is recorded in `note`, never in `end` (validation report, AUD-07).
 # deductions  WTC points deducted for Penalty Overs in that match (Reg. 9.3)
 # sources ids in sources.yaml - all official (ICC / national boards)
 #
@@ -33,10 +34,10 @@ matches:
   # ---- Series 3: West Indies v Australia (3) ----
   - {id: WI-AUS-T1, series: 3, test: 1, home: WI, away: AUS, venue: "Kensington Oval, Bridgetown", start: 2025-06-25, end: 2025-06-29,
      result: AUS, note: "AUS won by 159 runs (ended day 3)", sources: [cwi_wi_aus_t1, ca_wi_aus_t1]}
-  - {id: WI-AUS-T2, series: 3, test: 2, home: WI, away: AUS, venue: "National Stadium, St George's", start: 2025-07-03, end: 2025-07-06,
-     result: AUS, note: "AUS won by 133 runs", sources: [cwi_wi_aus_t2, ca_wi_aus_t2]}
-  - {id: WI-AUS-T3, series: 3, test: 3, home: WI, away: AUS, venue: "Sabina Park, Kingston (day-night)", start: 2025-07-12, end: 2025-07-14,
-     result: AUS, note: "AUS won by 176 runs", sources: [cwi_results_sabina, icc_wi_aus_t3]}
+  - {id: WI-AUS-T2, series: 3, test: 2, home: WI, away: AUS, venue: "National Stadium, St George's", start: 2025-07-03, end: 2025-07-07,
+     result: AUS, note: "AUS won by 133 runs (ended day 4)", sources: [cwi_wi_aus_t2, ca_wi_aus_t2]}
+  - {id: WI-AUS-T3, series: 3, test: 3, home: WI, away: AUS, venue: "Sabina Park, Kingston (day-night)", start: 2025-07-12, end: 2025-07-16,
+     result: AUS, note: "AUS won by 176 runs (ended day 3)", sources: [cwi_results_sabina, icc_wi_aus_t3]}
 
   # ---- Series 4: India v West Indies (2) ----
   - {id: IND-WI-T1, series: 4, test: 1, home: IND, away: WI, venue: "Narendra Modi Stadium, Ahmedabad", start: 2025-10-02, end: 2025-10-06,
@@ -125,7 +126,7 @@ matches:
      sources: [icc_eng_pak_t3]}
 
   # ---- Series 15: Australia v Bangladesh (2) ----
-  - {id: AUS-BAN-T1, series: 15, test: 1, home: AUS, away: BAN, venue: "Marrara Stadium, Darwin", start: 2026-08-13, end: 2026-08-16,
+  - {id: AUS-BAN-T1, series: 15, test: 1, home: AUS, away: BAN, venue: "Marrara Stadium, Darwin", start: 2026-08-13, end: 2026-08-17,
      result: BAN, note: "BAN won by 9 wkts (ended day 4)", sources: [ca_aus_ban_t1, icc_aus_ban_t1]}
   - {id: AUS-BAN-T2, series: 15, test: 2, home: AUS, away: BAN, venue: "Great Barrier Reef Arena, Mackay", start: 2026-08-22, end: 2026-08-26,
      result: AUS, note: "AUS won by an innings and 51 runs (ended day 2); series 1-1", sources: [icc_aus_ban_t2, ca_aus_ban_t2]}

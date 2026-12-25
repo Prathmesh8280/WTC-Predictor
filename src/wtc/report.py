@@ -35,12 +35,31 @@ def render_text(ev: Evaluation, title: str = "WTC 2025-27 standings") -> str:
     lines.append(f"Qualification method: {ev.method}")
     for n in ev.notes:
         lines.append(f"Note: {n}")
+    if ev.remaining:
+        lines.append(
+            "Note: 'Top2' counts outcome combinations in which a team finishes in the "
+            "top two. They are counts, not probabilities: a draw is not as likely as a win."
+        )
+    if ev.remaining:
+        hdr2 = f"{'Team':<14}{'Top2':>14}{'Tie':>12}{'of':>14}"
+        lines += ["", hdr2, "-" * len(hdr2)]
+        for row in ev.table:
+            o = ev.outlook[row.team]
+            lines.append(
+                f"{row.record.name:<14}{o.combinations_top_two:>14,}"
+                f"{o.combinations_unresolved:>12,}{o.combinations_total:>14,}"
+            )
     for row in ev.table:
         if row.tied_with or row.unresolved:
             lines.append(
                 f"Tie: {row.record.name} level with {', '.join(row.tied_with)}"
                 f" - decided by {row.decided_by}. {row.note}".rstrip()
             )
+    if ev.remaining and any(r.tied_with or r.unresolved for r in ev.table):
+        lines.append(
+            "Note: the ICC applies the tie-break criteria only at the end of the Round "
+            "Stage; their use in an interim table is this engine's convention."
+        )
     return "\n".join(lines)
 
 
@@ -54,7 +73,7 @@ def render_fixtures(fixtures: list[Match]) -> str:
     return "\n".join(lines)
 
 
-def to_json(ev: Evaluation) -> str:
+def to_json(ev: Evaluation, warnings: list[str] | None = None) -> str:
     def pct(v):
         d = to_percent_2dp(v)
         return None if d is None else float(d)
@@ -87,10 +106,21 @@ def to_json(ev: Evaluation) -> str:
                 "max_pct": pct(o.max_pct),
                 "status": o.status.value,
                 "status_note": o.note,
+                # Counts of outcome combinations, not probabilities.
+                "combinations_top_two": o.combinations_top_two,
+                "combinations_unresolved": o.combinations_unresolved,
+                "combinations_total": o.combinations_total,
             }
         )
     return json.dumps(
-        {"method": ev.method, "notes": ev.notes, "standings": rows,
-         "remaining_fixtures": [m.match_id for m in ev.remaining]},
+        {
+            "method": ev.method,
+            "notes": ev.notes,
+            "data_notes": list(warnings or []),
+            "combinations": ev.combinations,
+            "series_combinations": ev.series_combinations,
+            "standings": rows,
+            "remaining_fixtures": [m.match_id for m in ev.remaining],
+        },
         indent=2,
     )

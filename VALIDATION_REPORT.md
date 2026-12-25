@@ -6,7 +6,11 @@
 | Audit date | 26 December 2026 (snapshot: before the Boxing Day Tests) |
 | Scope | Data, qualification engine, scenarios, penalties, code quality and reproducibility |
 | Method | Independent reconstruction from official sources and Cricsheet; hand-calculated expectations; exhaustive enumeration written without using the engine |
-| **Verdict** | **CONDITIONAL PASS** (see section 9) |
+| **Verdict** | **PASS** after remediation (part 2, section 13). The original audit verdict was CONDITIONAL PASS. |
+
+> **Parts 1 and 2.** Sections 1-9 are the original audit of commit `f23986b`, left as
+> written. Sections 10-13 record the remediation that followed and carry the final
+> verdict. Where the two disagree, part 2 is current.
 
 No core implementation or data file was changed during this audit. Discrepancies are
 reported below for review. The audit added only:
@@ -490,3 +494,277 @@ All sources were retrieved on **26 December 2026**. Wikipedia was not used as ev
 2. Fix AUD-02: block deductions that repeat a recorded penalty.
 3. Fix AUD-03: make the 26-Dec status exact (per-series enumeration), or clearly label bounds-mode statuses.
 4. Correct the README claim in AUD-05, and fix or document AUD-04.
+
+---
+---
+
+# Part 2: Remediation
+
+| | |
+|---|---|
+| Remediation date | 26 December 2026 |
+| Base commit | `f7eae85` (part 1 audit) |
+| Scope | AUD-01 to AUD-13 |
+| Data changes | 3 `end` fields normalised (AUD-07). No result, penalty, fixture or standings value changed. |
+| **Final verdict** | **PASS** (section 13) |
+
+## 10. Issues resolved
+
+### Major
+
+**AUD-01 — Duplicate YAML keys silently overwrote outcomes. RESOLVED.**
+
+`src/wtc/yamlio.py` adds `StrictLoader`, a `yaml.SafeLoader` subclass whose
+`construct_mapping` raises `DuplicateKeyError` naming the key, line and column. Every
+YAML read in the project now goes through it: scenario files, all five data files, and
+the `--rankings` file. A repeated match id is an error instead of a silent overwrite.
+
+```
+$ python -m wtc scenario dup.yaml
+DuplicateKeyError: dup.yaml: duplicate key 'IND-AUS-T1' at line 3, column 3
+```
+
+**AUD-02 — A recorded penalty could be entered twice. RESOLVED.**
+
+`apply_scenario` now rejects a hypothetical deduction for a (match, team) pair that
+already carries a recorded ICC penalty, because the ICC imposes at most one over-rate
+sanction per team per match. The error names the recorded total. With
+`allow_override=True` the hypothetical deduction **replaces** the recorded one rather
+than adding to it, as the remediation brief requires. Two hypothetical deductions for
+the same team in the same match are rejected outright, and a deduction for a team that
+did not play the match is rejected at the scenario layer rather than deep in `Match`.
+
+Re-entering England's −2 at Lord's used to make their total 16; it is now an error, and
+an explicit override of the same size leaves the total at 14.
+
+**AUD-03 — Bangladesh mislabelled, and the default method was conservative. RESOLVED.**
+
+The default is now exact series-level enumeration, with bounds kept only as a fallback
+above `--max-combinations` (default 2,000,000).
+
+*Why aggregating is exact.* Points, points percentage, away points percentage and
+series wins depend only on how many Tests of a series were won, lost and drawn, never
+on which Test produced which result. So the remaining Tests of each series collapse to
+(home wins, away wins, draws). The 17 outstanding fixtures give 979,776 aggregates in
+place of 129,140,163 match-level combinations, a factor of 132.
+
+*How it was made fast.*
+- **Fixed denominators.** Every remaining Test is played in every combination, so each
+  team's final Test count — and therefore the denominator of its points percentage —
+  is known in advance. Scaling each team's net points by
+  `lcm(denominators)/denominator` turns every points-percentage comparison into one
+  between plain integers, with no loss of exactness. The same trick is applied to away
+  points percentage.
+- **Pre-computed contributions.** Each series aggregate's effect on the two teams'
+  scaled points, scaled away points and series wins is computed once, before the walk.
+- **Incremental walk.** A depth-first walk applies and undoes one series' contribution
+  at a time rather than rebuilding totals per leaf. Series are ordered with the largest
+  branching factor innermost, which minimises the number of intermediate nodes.
+- **Field pruning.** A team with two rivals whose worst case beats its best case can
+  never be in the top two, and those two rivals are above it in every combination, so
+  dropping it cannot change anyone else's top-two membership. That is proved in the
+  code comment and shrinks the per-leaf sort from 9 teams to 6 here.
+
+*Tie-breaking is preserved.* The leaf sorts on scaled points percentage; only when the
+2nd and 3rd values are equal does it run the full ICC sequence — series wins, then away
+points percentage, then ICC Test rankings — mirroring `tiebreak._resolve` clause for
+clause, including skipping away points percentage when it is undefined for any team in
+the tied block, and leaving a block unresolved when rankings are missing.
+
+*Multiplicities preserved.* Each aggregate carries the multinomial coefficient
+`n!/(h! a! d!)` for the orderings it stands for, so the reported counts are match-level
+counts, not aggregate counts. Totals reconcile exactly: every team's
+`combinations_total` is 3^17 = 129,140,163, and the top-two counts sum to twice that,
+since exactly two teams reach the final in every combination. The aggregates are
+explicitly **not** equally likely — a 1-1 split of a two-Test series covers twice as
+many orderings as a 2-0 sweep — which is what makes the counts usable for probability
+work later. Both the text and JSON output label them counts, not probabilities.
+
+*Bangladesh.* Now correctly `eliminated`, in 0 of 129,140,163 combinations reaching the
+top two. The hand proof in part 1, section 5 is reproduced in the test.
+
+### Minor
+
+| ID | Status | What was done |
+|---|---|---|
+| AUD-04 | **Mitigated** | `find_data_dir()` searches `$WTC_DATA_DIR`, the checkout, the package directory and `./data`, and raises a `FileNotFoundError` listing every path tried and naming the fix. `DATA_DIR` resolves lazily, so importing `wtc` no longer depends on the layout, and the CLI exits 2 with that message instead of a traceback. Not fully resolved: see section 11. |
+| AUD-05 | **Resolved** | `NO_FUTURE_PENALTIES` is stated in the module docstring, in every `qualified` / `eliminated` status note, as a standing note on every evaluation, and in the README. The README no longer calls these statuses "always correct". |
+| AUD-06 | **Resolved as far as the ICC allows** | Both window end dates are recorded in `rules.py`. `load_dataset` returns `warnings` flagging any fixture between them, and any fixture with no published date; the CLI prints them as "Data note". The engine does not choose a date, per the brief. |
+| AUD-07 | **Resolved** | The three `end` fields holding an actual finish (WI-AUS-T2, WI-AUS-T3, AUS-BAN-T1) now hold the scheduled last day, with the early finish moved into `note`. The file header states the rule and a test enforces `end == start + 4 days` for all 54 played Tests. |
+| AUD-08 | **Resolved by disclosure** | When an interim table is decided by a tie-break, the output now says the ICC applies these criteria only at the end of the Round Stage and that their use here is the engine's convention. |
+| AUD-09 | **Open by design** | "Series win" stays as documented. The ICC does not define it, so inventing a rule would be an unsupported assumption. |
+| AUD-10 | **Open by design** | No `abandoned` outcome was added. The rules do not say whether a weather-abandoned Test scores 4 points and counts in the denominator; guessing would bake in an unsupported assumption. Documented instead. |
+| AUD-11 | **Resolved by disclosure** | Half-up rounding is documented against the ICC's inconsistency (it rounds 13/84 to 15.48 but truncates 38/144 to 26.38). JSON already carries `pct_exact` as an exact fraction, so no consumer need rely on the rounded value. |
+| AUD-12 | **Resolved** | Scenario values that are YAML booleans (`no`, `yes`, `on`, `off`) now raise an error naming the key and suggesting quotes, instead of surfacing as `'False'`. Nulls, lists and mappings are rejected too. |
+| AUD-13 | **Partly resolved** | `constraints.txt` pins the exact versions the suite was last run against. Version support is now stated honestly rather than implied: see section 11. |
+
+### API changes
+
+`evaluate()`'s `exact_limit` (a count of fixtures) is replaced by `max_combinations`
+(a count of series-level aggregates) plus `method=` to force `series`, `match` or
+`bounds`. The CLI flag `--exact-limit` becomes `--max-combinations`, and `--method` is
+new. `TeamOutlook` and `Evaluation` gained combination-count fields; nothing was
+removed from either. The two tests that used `exact_limit` were updated.
+
+## 11. Remaining issues and why
+
+1. **AUD-04 is mitigated, not fixed.** Making `pip install .` work would mean moving
+   `data/` inside the package, which would contradict the documented project layout
+   and the paths used throughout the README and the audit scripts. The failure is now
+   a clear, actionable message rather than a stray traceback, and the documented
+   editable install works. Fixing it properly is a layout decision, not a bug fix.
+2. **Only CPython 3.14.4 was exercised.** No other interpreter is installed on this
+   machine, so `requires-python = ">=3.11"` rests on inspection of the source (nothing
+   newer than 3.11 syntax is used), not on a test run. A CI matrix across 3.11-3.14
+   would settle it; none was added, because that would start workflow runs on the
+   GitHub account without being asked.
+3. **AUD-09 and AUD-10 stay open on purpose.** The ICC does not define "series win"
+   and does not say how a weather-abandoned Test is scored. Both are documented
+   assumptions, and the brief asks for unresolved regulatory conflicts to be preserved.
+4. **The competition-window conflict is reported, not resolved** (AUD-06). It needs an
+   ICC ruling. No current fixture falls between the two dates, so nothing turns on it
+   today; Pakistan v New Zealand is still undated and could.
+5. **Ties and future deductions are still outside the enumeration.** Both are rare.
+   Future deductions are the larger gap, and are now disclosed everywhere a status is
+   reported rather than only in the README.
+6. **Everything in part 1, section 9 still stands**, including the West Indies
+   misprint in the ICC's own article and the absence of a machine-readable official
+   table.
+
+## 12. Test results and benchmarks
+
+### Suite
+
+```
+$ python -m pytest -q
+82 passed in 9.6s
+```
+(9.6-12.0 s across runs; the machine was also running an unrelated build.)
+
+62 tests before remediation (29 original + 33 audit), 82 after. No test was deleted
+and no previously passing assertion was weakened.
+
+| File | Tests | Purpose |
+|---|---|---|
+| `test_rules.py` | 6 | Points table, PCT formula, deductions, series winner |
+| `test_tiebreak.py` | 5 | The ICC tie-break sequence |
+| `test_scenario_and_qualification.py` | 5 | Scenario parsing and statuses |
+| `test_dataset.py` | 13 | The real data against published ICC figures |
+| `test_audit_independent.py` | 33 | Part 1's independent audit tests |
+| `test_enumeration.py` | 20 | **New.** Series vs match enumeration, multiplicities |
+
+**The three expected failures are now passing regression tests**, each strengthened
+beyond the original reproduction:
+
+| Was | Now |
+|---|---|
+| `test_duplicate_outcome_in_scenario_file_is_rejected` (xfail) | Asserts `DuplicateKeyError` names the duplicated id, and that a clean file still loads |
+| `test_recorded_penalty_cannot_be_added_twice` (xfail) | Asserts the error, that the recorded total is untouched by the failed attempt, that an override replaces rather than adds, and that two hypothetical deductions for one team are rejected |
+| `test_bangladesh_is_eliminated_before_boxing_day` (xfail) | Asserts Bangladesh is eliminated with 0 top-two combinations under the default method, **and** that the bounds fallback still cannot see it |
+
+### Series vs match enumeration
+
+`method="match"` enumerates every Test and rebuilds the table with `compute_records`
+and `rank_teams` for each combination. It shares no arithmetic with the fast path, so
+agreement is real evidence. Seven tests compare the two on statuses **and on every
+combination count**, covering: all fixtures open; a partly played series (so an
+already-won Test feeds the series-win tie-break); a tie that needs the ICC rankings,
+with and without them supplied; a team with no away Tests, where the away criterion
+must be skipped; deductions and an excluded Test; and two cut-downs of the real data,
+one of them with rankings. All agree exactly.
+
+Order-independence — the assumption that makes aggregation sound — is tested directly:
+India beating Australia four times and drawing once gives identical totals, series
+wins, away PCT and combination counts whichever of the five Tests is the draw.
+
+### Independent cross-check
+
+`audit/independent_exact.py` does not import `wtc`. It reads the YAML itself, uses
+`Fraction` throughout rather than scaled integers, and was written during part 1
+before any of this code existed. It now carries multiplicities too. Its counts match
+the engine exactly:
+
+| Team | Independent script | Engine | Status |
+|---|---|---|---|
+| SA | 116,846,777 | 116,846,777 | in_contention |
+| AUS | 68,604,832 | 68,604,832 | in_contention |
+| NZ | 63,145,612 | 63,145,612 | in_contention |
+| IND | 9,356,442 | 9,356,442 | in_contention |
+| ENG | 326,663 | 326,663 | in_contention |
+| BAN, WI, SL, PAK | 0 | 0 | eliminated |
+
+Sum of top-two counts: 258,280,326 = 2 × 129,140,163. Exactly two finalists per
+combination, as it must be.
+
+### India's scenarios, re-verified
+
+Hand-calculated percentages, then the engine, then the independent script:
+
+| Scenario | India PCT (hand) | Engine | India in top two | Status |
+|---|---|---|---|---|
+| Win all 5 | 136/216 = 62.96 | 62.96 | 500,472 of 531,441 | in_contention |
+| Win 4, draw 1 | 128/216 = 59.26 | 59.26 | 404,217 of 531,441 | in_contention |
+| Win 4, lose 1 | 124/216 = 57.41 | 57.41 | 359,577 of 531,441 | in_contention |
+| Lose all 5 | 76/216 = 35.19 | 35.19 | 0 | **eliminated** |
+
+The independent script agrees on all four. For the two scenarios with a draw its count
+is exactly five times the engine's, five being the number of ways to place one draw
+among five Tests — the multiplicity handling, confirmed from the outside.
+
+Even a 5-0 sweep leaves India short in 30,969 of 531,441 combinations: South Africa
+beating England twice and drawing in Sri Lanka (116/168 = 69.05%) with New Zealand
+winning in Australia and Sri Lanka (132/192 = 68.75%) puts India third.
+
+### Benchmarks
+
+`python audit/benchmark.py`, CPython 3.14.4, Windows 11, single core.
+
+| Fixtures open | Series aggregates | Match combinations | `series` | `match` |
+|---|---|---|---|---|
+| 4 | 36 | 81 | 0.00 s | 0.07 s |
+| 6 | 216 | 729 | 0.00 s | 0.71 s |
+| 8 | 1,080 | 6,561 | 0.01 s | 7.24 s |
+| 10 | 6,480 | 59,049 | 0.03 s | not run |
+| **17 (live data)** | **979,776** | **129,140,163** | **3.52 s** | not run |
+
+- **Before:** the default produced bounds instantly but got Bangladesh wrong. The old
+  exact mode was capped at 10 fixtures and the README timed it at about 4 seconds;
+  the same work now takes 0.03 s.
+- **After:** the full 17-fixture question, previously not attempted at all, takes
+  3.5 seconds. Extrapolating the match-level rate from the 8-fixture row, the same
+  answer by brute force would take roughly 40 hours, so the saving is about 4 orders
+  of magnitude.
+- The independently written verifier takes 147 s for the same 979,776 aggregates,
+  which is the cost of `Fraction` arithmetic and per-leaf rebuilding. A 42x gap
+  between two correct implementations is the measure of the optimisation.
+- Suite runtime fell from 57 s to about 10 s, because the live evaluation moved to a
+  session-scoped fixture in `tests/conftest.py` instead of being recomputed per test.
+
+### Regression check
+
+The headline table is unchanged: the standings, points, deductions and percentages for
+all nine teams are identical to part 1, which in turn matched the ICC's published
+figures. The only status that changed is Bangladesh's, from `in_contention` to
+`eliminated`, which was the defect. `python -m wtc standings`, `fixtures`, `scenario`
+and `--json` all work, and both example scenario files still run.
+
+## 13. Final verdict
+
+**PASS.**
+
+- All three Major issues are fixed, each with a regression test that fails if the
+  defect returns.
+- Ten Minor issues are resolved, mitigated or documented. Three stay open on purpose:
+  two because the ICC's own rules are silent (AUD-09, AUD-10) and one because it is a
+  project-layout decision rather than a defect (AUD-04).
+- The exact enumeration is validated three ways: against a slow reference
+  implementation that shares no arithmetic with it, against an independently written
+  verifier that does not import the package, and against hand calculations.
+- Combination counts reconcile exactly to 3^17 and carry correct multiplicities, so
+  they can feed probability modelling later without being mistaken for probabilities.
+- No regression: 82 tests pass and the published standings are unchanged.
+
+The data verdict from part 1 is unaffected: 54/54 results, 7/7 penalties, 17/17
+fixtures and all nine standings rows reconcile with official sources.
+
+**Phase 2 has not been started**, as instructed.

@@ -17,7 +17,7 @@ simulation.
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python on macOS/Linux
+.venv/Scripts/python -m pip install -e ".[dev]" -c constraints.txt   # Windows; .venv/bin/python elsewhere
 
 python -m wtc standings                          # table as of 26 Dec 2026
 python -m wtc fixtures                           # the 17 remaining Tests
@@ -27,6 +27,11 @@ python -m pytest                                 # run the test suite
 ```
 
 If you haven't installed the package, set `PYTHONPATH=src` first.
+
+An editable install (`pip install -e .`) is required for the CLI to find `data/`,
+because the data files live outside the package. After a plain `pip install .`, pass
+`--data /path/to/data` or set `$WTC_DATA_DIR`; the error message says so too.
+`constraints.txt` pins the versions the suite was last run against.
 
 ### Scenario files
 
@@ -46,7 +51,13 @@ you change a completed one). Unknown ids are rejected.
 Options:
 - `--rankings FILE` supplies ICC Test ranking positions (`{IND: 1, AUS: 2, ...}`) for
   the last tie-breaker.
-- `--exact-limit N` sets the largest number of open fixtures that is checked exhaustively.
+- `--max-combinations N` caps the series-level combinations enumerated exactly
+  (default 2,000,000); above it the engine falls back to conservative bounds.
+- `--method series|match|bounds` forces a method instead of choosing automatically.
+
+Duplicate match ids in a scenario file are rejected rather than silently overwritten,
+and a hypothetical deduction for a team that already has a recorded ICC penalty in
+that match is rejected unless you explicitly override it (which replaces it).
 
 ---
 
@@ -61,16 +72,18 @@ data/
   standings.yaml   published table as of 26 Dec 2026, official checkpoints, source conflicts
 scenarios/         example scenario files
 src/wtc/
+  yamlio.py        YAML loading that rejects duplicate mapping keys
   models.py        domain types: Team codes, Series, Match, Outcome, Deduction, TeamRecord
   rules.py         ICC points table, points percentage (exact fractions), rounding
   standings.py     aggregate results into team records; series winners
   tiebreak.py      ranking with the ICC tie-break sequence; flags unresolved ties
   scenario.py      parse and apply hypothetical outcomes and deductions
-  qualification.py qualification status (final / exact enumeration / bounds)
+  qualification.py qualification status (final / series / match enumeration / bounds)
   data_loader.py   load and cross-validate the YAML data
   report.py        text and JSON output
   cli.py           command-line interface (python -m wtc)
 tests/             unit tests (synthetic) + tests against the real data
+audit/             independent cross-checks and benchmarks (do not import wtc)
 ```
 
 ---
@@ -101,13 +114,28 @@ to two decimals, matching the ICC table (for example 13/84 shows as 15.48).
 
 - **final**: every Test has a result, so the table decides. If an unresolved tie
   spans 2nd and 3rd place, the teams involved get the status `unresolved_tie`.
-- **exact**: when at most `--exact-limit` Tests remain (default 10, about 4 seconds),
-  every home win / away win / draw combination is checked. Ties that land on the
-  qualification line go through the full tie-break rules.
-- **bounds**: with more Tests remaining, each team's best and worst possible PCT are
-  compared. `qualified` and `eliminated` are always correct. `in_contention` is
-  conservative, so a team marked this way may in fact already be out once shared
-  fixtures are taken into account.
+- **series** (the default): every combination of remaining results is enumerated,
+  aggregated per series into (home wins, away wins, draws). Aggregating is exact,
+  because points, points percentage, away points percentage and series wins all
+  depend on those counts alone and not on which Test produced which result. The 17
+  fixtures outstanding on 26 Dec 2026 give 979,776 aggregates, covering all
+  129,140,163 match-level combinations in about 3.5 seconds.
+- **match**: the same question answered by enumerating every Test separately and
+  rebuilding the whole table each time. Hundreds of times slower, and kept as the
+  reference implementation that `series` is tested against.
+- **bounds**: used only when there are more aggregates than `--max-combinations`.
+  Each team's best and worst possible PCT are compared. `qualified` and `eliminated`
+  are correct; `in_contention` is conservative, so a team marked this way may in fact
+  already be out once shared fixtures are taken into account.
+
+Each team also gets `combinations_top_two`: how many outcome combinations put it in
+the final. Aggregates carry the number of match-level orderings they stand for, so
+these are match-level counts. They are **counts, not probabilities** - a draw is not
+as likely as a win, so they must not be read as odds.
+
+**Every status assumes no further over-rate deductions.** The enumeration covers home
+win / away win / draw only. A team shown as eliminated could still survive if its
+rivals were docked enough points; this cycle has already seen 55 penalty points.
 
 ---
 
@@ -182,8 +210,8 @@ in `sources.yaml` as `secondary` and are not cited as the record.
 
 - The snapshot is 26 Dec 2026 **before** the Boxing Day Tests (AUS v NZ 3rd Test and
   SA v ENG 2nd Test). Those two Tests are treated as fixtures.
-- **No further over-rate deductions** happen unless a scenario adds them. Min/max PCT
-  bounds ignore future deductions.
+- **No further over-rate deductions** happen unless a scenario adds them. This applies
+  to the min/max PCT bounds *and* to every `qualified` / `eliminated` status.
 - **Series win:** a completed series in which a team won more Tests than its opponent.
   A level series counts for neither team. A series counts only once every scheduled
   Test has an outcome, so in-progress series (AUS v NZ, SA v ENG) don't count yet.
@@ -212,7 +240,15 @@ in `sources.yaml` as `secondary` and are not cited as the record.
   `sources.yaml` marks each one `check: search` or `check: fetched`.
 - **ICC Test rankings** are not included, so a tie that survives the first two
   tie-breakers is reported as unresolved unless `--rankings` is given.
-- **Bounds mode** is conservative while more than 10 Tests remain. Raise
-  `--exact-limit` for an exact answer (12 fixtures take about 36 seconds).
+- **Bounds mode** is conservative, but it is now only reached above
+  `--max-combinations` aggregates, not in the default run.
+- **Ties and future deductions are not enumerated.** Both are rare and only matter at
+  the margins, but a status is exact only within home win / away win / draw.
+- **The end of the Competition Window is disputed** between the two ICC documents
+  (31 Mar 2027 in the Competition Regulations, 30 Apr 2027 in the Playing
+  Conditions). The engine does not choose: it reports any fixture that falls between
+  the two dates as a data note.
+- **Only CPython 3.14.4 has been exercised.** `requires-python` is `>=3.11` and the
+  code uses nothing newer, but 3.11 to 3.13 are untested here.
 - The data is a static snapshot. Results after 26 Dec 2026 must be added to
   `results.yaml`, moving them out of `fixtures.yaml`.

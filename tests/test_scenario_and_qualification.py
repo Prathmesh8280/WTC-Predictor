@@ -60,9 +60,9 @@ def test_final_status_when_all_played():
 
 def test_exact_and_bounds_methods_agree_on_certain_outcomes():
     ss, ms = _small_league()
-    exact = evaluate(ss, ms, exact_limit=5)
-    bounds = evaluate(ss, ms, exact_limit=0)
-    assert exact.method == "exact" and bounds.method == "bounds"
+    exact = evaluate(ss, ms, method="series")
+    bounds = evaluate(ss, ms, method="bounds")
+    assert exact.method == "series" and bounds.method == "bounds"
     for t in ("IND", "AUS"):
         assert exact.outlook[t].status is Status.QUALIFIED
     assert exact.outlook["ENG"].status is Status.ELIMINATED

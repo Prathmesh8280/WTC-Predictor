@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import itertools
 import sys
+from math import factorial
 from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
@@ -65,16 +66,27 @@ def main(argv):
     for s in open_series:
         n = left[s["number"]]
         key = f"{s['home']}-{s['away']}"
-        combos = [(hw, aw, n - hw - aw) for hw in range(n + 1) for aw in range(n + 1 - hw)]
+        combos = [
+            (hw, aw, n - hw - aw,
+             factorial(n) // (factorial(hw) * factorial(aw) * factorial(n - hw - aw)))
+            for hw in range(n + 1)
+            for aw in range(n + 1 - hw)
+        ]
         if key in constraints:
-            combos = [c for c in combos if c == constraints[key]]
+            combos = [c for c in combos if c[:3] == constraints[key]]
             assert combos, f"bad constraint {key}"
         options.append(combos)
     can_in, can_out, tie_hits = defaultdict(int), defaultdict(int), defaultdict(int)
     total = 0
+    weighted_total = 0
     pct_range = {k: [None, None] for k in TEAMS}
     for combo in itertools.product(*options):
         total += 1
+        # Each series aggregate stands for this many match-level orderings.
+        weight = 1
+        for c in combo:
+            weight *= c[3]
+        weighted_total += weight
         t = {k: dict(v) for k, v in base.items()}
         sw = defaultdict(int)
         for s in series:  # completed series wins
@@ -82,7 +94,7 @@ def main(argv):
                 hw, aw, _ = per_series[s["number"]]
                 if hw != aw:
                     sw[s["home"] if hw > aw else s["away"]] += 1
-        for s, (hw, aw, d) in zip(open_series, combo):
+        for s, (hw, aw, d, _w) in zip(open_series, combo):
             h, a = s["home"], s["away"]
             n = hw + aw + d
             t[h]["p"] += n; t[h]["pts"] += 12 * hw + 4 * d
@@ -106,18 +118,19 @@ def main(argv):
             tied = {k for k in TEAMS if key[k] == second}
             for k in TEAMS:
                 if k in tied:
-                    tie_hits[k] += 1
+                    tie_hits[k] += weight
                 elif key[k] > second:
-                    can_in[k] += 1
+                    can_in[k] += weight
                 else:
-                    can_out[k] += 1
+                    can_out[k] += weight
             continue
         for k in order[:2]:
-            can_in[k] += 1
+            can_in[k] += weight
         for k in order[2:]:
-            can_out[k] += 1
-    print(f"combinations enumerated: {total:,}  constraints: {constraints or 'none'}")
-    print(f"{'team':<5}{'min%':>8}{'max%':>8}{'top2':>10}{'out':>10}{'tie':>6}  status")
+            can_out[k] += weight
+    print(f"series-level combinations: {total:,}   match-level: {weighted_total:,}"
+          f"   constraints: {constraints or 'none'}")
+    print(f"{'team':<5}{'min%':>8}{'max%':>8}{'top2':>14}{'out':>14}{'tie':>8}  status")
     for k in TEAMS:
         if can_in[k] and not can_out[k] and not tie_hits[k]:
             st = "qualified"
@@ -126,7 +139,8 @@ def main(argv):
         else:
             st = "in_contention"
         lo, hi = pct_range[k]
-        print(f"{k:<5}{float(lo)*100:8.2f}{float(hi)*100:8.2f}{can_in[k]:>10}{can_out[k]:>10}{tie_hits[k]:>6}  {st}")
+        print(f"{k:<5}{float(lo)*100:8.2f}{float(hi)*100:8.2f}"
+              f"{can_in[k]:>14,}{can_out[k]:>14,}{tie_hits[k]:>8,}  {st}")
 
 
 if __name__ == "__main__":

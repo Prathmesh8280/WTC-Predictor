@@ -5,7 +5,6 @@ from decimal import Decimal
 
 import pytest
 
-from wtc.data_loader import load_dataset
 from wtc.models import TEAMS
 from wtc.qualification import Status, evaluate
 from wtc.rules import to_percent_2dp
@@ -14,11 +13,6 @@ from wtc.standings import compute_records
 from wtc.tiebreak import rank_teams, team_pct
 
 IND_AUS = [f"IND-AUS-T{i}" for i in range(1, 6)]
-
-
-@pytest.fixture(scope="module")
-def ds():
-    return load_dataset()
 
 
 def test_counts(ds):
@@ -92,9 +86,11 @@ def test_india_five_wins_against_australia_is_62_96(ds):
     assert ind.record.series_won == 3  # WI 2-0, SL 1-0, AUS 5-0
 
 
-def test_india_ceiling_before_boxing_day(ds):
-    ev = evaluate(ds.series, ds.matches)
-    assert ev.method == "bounds"
+def test_india_ceiling_before_boxing_day(ds, live):
+    ev = live
+    # The 17 remaining fixtures give 979,776 series-level combinations, well inside
+    # the default limit, so the default method is now exact (validation report, AUD-03).
+    assert ev.method == "series"
     assert to_percent_2dp(ev.outlook["IND"].max_pct) == Decimal("62.96")
     assert to_percent_2dp(ev.outlook["IND"].min_pct) == Decimal("35.19")  # 76/216
     assert ev.outlook["IND"].status is Status.IN_CONTENTION
