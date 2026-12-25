@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "cycle": "2025-27",
+    "generatedAt": "2026-01-01T00:00:00Z",
+    "dataAsOf": "2026-01-01",
+    "isPlaceholder": true,
+    "repoUrl": "github.com/example/wtc-predictor",
+    "methodology": "PLACEHOLDER — replace with one-line method summary"
+  },
+  "focusTeam": {
+    "code": "IND",
+    "name": "India"
+  },
+  "standings": [
+    { "rank": 1, "code": "AUS", "name": "Australia",    "played": 12, "won": 8, "lost": 3, "drawn": 1, "points": 98,  "pointsAvailable": 144, "pct": 68.1 },
+    { "rank": 2, "code": "SA",  "name": "South Africa", "played": 10, "won": 7, "lost": 3, "drawn": 0, "points": 84,  "pointsAvailable": 120, "pct": 70.0 },
+    { "rank": 3, "code": "IND", "name": "India",        "played": 11, "won": 6, "lost": 4, "drawn": 1, "points": 79,  "pointsAvailable": 132, "pct": 59.8 },
+    { "rank": 4, "code": "ENG", "name": "England",      "played": 13, "won": 6, "lost": 5, "drawn": 2, "points": 86,  "pointsAvailable": 156, "pct": 55.1 },
+    { "rank": 5, "code": "SL",  "name": "Sri Lanka",    "played": 9,  "won": 4, "lost": 4, "drawn": 1, "points": 54,  "pointsAvailable": 108, "pct": 50.0 },
+    { "rank": 6, "code": "NZ",  "name": "New Zealand",  "played": 10, "won": 4, "lost": 5, "drawn": 1, "points": 52,  "pointsAvailable": 120, "pct": 43.3 },
+    { "rank": 7, "code": "PAK", "name": "Pakistan",     "played": 9,  "won": 3, "lost": 5, "drawn": 1, "points": 40,  "pointsAvailable": 108, "pct": 37.0 },
+    { "rank": 8, "code": "WI",  "name": "West Indies",  "played": 10, "won": 2, "lost": 7, "drawn": 1, "points": 30,  "pointsAvailable": 120, "pct": 25.0 },
+    { "rank": 9, "code": "BAN", "name": "Bangladesh",   "played": 10, "won": 2, "lost": 8, "drawn": 0, "points": 24,  "pointsAvailable": 120, "pct": 20.0 }
+  ],
+  "remainingFixtures": [
+    { "opponentCode": "SA",  "opponentName": "South Africa", "venue": "away", "tests": 2, "window": "PLACEHOLDER window" },
+    { "opponentCode": "AUS", "opponentName": "Australia",    "venue": "home", "tests": 3, "window": "PLACEHOLDER window" }
+  ],
+  "simulation": {
+    "iterations": 100000,
+    "qualificationProbability": 0.374,
+    "finishDistribution": [
+      { "rank": 1, "probability": 0.121 },
+      { "rank": 2, "probability": 0.253 },
+      { "rank": 3, "probability": 0.284 },
+      { "rank": 4, "probability": 0.196 },
+      { "rank": 5, "probability": 0.146 }
+    ]
+  },
+  "scenarios": [
+    { "id": "sweep",   "label": "Win every remaining Test", "detail": "5-0", "probability": 0.912 },
+    { "id": "strong",  "label": "Win 4 of 5",               "detail": "4-1", "probability": 0.671 },
+    { "id": "split",   "label": "Win 3 of 5",               "detail": "3-2", "probability": 0.298 },
+    { "id": "stumble", "label": "Win 2 of 5",               "detail": "2-3", "probability": 0.041 }
+  ],
+  "takeaway": "PLACEHOLDER takeaway line — one sentence, max ~90 characters."
+}
