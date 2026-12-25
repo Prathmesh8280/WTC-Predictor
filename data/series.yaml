@@ -1,0 +1,32 @@
+# The 27 series of the 2025-27 WTC Round Stage, exactly as listed in
+# Schedule 1 of the ICC WTC 2025-2027 Competition Regulations
+# (source id: icc_wtc_competition_regulations). `number` is the ICC series number.
+source: icc_wtc_competition_regulations
+series:
+  - {number: 1,  home: ENG, away: IND, matches: 5}
+  - {number: 2,  home: SL,  away: BAN, matches: 2}
+  - {number: 3,  home: WI,  away: AUS, matches: 3}
+  - {number: 4,  home: IND, away: WI,  matches: 2}
+  - {number: 5,  home: PAK, away: SA,  matches: 2}
+  - {number: 6,  home: IND, away: SA,  matches: 2}
+  - {number: 7,  home: NZ,  away: WI,  matches: 3}
+  - {number: 8,  home: AUS, away: ENG, matches: 5}
+  - {number: 9,  home: BAN, away: PAK, matches: 2}
+  - {number: 10, home: ENG, away: NZ,  matches: 3}
+  - {number: 11, home: WI,  away: SL,  matches: 2}
+  - {number: 12, home: WI,  away: PAK, matches: 2}
+  - {number: 13, home: SL,  away: IND, matches: 2}
+  - {number: 14, home: ENG, away: PAK, matches: 3}
+  - {number: 15, home: AUS, away: BAN, matches: 2}
+  - {number: 16, home: SA,  away: AUS, matches: 3}
+  - {number: 17, home: BAN, away: WI,  matches: 2}
+  - {number: 18, home: NZ,  away: IND, matches: 2}
+  - {number: 19, home: SA,  away: BAN, matches: 2}
+  - {number: 20, home: PAK, away: SL,  matches: 2}
+  - {number: 21, home: AUS, away: NZ,  matches: 4}
+  - {number: 22, home: SA,  away: ENG, matches: 3}
+  - {number: 23, home: NZ,  away: SL,  matches: 2}
+  - {number: 24, home: IND, away: AUS, matches: 5}
+  - {number: 25, home: BAN, away: ENG, matches: 2}
+  - {number: 26, home: SL,  away: SA,  matches: 2}
+  - {number: 27, home: PAK, away: NZ,  matches: 2}

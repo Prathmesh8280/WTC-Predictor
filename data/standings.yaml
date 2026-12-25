@@ -1,0 +1,61 @@
+# WTC 2025-27 standings as of 26 Dec 2026, BEFORE the Boxing Day Tests
+# (i.e. after the last completed matches: AUS v NZ 2nd Test and SA v ENG 1st Test, 17-21 Dec 2026).
+#
+# How this table was built and verified:
+#   * pct  - the points percentages published by the ICC on 21 Dec 2026
+#            (icc_state_of_play_dec2026, icc_aus_nz_t2); see `conflicts` for two ICC misprints.
+#   * played/won/lost/drawn/points - derived from the 54 verified results in results.yaml.
+#     The ICC's public pages publish PCT only (the live standings table is JavaScript-rendered).
+#   * deductions - sum of the individually confirmed ICC over-rate penalties in results.yaml.
+#   * points - net points (12 per win, 6 per tie, 4 per draw, minus deductions).
+#   The test suite recomputes this table from results.yaml and requires an exact match.
+
+as_of: 2026-12-26
+basis: "Before the Boxing Day Tests (AUS v NZ 3rd Test, SA v ENG 2nd Test, both starting 26 Dec 2026)"
+sources: [icc_state_of_play_dec2026, icc_aus_nz_t2, icc_pak_sl_deduction]
+
+teams:
+  - {team: SA,  played: 10, won: 7, lost: 3, drawn: 0, tied: 0, deductions: 0,  points: 84,  pct: 70.00}
+  - {team: NZ,  played: 10, won: 5, lost: 1, drawn: 4, tied: 0, deductions: 0,  points: 76,  pct: 63.33}
+  - {team: AUS, played: 15, won: 9, lost: 5, drawn: 1, tied: 0, deductions: 0,  points: 112, pct: 62.22}
+  - {team: IND, played: 13, won: 5, lost: 4, drawn: 4, tied: 0, deductions: 0,  points: 76,  pct: 48.72}
+  - {team: ENG, played: 17, won: 8, lost: 8, drawn: 1, tied: 0, deductions: 14, points: 86,  pct: 42.16}
+  - {team: BAN, played: 10, won: 3, lost: 5, drawn: 2, tied: 0, deductions: 0,  points: 44,  pct: 36.67}
+  - {team: WI,  played: 14, won: 3, lost: 8, drawn: 3, tied: 0, deductions: 2,  points: 46,  pct: 27.38}
+  - {team: SL,  played: 8,  won: 1, lost: 3, drawn: 4, tied: 0, deductions: 15, points: 13,  pct: 13.54}
+  - {team: PAK, played: 11, won: 3, lost: 7, drawn: 1, tied: 0, deductions: 24, points: 16,  pct: 12.12}
+
+# Discrepancies found inside official sources (resolved by arithmetic from verified results).
+conflicts:
+  - source: icc_aus_nz_t2
+    issue: "Article text reportedly gives Australia 63.22%; 112/180 = 62.22%. Treated as a misprint."
+  - source: icc_state_of_play_dec2026
+    issue: "Gives West Indies 3.33% (Pakistan's 17 Nov figure). WI played no Test after 17 Nov, when the ICC table showed 27.38% = 46/168. Treated as a copy error."
+  - source: icc_state_of_play_dec2026
+    issue: "Dates Sri Lanka's 15-point deduction '17 October 2026'; the ICC media release is dated 17 Nov 2026 and the match was 9-13 Nov. Treated as a typo."
+  - source: icc_pak_sl_deduction
+    issue: "Text gives Sri Lanka 15.47%, the table 15.48% (13/84 = 15.476). Rounding only."
+  - source: ca_standings_nov2026
+    issue: "Prose mentions only Pakistan's 11-point Edgbaston penalty, but its figure of 5 points (4.63%) requires both the -8 (Mirpur) and -11 deductions. Consistent with the ICC."
+
+# Earlier official snapshots, used as regression checks of results.yaml.
+# `cutoff` = include matches that START on or before this date.
+checkpoints:
+  - label: "ICC, 4 Aug 2025 (after England v India)"
+    source: icc_eng_ind_standings
+    cutoff: 2025-07-31
+    pct: {IND: 46.67, ENG: 43.33, BAN: 16.67}
+    points: {IND: 28, ENG: 26, BAN: 4}
+  - label: "ICC, 27 Dec 2025 (after Ashes 4th Test, MCG)"
+    source: icc_aus_eng_t4
+    cutoff: 2025-12-26
+    pct: {AUS: 85.71, NZ: 77.78, SA: 75.00, ENG: 35.19}
+  - label: "Cricket Australia, 3 Nov 2026"
+    source: ca_standings_nov2026
+    cutoff: 2026-11-02
+    pct: {NZ: 72.22, SA: 71.43, AUS: 69.23, IND: 51.52, BAN: 47.62, ENG: 38.54, SL: 33.33, WI: 26.92, PAK: 4.63}
+    points: {NZ: 52, SA: 60, AUS: 108, IND: 68, BAN: 40, ENG: 74, SL: 24, WI: 42, PAK: 5}
+  - label: "ICC, 17 Nov 2026 (after Pakistan v Sri Lanka 1st Test penalties)"
+    source: icc_pak_sl_deduction
+    cutoff: 2026-11-14
+    pct: {NZ: 72.22, SA: 71.43, AUS: 69.23, IND: 51.52, BAN: 45.83, ENG: 38.54, WI: 27.38, SL: 15.48, PAK: 3.33}

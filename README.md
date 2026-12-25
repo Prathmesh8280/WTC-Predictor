@@ -1,0 +1,218 @@
+# WTC Predictor: Phase 1 qualification engine
+
+A Python engine for the **ICC World Test Championship 2025-27**. It computes the
+standings from verified match results, applies the official ICC scoring,
+penalty and tie-break rules, takes hypothetical results for the remaining Tests,
+and reports which teams qualify for the final (top two) or are still in contention.
+
+The data snapshot is the table as of **26 December 2026, before the Boxing Day
+Tests**: 54 Tests played and 17 still to play.
+
+Phase 1 does **not** include a frontend, a machine-learning model or a Monte Carlo
+simulation.
+
+---
+
+## Quick start
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python on macOS/Linux
+
+python -m wtc standings                          # table as of 26 Dec 2026
+python -m wtc fixtures                           # the 17 remaining Tests
+python -m wtc scenario scenarios/india_5_0.yaml  # India win the series 5-0
+python -m wtc scenario scenarios/example_full_season.yaml --json
+python -m pytest                                 # run the test suite
+```
+
+If you haven't installed the package, set `PYTHONPATH=src` first.
+
+### Scenario files
+
+```yaml
+name: India beat Australia 5-0
+outcomes:                 # match id -> winner code, or draw / tie / home / away
+  IND-AUS-T1: IND
+  IND-AUS-T2: draw
+deductions:               # optional hypothetical over-rate deductions
+  - {match: IND-AUS-T2, team: IND, points: 2}
+```
+
+Match ids follow the pattern `HOME-AWAY-T<n>`; `python -m wtc fixtures` lists them.
+Outcomes can only be set for unplayed Tests (the API's `allow_override=True` lets
+you change a completed one). Unknown ids are rejected.
+
+Options:
+- `--rankings FILE` supplies ICC Test ranking positions (`{IND: 1, AUS: 2, ...}`) for
+  the last tie-breaker.
+- `--exact-limit N` sets the largest number of open fixtures that is checked exhaustively.
+
+---
+
+## Project structure
+
+```
+data/
+  sources.yaml     registry of every source URL (official vs secondary, how it was checked)
+  series.yaml      the 27 series from ICC Competition Regulations Schedule 1
+  results.yaml     54 completed Tests: result, venue, dates, per-match deductions, sources
+  fixtures.yaml    17 remaining Tests: venue, dates, sources
+  standings.yaml   published table as of 26 Dec 2026, official checkpoints, source conflicts
+scenarios/         example scenario files
+src/wtc/
+  models.py        domain types: Team codes, Series, Match, Outcome, Deduction, TeamRecord
+  rules.py         ICC points table, points percentage (exact fractions), rounding
+  standings.py     aggregate results into team records; series winners
+  tiebreak.py      ranking with the ICC tie-break sequence; flags unresolved ties
+  scenario.py      parse and apply hypothetical outcomes and deductions
+  qualification.py qualification status (final / exact enumeration / bounds)
+  data_loader.py   load and cross-validate the YAML data
+  report.py        text and JSON output
+  cli.py           command-line interface (python -m wtc)
+tests/             unit tests (synthetic) + tests against the real data
+```
+
+---
+
+## Rules implemented
+
+All rules come from two ICC documents, both listed in `data/sources.yaml`:
+- the **WTC 2025-2027 Competition Regulations** ("Reg.")
+- the **WTC 2025-2027 Playing Conditions**, effective October 2026 ("PC")
+
+| Rule | Source | Implementation |
+|---|---|---|
+| Win 12, tie 6, draw 4, loss 0 | Reg. 9.1, PC 16.10.1 | `rules.points_for` |
+| One point deducted per Penalty Over (slow over-rate) | Reg. 9.3, PC 12.9.6-7, 16.11 | per-match `deductions` |
+| PCT = (points − deductions) ÷ (12 × Tests played) | Reg. 9.4, PC 16.12.1 | `rules.points_percentage` (exact `Fraction`) |
+| Tests not played due to Acceptable Non-Compliance are excluded | Reg. 8.2, 9.5 | `Outcome.EXCLUDED` |
+| Abandoned for an unfit pitch counts as an away win | Reg. 9.2, PC 16.10.2 | enter it as an away win |
+| Tie-break 1: more series wins | Reg. 9.6, PC 16.12.2 | `tiebreak.py` |
+| Tie-break 2: higher away PCT (same formula, away Tests only) | Reg. 9.6, PC 16.12.3 | `tiebreak.py` |
+| Tie-break 3: higher ICC Men's Test Team Ranking at the end of the window | Reg. 9.6, PC 16.12.4 | needs `--rankings`; otherwise the tie is **flagged as unresolved** |
+| The top two after the Round Stage contest the final | Reg. 10.1, PC 16.9.5, 16.13.1 | `qualification.py` |
+
+PCTs are compared as exact fractions, so 2/3 equals 2/3 and two different values
+are never treated as equal because of rounding. Displayed values are rounded half-up
+to two decimals, matching the ICC table (for example 13/84 shows as 15.48).
+
+### Qualification status
+
+- **final**: every Test has a result, so the table decides. If an unresolved tie
+  spans 2nd and 3rd place, the teams involved get the status `unresolved_tie`.
+- **exact**: when at most `--exact-limit` Tests remain (default 10, about 4 seconds),
+  every home win / away win / draw combination is checked. Ties that land on the
+  qualification line go through the full tie-break rules.
+- **bounds**: with more Tests remaining, each team's best and worst possible PCT are
+  compared. `qualified` and `eliminated` are always correct. `in_contention` is
+  conservative, so a team marked this way may in fact already be out once shared
+  fixtures are taken into account.
+
+---
+
+## Data sources and verification
+
+The record uses **official sources only**: ICC pages, ICC rule PDFs, and the national
+boards (BCCI, Cricket Australia, ECB, NZC, CSA, SLC, PCB, BCB, CWI). Every match and
+deduction in the data cites at least one official source, and a test enforces this.
+Wikipedia and media articles were used only to find official pages. They are listed
+in `sources.yaml` as `secondary` and are not cited as the record.
+
+- **Results:** all 54 completed Tests were confirmed against ICC and/or board pages
+  on 26 Dec 2026. No official source disagreed with any result.
+- **Deductions:** all seven over-rate penalties are confirmed by ICC releases.
+
+| Team | Points | Match | Source |
+|---|---|---|---|
+| England | −2 | v India, Lord's, Jul 2025 | ICC media release (16 Jul 2025) |
+| Pakistan | −8 | v Bangladesh, Mirpur, May 2026 | ICC (15 May 2026) |
+| England | −12 | v New Zealand, The Oval, Jun 2026 | ICC media release (21 Jun 2026) |
+| West Indies | −2 | v Sri Lanka, North Sound, Jul 2026 | ICC media release (8 Jul 2026) |
+| Pakistan | −11 | v England, Edgbaston, Sep 2026 | ICC media release (14 Sep 2026) |
+| Pakistan | −5 | v Sri Lanka, Rawalpindi, Nov 2026 | ICC media release (17 Nov 2026) |
+| Sri Lanka | −15 | v Pakistan, Rawalpindi, Nov 2026 | ICC media release (17 Nov 2026) |
+
+- **Standings:** the ICC's live standings page is rendered by JavaScript and can't be
+  read automatically, and ICC articles publish **PCT only**. So played/won/lost/drawn
+  are *derived* from the verified results. The tests check them against:
+  - the ICC PCTs of 21 Dec 2026 (all nine teams)
+  - four earlier official snapshots: ICC 4 Aug 2025, ICC 27 Dec 2025,
+    Cricket Australia 3 Nov 2026 and ICC 17 Nov 2026
+- **Fixtures:** the 17 remaining Tests come from the home boards' schedules, plus
+  the ICC where no board page exists. They match the ICC's 21 Dec 2026 list of
+  remaining series.
+- **Rules:** quoted directly from the two ICC PDFs above.
+
+### Standings before the Boxing Day Tests (26 Dec 2026)
+
+| Pos | Team | P | W | L | D | Ded | Pts | PCT |
+|---|---|---|---|---|---|---|---|---|
+| 1 | South Africa | 10 | 7 | 3 | 0 | 0 | 84 | 70.00 |
+| 2 | New Zealand | 10 | 5 | 1 | 4 | 0 | 76 | 63.33 |
+| 3 | Australia | 15 | 9 | 5 | 1 | 0 | 112 | 62.22 |
+| 4 | India | 13 | 5 | 4 | 4 | 0 | 76 | 48.72 |
+| 5 | England | 17 | 8 | 8 | 1 | −14 | 86 | 42.16 |
+| 6 | Bangladesh | 10 | 3 | 5 | 2 | 0 | 44 | 36.67 |
+| 7 | West Indies | 14 | 3 | 8 | 3 | −2 | 46 | 27.38 |
+| 8 | Sri Lanka | 8 | 1 | 3 | 4 | −15 | 13 | 13.54 |
+| 9 | Pakistan | 11 | 3 | 7 | 1 | −24 | 16 | 12.12 |
+
+---
+
+## Conflicts in official sources (to be decided)
+
+1. **Date of the Test rankings used for tie-break 3.** The Competition Regulations
+   (Reg. 9.6) say the rankings "immediately after the final day of the Competition
+   Window (**1 April 2027**)". The October 2026 Playing Conditions (PC 16.12.4 and
+   16.13.1) say "the final day of the competition window (**Friday 30 April 2027**)".
+   The engine doesn't pick a date: you supply ranking positions with `--rankings`,
+   and both dates are recorded in `rules.py`. Every dated fixture ends by 15 Mar 2027,
+   so this only matters if Pakistan v New Zealand is scheduled after 1 April.
+2. **Misprints in ICC articles,** settled by arithmetic from the verified results
+   (details in `data/standings.yaml` → `conflicts`):
+   - Australia was reportedly given as 63.22% on 21 Dec; the correct figure is 62.22%.
+   - West Indies was given as 3.33% in the 21 Dec "State of Play"; the correct figure is 27.38%.
+   - Sri Lanka's deduction was dated 17 Oct; it was 17 Nov.
+   - Sri Lanka was given as 15.47% vs 15.48%, which is rounding only.
+
+---
+
+## Assumptions
+
+- The snapshot is 26 Dec 2026 **before** the Boxing Day Tests (AUS v NZ 3rd Test and
+  SA v ENG 2nd Test). Those two Tests are treated as fixtures.
+- **No further over-rate deductions** happen unless a scenario adds them. Min/max PCT
+  bounds ignore future deductions.
+- **Series win:** a completed series in which a team won more Tests than its opponent.
+  A level series counts for neither team. A series counts only once every scheduled
+  Test has an outcome, so in-progress series (AUS v NZ, SA v ENG) don't count yet.
+  The ICC defines "Series" (two or more Tests in succession, per the WTC Schedule)
+  but doesn't spell out "series win", so this is the natural reading.
+- **Away PCT** uses the same formula as overall PCT, deductions included. A team
+  whose away deductions exceed its away points therefore gets a negative away PCT
+  (Sri Lanka and Pakistan currently do).
+- The tie-break rules formally apply at the end of the Round Stage. The engine uses
+  the same ordering for interim tables.
+- Exact enumeration covers home win, away win and draw. It leaves out ties and future
+  deductions, which are rare and only matter in edge cases.
+
+## Remaining limitations
+
+- **Pakistan v New Zealand (2 Tests):** no official dates or venues yet. PCB says
+  "March 2027". `fixtures.yaml` uses placeholder start dates marked `date_status: tbc`,
+  which don't affect any calculation.
+- **Away PCT tie-breaks** rely on the per-match deduction attribution above. Every
+  deduction is ICC-confirmed, but the engine assumes no deduction was later reversed
+  on appeal.
+- **No official machine-readable standings:** W/L/D are derived from results and
+  checked against published PCTs only.
+- **Some sources were confirmed from official-domain search results without a full
+  page fetch:** sites such as pcb.com.pk and cricket.co.za refused automated fetches.
+  `sources.yaml` marks each one `check: search` or `check: fetched`.
+- **ICC Test rankings** are not included, so a tie that survives the first two
+  tie-breakers is reported as unresolved unless `--rankings` is given.
+- **Bounds mode** is conservative while more than 10 Tests remain. Raise
+  `--exact-limit` for an exact answer (12 fixtures take about 36 seconds).
+- The data is a static snapshot. Results after 26 Dec 2026 must be added to
+  `results.yaml`, moving them out of `fixtures.yaml`.

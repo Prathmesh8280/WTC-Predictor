@@ -1,0 +1,57 @@
+# The 17 remaining WTC 2025-27 Tests as of 26 Dec 2026 (none started before the Boxing Day Tests).
+# Same id scheme as results.yaml. Dates are local dates published by the home board / ICC.
+# All 17 match the ICC "State of Play" list of remaining series (icc_state_of_play_dec2026).
+#
+# date_status: confirmed | tbc   (tbc = no official date/venue yet; start is a placeholder)
+
+matches:
+  # ---- Series 21: Australia v New Zealand, Tests 3-4 (NZ lead 1-0) ----
+  - {id: AUS-NZ-T3, series: 21, test: 3, home: AUS, away: NZ, venue: "MCG, Melbourne", start: 2026-12-26, end: 2026-12-30,
+     date_status: confirmed, sources: [ca_summer_schedule, ca_aus_nz_series, icc_aus_nz_t2]}
+  - {id: AUS-NZ-T4, series: 21, test: 4, home: AUS, away: NZ, venue: "SCG, Sydney", start: 2027-01-04, end: 2027-01-08,
+     date_status: confirmed, sources: [ca_summer_schedule, ca_aus_nz_series]}
+
+  # ---- Series 22: South Africa v England, Tests 2-3 (ENG lead 1-0) ----
+  - {id: SA-ENG-T2, series: 22, test: 2, home: SA, away: ENG, venue: "SuperSport Park, Centurion", start: 2026-12-26, end: 2026-12-30,
+     date_status: confirmed, sources: [ecb_sa_eng_tour, csa_home_season]}
+  - {id: SA-ENG-T3, series: 22, test: 3, home: SA, away: ENG, venue: "Newlands, Cape Town", start: 2027-01-03, end: 2027-01-07,
+     date_status: confirmed, sources: [ecb_sa_eng_tour, csa_home_season]}
+
+  # ---- Series 24: India v Australia (5), Border-Gavaskar Trophy ----
+  - {id: IND-AUS-T1, series: 24, test: 1, home: IND, away: AUS, venue: "VCA Stadium, Nagpur", start: 2027-01-21, end: 2027-01-25,
+     date_status: confirmed, sources: [bcci_ind_aus_t1, ca_ind_aus_series, ca_ind_aus_schedule]}
+  - {id: IND-AUS-T2, series: 24, test: 2, home: IND, away: AUS, venue: "MA Chidambaram Stadium, Chennai", start: 2027-01-29, end: 2027-02-02,
+     date_status: confirmed, sources: [bcci_ind_aus_t2, ca_ind_aus_series, ca_ind_aus_schedule]}
+  - {id: IND-AUS-T3, series: 24, test: 3, home: IND, away: AUS, venue: "Barsapara Cricket Stadium, Guwahati", start: 2027-02-11, end: 2027-02-15,
+     date_status: confirmed, sources: [bcci_ind_aus_t3, ca_ind_aus_series, ca_ind_aus_schedule]}
+  - {id: IND-AUS-T4, series: 24, test: 4, home: IND, away: AUS, venue: "JSCA International Stadium Complex, Ranchi", start: 2027-02-19, end: 2027-02-23,
+     date_status: confirmed, sources: [bcci_ind_aus_t4, ca_ind_aus_series, ca_ind_aus_schedule]}
+  - {id: IND-AUS-T5, series: 24, test: 5, home: IND, away: AUS, venue: "Narendra Modi Stadium, Ahmedabad", start: 2027-02-27, end: 2027-03-03,
+     date_status: confirmed, sources: [bcci_ind_aus_t5, ca_ind_aus_series, ca_ind_aus_schedule]}
+
+  # ---- Series 23: New Zealand v Sri Lanka (2) ----
+  - {id: NZ-SL-T1, series: 23, test: 1, home: NZ, away: SL, venue: "Bay Oval, Mount Maunganui", start: 2027-02-04, end: 2027-02-08,
+     date_status: confirmed, sources: [nzc_home_schedule, icc_nz_home_schedule, slc_nz_tour]}
+  - {id: NZ-SL-T2, series: 23, test: 2, home: NZ, away: SL, venue: "Seddon Park, Hamilton", start: 2027-02-12, end: 2027-02-16,
+     date_status: confirmed, sources: [nzc_home_schedule, icc_nz_home_schedule, slc_nz_tour]}
+
+  # ---- Series 25: Bangladesh v England (2) ----
+  # BCB has not published dates; dates/venues from ECB and ICC.
+  - {id: BAN-ENG-T1, series: 25, test: 1, home: BAN, away: ENG, venue: "Shere Bangla National Stadium, Mirpur", start: 2027-02-14, end: 2027-02-18,
+     date_status: confirmed, sources: [ecb_ban_eng_schedule, icc_ban_eng_schedule, bcb_media_rights]}
+  - {id: BAN-ENG-T2, series: 25, test: 2, home: BAN, away: ENG, venue: "Sylhet International Cricket Stadium", start: 2027-02-22, end: 2027-02-26,
+     date_status: confirmed, sources: [ecb_ban_eng_schedule, icc_ban_eng_schedule, bcb_media_rights]}
+
+  # ---- Series 26: Sri Lanka v South Africa (2) ----
+  # Only the ICC has published dates; no SLC or CSA page found.
+  - {id: SL-SA-T1, series: 26, test: 1, home: SL, away: SA, venue: "Galle International Stadium", start: 2027-03-03, end: 2027-03-07,
+     date_status: confirmed, sources: [icc_sl_sa_schedule]}
+  - {id: SL-SA-T2, series: 26, test: 2, home: SL, away: SA, venue: "Pallekele International Cricket Stadium, Kandy", start: 2027-03-11, end: 2027-03-15,
+     date_status: confirmed, sources: [icc_sl_sa_schedule]}
+
+  # ---- Series 27: Pakistan v New Zealand (2) ----
+  # No official dates or venues published. PCB lists "March 2027"; start dates below are placeholders.
+  - {id: PAK-NZ-T1, series: 27, test: 1, home: PAK, away: NZ, venue: "TBC", start: 2027-03-01, end: null,
+     date_status: tbc, note: "March 2027 per PCB; date and venue not announced", sources: [pcb_home_ftp, nzc_pak_tour, icc_state_of_play_dec2026]}
+  - {id: PAK-NZ-T2, series: 27, test: 2, home: PAK, away: NZ, venue: "TBC", start: 2027-03-02, end: null,
+     date_status: tbc, note: "March 2027 per PCB; date and venue not announced", sources: [pcb_home_ftp, nzc_pak_tour, icc_state_of_play_dec2026]}

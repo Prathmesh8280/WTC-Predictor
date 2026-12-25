@@ -1,0 +1,176 @@
+# Completed WTC 2025-27 Tests as of 26 Dec 2026 (before the Boxing Day Tests): 54 matches.
+#
+# id      HOME-AWAY-T<n>  (unique: each home/away pairing is a single series)
+# series  ICC series number (Competition Regulations, Schedule 1; see series.yaml)
+# result  winning team code, or draw / tie / excluded
+# start/end  officially published match dates (scheduled window; `note` records an early finish)
+# deductions  WTC points deducted for Penalty Overs in that match (Reg. 9.3)
+# sources ids in sources.yaml - all official (ICC / national boards)
+#
+# Every result was verified against ICC and/or board pages on 26 Dec 2026.
+
+matches:
+  # ---- Series 1: England v India (5) ----
+  - {id: ENG-IND-T1, series: 1, test: 1, home: ENG, away: IND, venue: "Headingley, Leeds", start: 2025-06-20, end: 2025-06-24,
+     result: ENG, note: "ENG won by 5 wkts", sources: [bcci_eng_ind_t1, icc_eng_ind_t1]}
+  - {id: ENG-IND-T2, series: 1, test: 2, home: ENG, away: IND, venue: "Edgbaston, Birmingham", start: 2025-07-02, end: 2025-07-06,
+     result: IND, note: "IND won by 336 runs", sources: [bcci_eng_ind_t2, icc_eng_ind_t2]}
+  - {id: ENG-IND-T3, series: 1, test: 3, home: ENG, away: IND, venue: "Lord's, London", start: 2025-07-10, end: 2025-07-14,
+     result: ENG, note: "ENG won by 22 runs",
+     deductions: [{team: ENG, points: 2, sources: [icc_eng_lords_penalty_release, icc_eng_lords_penalty_news]}],
+     sources: [icc_eng_ind_t3, bcci_eng_ind_t3]}
+  - {id: ENG-IND-T4, series: 1, test: 4, home: ENG, away: IND, venue: "Old Trafford, Manchester", start: 2025-07-23, end: 2025-07-27,
+     result: draw, sources: [icc_eng_ind_t4, bcci_eng_ind_t4]}
+  - {id: ENG-IND-T5, series: 1, test: 5, home: ENG, away: IND, venue: "The Oval, London", start: 2025-07-31, end: 2025-08-04,
+     result: IND, note: "IND won by 6 runs; series 2-2", sources: [icc_eng_ind_t5, bcci_eng_ind_t5, icc_eng_ind_standings]}
+
+  # ---- Series 2: Sri Lanka v Bangladesh (2) ----
+  - {id: SL-BAN-T1, series: 2, test: 1, home: SL, away: BAN, venue: "Galle International Stadium", start: 2025-06-17, end: 2025-06-21,
+     result: draw, sources: [slc_sl_ban_t1]}
+  - {id: SL-BAN-T2, series: 2, test: 2, home: SL, away: BAN, venue: "SSC, Colombo", start: 2025-06-25, end: 2025-06-29,
+     result: SL, note: "SL won by an innings and 78 runs (ended day 4)", sources: [slc_sl_ban_t2, icc_sl_ban_t2]}
+
+  # ---- Series 3: West Indies v Australia (3) ----
+  - {id: WI-AUS-T1, series: 3, test: 1, home: WI, away: AUS, venue: "Kensington Oval, Bridgetown", start: 2025-06-25, end: 2025-06-29,
+     result: AUS, note: "AUS won by 159 runs (ended day 3)", sources: [cwi_wi_aus_t1, ca_wi_aus_t1]}
+  - {id: WI-AUS-T2, series: 3, test: 2, home: WI, away: AUS, venue: "National Stadium, St George's", start: 2025-07-03, end: 2025-07-06,
+     result: AUS, note: "AUS won by 133 runs", sources: [cwi_wi_aus_t2, ca_wi_aus_t2]}
+  - {id: WI-AUS-T3, series: 3, test: 3, home: WI, away: AUS, venue: "Sabina Park, Kingston (day-night)", start: 2025-07-12, end: 2025-07-14,
+     result: AUS, note: "AUS won by 176 runs", sources: [cwi_results_sabina, icc_wi_aus_t3]}
+
+  # ---- Series 4: India v West Indies (2) ----
+  - {id: IND-WI-T1, series: 4, test: 1, home: IND, away: WI, venue: "Narendra Modi Stadium, Ahmedabad", start: 2025-10-02, end: 2025-10-06,
+     result: IND, note: "IND won by an innings and 140 runs (ended day 3)", sources: [bcci_ind_wi_t1, icc_ind_wi_t1]}
+  - {id: IND-WI-T2, series: 4, test: 2, home: IND, away: WI, venue: "Arun Jaitley Stadium, Delhi", start: 2025-10-10, end: 2025-10-14,
+     result: IND, note: "IND won by 7 wkts", sources: [bcci_ind_wi_t2, cwi_results_delhi]}
+
+  # ---- Series 5: Pakistan v South Africa (2) ----
+  - {id: PAK-SA-T1, series: 5, test: 1, home: PAK, away: SA, venue: "Gaddafi Stadium, Lahore", start: 2025-10-12, end: 2025-10-16,
+     result: PAK, note: "PAK won by 93 runs (ended day 4)", sources: [pcb_pak_sa_t1_news, pcb_pak_sa_t1]}
+  - {id: PAK-SA-T2, series: 5, test: 2, home: PAK, away: SA, venue: "Rawalpindi Cricket Stadium", start: 2025-10-20, end: 2025-10-24,
+     result: SA, note: "SA won by 8 wkts; series 1-1", sources: [pcb_pak_sa_t2_news, pcb_pak_sa_t2]}
+
+  # ---- Series 6: India v South Africa (2) ----
+  - {id: IND-SA-T1, series: 6, test: 1, home: IND, away: SA, venue: "Eden Gardens, Kolkata", start: 2025-11-14, end: 2025-11-18,
+     result: SA, note: "SA won by 30 runs (ended day 3)", sources: [bcci_ind_sa_t1, icc_ind_sa_t1]}
+  - {id: IND-SA-T2, series: 6, test: 2, home: IND, away: SA, venue: "Barsapara Cricket Stadium, Guwahati", start: 2025-11-22, end: 2025-11-26,
+     result: SA, note: "SA won by 408 runs", sources: [bcci_ind_sa_t2, icc_ind_sa_t2]}
+
+  # ---- Series 7: New Zealand v West Indies (3) ----
+  - {id: NZ-WI-T1, series: 7, test: 1, home: NZ, away: WI, venue: "Hagley Oval, Christchurch", start: 2025-12-02, end: 2025-12-06,
+     result: draw, sources: [icc_nz_wi_t1]}
+  - {id: NZ-WI-T2, series: 7, test: 2, home: NZ, away: WI, venue: "Basin Reserve, Wellington", start: 2025-12-10, end: 2025-12-14,
+     result: NZ, note: "NZ won by 9 wkts (ended day 3)", sources: [nzc_nz_wi_t2, cwi_results_wellington]}
+  - {id: NZ-WI-T3, series: 7, test: 3, home: NZ, away: WI, venue: "Bay Oval, Mount Maunganui", start: 2025-12-18, end: 2025-12-22,
+     result: NZ, note: "NZ won by 323 runs", sources: [nzc_nz_wi_t3, icc_nz_second]}
+
+  # ---- Series 8: Australia v England (5), The Ashes ----
+  - {id: AUS-ENG-T1, series: 8, test: 1, home: AUS, away: ENG, venue: "Perth Stadium", start: 2025-11-21, end: 2025-11-25,
+     result: AUS, note: "AUS won by 8 wkts (ended day 2)", sources: [icc_aus_eng_t1, ca_aus_eng_t1]}
+  - {id: AUS-ENG-T2, series: 8, test: 2, home: AUS, away: ENG, venue: "The Gabba, Brisbane (day-night)", start: 2025-12-04, end: 2025-12-08,
+     result: AUS, note: "AUS won by 8 wkts (ended day 4)", sources: [ca_aus_eng_t2, icc_aus_eng_t2]}
+  - {id: AUS-ENG-T3, series: 8, test: 3, home: AUS, away: ENG, venue: "Adelaide Oval", start: 2025-12-17, end: 2025-12-21,
+     result: AUS, note: "AUS won by 82 runs", sources: [icc_aus_eng_t3, ca_aus_eng_t3]}
+  - {id: AUS-ENG-T4, series: 8, test: 4, home: AUS, away: ENG, venue: "MCG, Melbourne", start: 2025-12-26, end: 2025-12-30,
+     result: ENG, note: "ENG won by 4 wkts (ended day 2)", sources: [icc_aus_eng_t4, ca_aus_eng_t4]}
+  - {id: AUS-ENG-T5, series: 8, test: 5, home: AUS, away: ENG, venue: "SCG, Sydney", start: 2026-01-04, end: 2026-01-08,
+     result: AUS, note: "AUS won by 5 wkts; series 4-1", sources: [icc_aus_eng_t5, ca_aus_eng_t5]}
+
+  # ---- Series 9: Bangladesh v Pakistan (2) ----
+  - {id: BAN-PAK-T1, series: 9, test: 1, home: BAN, away: PAK, venue: "Shere Bangla National Stadium, Mirpur", start: 2026-05-08, end: 2026-05-12,
+     result: BAN, note: "BAN won by 104 runs",
+     deductions: [{team: PAK, points: 8, sources: [icc_pak_mirpur_penalty]}],
+     sources: [icc_ban_pak_t1, pcb_ban_pak_t1]}
+  - {id: BAN-PAK-T2, series: 9, test: 2, home: BAN, away: PAK, venue: "Sylhet International Cricket Stadium", start: 2026-05-16, end: 2026-05-20,
+     result: BAN, note: "BAN won by 78 runs; series 2-0", sources: [icc_ban_pak_t1, icc_ban_pak_series]}
+
+  # ---- Series 10: England v New Zealand (3) ----
+  - {id: ENG-NZ-T1, series: 10, test: 1, home: ENG, away: NZ, venue: "Lord's, London", start: 2026-06-04, end: 2026-06-08,
+     result: ENG, note: "ENG won by 115 runs (ended day 4)", sources: [ecb_eng_nz_series, icc_eng_nz_t1]}
+  - {id: ENG-NZ-T2, series: 10, test: 2, home: ENG, away: NZ, venue: "The Oval, London", start: 2026-06-17, end: 2026-06-21,
+     result: NZ, note: "NZ won by 253 runs",
+     deductions: [{team: ENG, points: 12, sources: [icc_eng_oval_penalty_release, icc_eng_oval_penalty_news]}],
+     sources: [icc_eng_oval_penalty_release, icc_eng_oval_penalty_news]}
+  - {id: ENG-NZ-T3, series: 10, test: 3, home: ENG, away: NZ, venue: "Trent Bridge, Nottingham", start: 2026-06-25, end: 2026-06-29,
+     result: NZ, note: "NZ won by 160 runs; series 2-1", sources: [ecb_eng_nz_t3, nzc_eng_nz_t3]}
+
+  # ---- Series 11: West Indies v Sri Lanka (2) ----
+  - {id: WI-SL-T1, series: 11, test: 1, home: WI, away: SL, venue: "Sir Vivian Richards Stadium, North Sound", start: 2026-06-25, end: 2026-06-29,
+     result: WI, note: "WI won by an innings and 217 runs", sources: [cwi_results_wi]}
+  - {id: WI-SL-T2, series: 11, test: 2, home: WI, away: SL, venue: "Sir Vivian Richards Stadium, North Sound", start: 2026-07-03, end: 2026-07-07,
+     result: draw,
+     deductions: [{team: WI, points: 2, sources: [icc_wi_northsound_penalty_release, icc_wi_northsound_penalty_news]}],
+     sources: [cwi_results_wi, icc_wi_northsound_penalty_news]}
+
+  # ---- Series 12: West Indies v Pakistan (2) ----
+  - {id: WI-PAK-T1, series: 12, test: 1, home: WI, away: PAK, venue: "Brian Lara Cricket Academy, Tarouba", start: 2026-07-25, end: 2026-07-29,
+     result: WI, note: "WI won by 90 runs", sources: [cwi_wi_pak_series]}
+  - {id: WI-PAK-T2, series: 12, test: 2, home: WI, away: PAK, venue: "Queen's Park Oval, Port of Spain", start: 2026-08-02, end: 2026-08-06,
+     result: PAK, note: "PAK won by 8 wkts; series 1-1", sources: [cwi_wi_pak_series, icc_wi_pak_t2]}
+
+  # ---- Series 13: Sri Lanka v India (2) ----
+  - {id: SL-IND-T1, series: 13, test: 1, home: SL, away: IND, venue: "Galle International Stadium", start: 2026-08-15, end: 2026-08-19,
+     result: IND, note: "IND won by 165 runs", sources: [bcci_sl_ind_series, icc_sl_ind_t1]}
+  - {id: SL-IND-T2, series: 13, test: 2, home: SL, away: IND, venue: "SSC, Colombo", start: 2026-08-23, end: 2026-08-27,
+     result: draw, note: "IND won series 1-0", sources: [bcci_sl_ind_series, slc_sl_ind_t2]}
+
+  # ---- Series 14: England v Pakistan (3) ----
+  - {id: ENG-PAK-T1, series: 14, test: 1, home: ENG, away: PAK, venue: "Headingley, Leeds", start: 2026-08-19, end: 2026-08-23,
+     result: ENG, note: "ENG won by an innings and 103 runs (ended day 3)", sources: [ecb_eng_pak_t1]}
+  - {id: ENG-PAK-T2, series: 14, test: 2, home: ENG, away: PAK, venue: "Lord's, London", start: 2026-08-27, end: 2026-08-31,
+     result: ENG, note: "ENG won by 194 runs (ended day 4)", sources: [ecb_eng_pak_t2, icc_eng_pak_t2]}
+  - {id: ENG-PAK-T3, series: 14, test: 3, home: ENG, away: PAK, venue: "Edgbaston, Birmingham", start: 2026-09-09, end: 2026-09-13,
+     result: ENG, note: "ENG won by 8 wkts (ended day 4); series 3-0",
+     deductions: [{team: PAK, points: 11, sources: [icc_pak_edgbaston_penalty]}],
+     sources: [icc_eng_pak_t3]}
+
+  # ---- Series 15: Australia v Bangladesh (2) ----
+  - {id: AUS-BAN-T1, series: 15, test: 1, home: AUS, away: BAN, venue: "Marrara Stadium, Darwin", start: 2026-08-13, end: 2026-08-16,
+     result: BAN, note: "BAN won by 9 wkts (ended day 4)", sources: [ca_aus_ban_t1, icc_aus_ban_t1]}
+  - {id: AUS-BAN-T2, series: 15, test: 2, home: AUS, away: BAN, venue: "Great Barrier Reef Arena, Mackay", start: 2026-08-22, end: 2026-08-26,
+     result: AUS, note: "AUS won by an innings and 51 runs (ended day 2); series 1-1", sources: [icc_aus_ban_t2, ca_aus_ban_t2]}
+
+  # ---- Series 16: South Africa v Australia (3) ----
+  - {id: SA-AUS-T1, series: 16, test: 1, home: SA, away: AUS, venue: "Kingsmead, Durban", start: 2026-10-09, end: 2026-10-13,
+     result: AUS, note: "AUS won by 214 runs", sources: [csa_home_season, icc_sa_aus_series]}
+  - {id: SA-AUS-T2, series: 16, test: 2, home: SA, away: AUS, venue: "St George's Park, Gqeberha", start: 2026-10-18, end: 2026-10-22,
+     result: SA, note: "SA won by an innings and 31 runs", sources: [ca_sa_aus_t2, icc_sa_aus_series]}
+  - {id: SA-AUS-T3, series: 16, test: 3, home: SA, away: AUS, venue: "Newlands, Cape Town", start: 2026-10-27, end: 2026-10-31,
+     result: SA, note: "SA won by 176 runs; series 2-1", sources: [ca_sa_aus_t3, icc_sa_aus_series]}
+
+  # ---- Series 17: Bangladesh v West Indies (2) ----
+  - {id: BAN-WI-T1, series: 17, test: 1, home: BAN, away: WI, venue: "Shere Bangla National Stadium, Mirpur", start: 2026-10-28, end: 2026-11-01,
+     result: WI, note: "WI won by 8 wkts (ended day 4)", sources: [icc_ban_wi_schedule, cwi_results_wi]}
+  - {id: BAN-WI-T2, series: 17, test: 2, home: BAN, away: WI, venue: "Sylhet International Cricket Stadium", start: 2026-11-05, end: 2026-11-09,
+     result: draw, note: "WI won series 1-0", sources: [icc_ban_wi_t2, cwi_ban_wi_t2]}
+
+  # ---- Series 18: New Zealand v India (2) ----
+  - {id: NZ-IND-T1, series: 18, test: 1, home: NZ, away: IND, venue: "Basin Reserve, Wellington", start: 2026-11-19, end: 2026-11-23,
+     result: draw, sources: [bcci_nz_ind_t1, icc_nz_ind_t1]}
+  - {id: NZ-IND-T2, series: 18, test: 2, home: NZ, away: IND, venue: "Hagley Oval, Christchurch", start: 2026-11-27, end: 2026-12-01,
+     result: draw, note: "rain-affected; series 0-0", sources: [icc_nz_ind_t2, bcci_nz_ind_t2]}
+
+  # ---- Series 19: South Africa v Bangladesh (2) ----
+  - {id: SA-BAN-T1, series: 19, test: 1, home: SA, away: BAN, venue: "The Wanderers, Johannesburg", start: 2026-11-15, end: 2026-11-19,
+     result: SA, note: "SA won by 9 wkts", sources: [icc_sa_ban_t1]}
+  - {id: SA-BAN-T2, series: 19, test: 2, home: SA, away: BAN, venue: "SuperSport Park, Centurion", start: 2026-11-23, end: 2026-11-27,
+     result: SA, note: "SA won by an innings and 219 runs (ended day 3); series 2-0", sources: [icc_sa_ban_t2, icc_sa_ban_series]}
+
+  # ---- Series 20: Pakistan v Sri Lanka (2) ----
+  - {id: PAK-SL-T1, series: 20, test: 1, home: PAK, away: SL, venue: "Rawalpindi Cricket Stadium", start: 2026-11-09, end: 2026-11-13,
+     result: draw,
+     deductions: [{team: PAK, points: 5, sources: [icc_pak_sl_penalty_release, icc_pak_sl_deduction]},
+                  {team: SL, points: 15, sources: [icc_pak_sl_penalty_release, icc_pak_sl_deduction]}],
+     sources: [icc_pak_sl_deduction, icc_pak_sl_t1_match]}
+  - {id: PAK-SL-T2, series: 20, test: 2, home: PAK, away: SL, venue: "Rawalpindi Cricket Stadium", start: 2026-11-17, end: 2026-11-21,
+     result: PAK, note: "PAK won by 8 wkts (ended day 4); series 1-0", sources: [icc_pak_sl_t2, icc_pak_sl_t2_match]}
+
+  # ---- Series 21: Australia v New Zealand (4) - 2 of 4 played ----
+  - {id: AUS-NZ-T1, series: 21, test: 1, home: AUS, away: NZ, venue: "Perth Stadium", start: 2026-12-09, end: 2026-12-13,
+     result: draw, sources: [ca_aus_nz_t1, icc_aus_nz_t2]}
+  - {id: AUS-NZ-T2, series: 21, test: 2, home: AUS, away: NZ, venue: "Adelaide Oval", start: 2026-12-17, end: 2026-12-21,
+     result: NZ, note: "NZ won by 77 runs", sources: [icc_aus_nz_t2, ca_aus_nz_t2, nzc_aus_nz_t2]}
+
+  # ---- Series 22: South Africa v England (3) - 1 of 3 played ----
+  - {id: SA-ENG-T1, series: 22, test: 1, home: SA, away: ENG, venue: "The Wanderers, Johannesburg", start: 2026-12-17, end: 2026-12-21,
+     result: ENG, note: "ENG won by 218 runs (ended day 4)", sources: [icc_sa_eng_t1]}

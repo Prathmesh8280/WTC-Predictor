@@ -1,0 +1,24 @@
+# A complete, purely illustrative season (not a prediction).
+# Outcome values: a team code (winner), or draw / tie / home / away.
+# Optional hypothetical over-rate deductions: {match, team, points}.
+name: Illustrative full season
+outcomes:
+  AUS-NZ-T3: draw
+  SA-ENG-T2: SA
+  SA-ENG-T3: draw
+  AUS-NZ-T4: AUS
+  IND-AUS-T1: IND
+  IND-AUS-T2: IND
+  IND-AUS-T3: draw
+  IND-AUS-T4: IND
+  IND-AUS-T5: AUS
+  NZ-SL-T1: NZ
+  NZ-SL-T2: NZ
+  BAN-ENG-T1: BAN
+  BAN-ENG-T2: ENG
+  SL-SA-T1: SA
+  SL-SA-T2: draw
+  PAK-NZ-T1: draw
+  PAK-NZ-T2: PAK
+deductions:
+  - {match: IND-AUS-T5, team: IND, points: 2}

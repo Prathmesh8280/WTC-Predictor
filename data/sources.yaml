@@ -1,0 +1,320 @@
+# Source registry for the WTC 2025-27 qualification engine.
+# Every other data file refers to sources by `id`.
+#
+# status:
+#   official    - ICC or a national cricket board (the only sources used as the record)
+#   secondary   - media / third party; discovery or cross-check only, never the record
+#   unreachable - could not be fetched (kept so it is not retried blindly)
+# check: how the content was verified
+#   fetched     - page/PDF was opened and read
+#   search      - content seen in an official-domain search result only (site refused fetch)
+# accessed: date consulted. Board/ICC article dates are given where known.
+
+sources:
+  # ======================= ICC: rules & schedule =======================
+  - {id: icc_wtc_competition_regulations, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC World Test Championship 2025-2027 Competition Regulations (Reg. 8-10, Schedule 1)",
+     url: "https://images.icc-cricket.com/image/upload/prd/doztximb3sxhwcc4oo3f.pdf"}
+  - {id: icc_wtc_playing_conditions_oct, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC WTC 2025-2027 Playing Conditions, effective from October 2026 (cl. 12.9, 16.9-16.13)",
+     url: "https://images.icc-cricket.com/image/upload/prd/jrwhpcwk8mmpv0fx3lnd.pdf"}
+  - {id: icc_wtc_playing_conditions_jun, status: official, check: not_read, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC WTC 2025-2027 Playing Conditions, effective June 2025 (superseded)",
+     url: "https://images.icc-cricket.com/image/upload/prd/ntbrhb0vzofky6htl7o6.pdf"}
+  - {id: icc_wtc_playing_conditions_alt, status: official, check: not_read, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC WTC 2025-2027 Playing Conditions (other edition)",
+     url: "https://images.icc-cricket.com/image/upload/prd/xgmt8r5r41onkqbb5nxv.pdf"}
+  - {id: icc_ftp_2023_27, status: official, check: search, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC Men's Future Tours Programme 2023-27",
+     url: "https://images.icc-cricket.com/image/upload/prd/n9wkuhehetk6oyzyh2q3.pdf"}
+  - {id: icc_final_venue, status: official, check: search, accessed: 2026-12-26,
+     publisher: ICC, title: "Venue and dates for World Test Championship 2027 Final revealed (The Oval, 9-13 Jun 2027)",
+     url: "https://www.icc-cricket.com/news/venue-and-dates-for-world-test-championship-2027-final-revealed"}
+
+  # ======================= ICC: standings snapshots =======================
+  - {id: icc_wtc_standings, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC WTC standings page (table rendered by JavaScript; not machine-readable)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/standings"}
+  - {id: icc_state_of_play_dec2026, status: official, check: fetched, accessed: 2026-12-26, published: 2026-12-21,
+     publisher: ICC, title: "State of Play in the ICC World Test Championship 2025-27 (lists remaining series)",
+     url: "https://www.icc-cricket.com/news/state-of-play-as-the-icc-world-test-championship-2025-27-resumes"}
+  - {id: icc_aus_nz_t2, status: official, check: fetched, accessed: 2026-12-26, published: 2026-12-21,
+     publisher: ICC, title: "Big changes on WTC27 standings after New Zealand Test victory",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/big-changes-on-wtc27-standings-after-new-zealand-test-victory"}
+  - {id: icc_pak_sl_deduction, status: official, check: fetched, accessed: 2026-12-26, published: 2026-11-17,
+     publisher: ICC, title: "Pakistan, Sri Lanka handed big WTC27 points deduction (with 9-team PCT table)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/pakistan-sri-lanka-handed-big-wtc27-points-deduction"}
+  - {id: ca_standings_nov2026, status: official, check: search, accessed: 2026-12-26, published: 2026-11-03,
+     publisher: Cricket Australia, title: "WTC 2027 final qualification scenarios - standings, November",
+     url: "https://www.cricket.com.au/news/4602517/world-test-championship-2027-final-the-oval-qualification-scenarios-run-home-top-two-australia-south-africa-new-zealand-india-bangladesh-standings-november"}
+  - {id: icc_eng_ind_standings, status: official, check: fetched, accessed: 2026-12-26, published: 2025-08-04,
+     publisher: ICC, title: "England-India blockbuster reshapes WTC27 standings",
+     url: "https://www.icc-cricket.com/news/england-india-blockbuster-reshapes-wtc27-standings"}
+  - {id: icc_state_of_play, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "ICC World Test Championship 2025-27: State of Play (Dec 2025)",
+     url: "https://www.icc-cricket.com/news/icc-world-test-championship-2025-27-where-do-teams-stand"}
+  - {id: icc_nz_second, status: official, check: fetched, accessed: 2026-12-26, published: 2025-12-22,
+     publisher: ICC, title: "Series win sees New Zealand up to second on WTC27 standings",
+     url: "https://www.icc-cricket.com/news/series-win-sees-new-zealand-up-to-second-on-wtc27-standings"}
+
+  # ======================= ICC: over-rate deductions =======================
+  - {id: icc_eng_lords_penalty_release, status: official, check: fetched, accessed: 2026-12-26, published: 2025-07-16,
+     publisher: ICC, title: "England penalised for slow over-rate in Lord's Test (-2)",
+     url: "https://www.icc-cricket.com/media-releases/england-penalised-for-slow-over-rate-in-lord-s-test"}
+  - {id: icc_eng_lords_penalty_news, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "England docked points for slow over-rate",
+     url: "https://www.icc-cricket.com/news/england-docked-points-for-slow-over-rate"}
+  - {id: icc_pak_mirpur_penalty, status: official, check: fetched, accessed: 2026-12-26, published: 2026-05-15,
+     publisher: ICC, title: "Pakistan docked WTC points for slow over-rate in Mirpur Test (-8)",
+     url: "https://www.icc-cricket.com/news/pakistan-docked-wtc-points-for-slow-over-rate-in-mirpur-test"}
+  - {id: icc_eng_oval_penalty_release, status: official, check: fetched, accessed: 2026-12-26, published: 2026-06-21,
+     publisher: ICC, title: "England penalised for slow over-rate in The Oval Test (-12)",
+     url: "https://www.icc-cricket.com/media-releases/england-penalised-for-slow-over-rate-in-the-oval-test"}
+  - {id: icc_eng_oval_penalty_news, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "England docked WTC points for slow over-rate in Oval Test",
+     url: "https://www.icc-cricket.com/news/england-docked-wtc-points-for-slow-over-rate-in-oval-test"}
+  - {id: icc_wi_northsound_penalty_release, status: official, check: fetched, accessed: 2026-12-26, published: 2026-07-08,
+     publisher: ICC, title: "West Indies penalised for slow over-rate in second Test against Sri Lanka (-2)",
+     url: "https://www.icc-cricket.com/media-releases/west-indies-penalised-for-slow-over-rate-in-second-test-against-sri-lanka"}
+  - {id: icc_wi_northsound_penalty_news, status: official, check: fetched, accessed: 2026-12-26,
+     publisher: ICC, title: "West Indies docked WTC points for slow over-rate",
+     url: "https://www.icc-cricket.com/news/west-indies-docked-wtc-points-for-slow-over-rate"}
+  - {id: icc_pak_edgbaston_penalty, status: official, check: fetched, accessed: 2026-12-26, published: 2026-09-14,
+     publisher: ICC, title: "Pakistan penalised for slow over-rate in Edgbaston Test (-11)",
+     url: "https://www.icc-cricket.com/media-releases/pakistan-penalised-for-slow-over-rate-in-edgbaston-test"}
+  - {id: icc_pak_sl_penalty_release, status: official, check: fetched, accessed: 2026-12-26, published: 2026-11-17,
+     publisher: ICC, title: "Pakistan, Sri Lanka fined for slow over-rate in first Test match (PAK -5, SL -15)",
+     url: "https://www.icc-cricket.com/media-releases/pakistan-sri-lanka-fined-for-slow-over-rate-in-first-test-match"}
+
+  # ======================= Results: series 1-8 (2025) =======================
+  - {id: bcci_eng_ind_t1, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "England vs India, 1st Test scorecard",
+     url: "https://www.bcci.tv/matches/b11857a4-7cd0-4f06-8f02-01cc512d8f60/england-vs-india/scorecard"}
+  - {id: icc_eng_ind_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "England v India, 1st Test report",
+     url: "https://www.icc-cricket.com/news/live-duckett-crawley-put-england-in-box-seat-before-lunch"}
+  - {id: bcci_eng_ind_t2, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "England vs India, 2nd Test",
+     url: "https://www.bcci.tv/matches/a1dbae12-fcaf-4f01-8908-7b5fdc965ec1/england-vs-india/match-details"}
+  - {id: icc_eng_ind_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "India script an inspiring first Test win at Edgbaston",
+     url: "https://www.icc-cricket.com/news/india-script-an-inspiring-first-test-win-at-edgbaston"}
+  - {id: icc_eng_ind_t3, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Dominant pacers hand England 2-1 series edge at Lord's",
+     url: "https://www.icc-cricket.com/news/dominant-pacers-hand-england-2-1-series-edge-at-lord-s"}
+  - {id: bcci_eng_ind_t3, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "England vs India, 3rd Test",
+     url: "https://www.bcci.tv/matches/0891ee52-1ba0-4409-af2c-8a3ef9d30ebe/england-vs-india"}
+  - {id: icc_eng_ind_t4, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Resolute India battle out a draw in Manchester",
+     url: "https://www.icc-cricket.com/news/resolute-india-battle-out-a-draw-in-manchester"}
+  - {id: bcci_eng_ind_t4, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "England vs India, 4th Test",
+     url: "https://www.bcci.tv/matches/9fcba863-ea0b-43c6-9e66-953de93fd4ef/england-vs-india"}
+  - {id: icc_eng_ind_t5, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Pacers lead the charge as India seal a thriller at The Oval",
+     url: "https://www.icc-cricket.com/news/pacers-lead-the-charge-as-india-seal-a-thriller-at-the-oval"}
+  - {id: bcci_eng_ind_t5, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "England vs India, 5th Test",
+     url: "https://www.bcci.tv/matches/f4aca58e-d3f8-49be-af90-1cdac7432a8d/england-vs-india/video"}
+  - {id: slc_sl_ban_t1, status: official, check: search, accessed: 2026-12-26, publisher: Sri Lanka Cricket, title: "Sri Lanka v Bangladesh, 1st Test drawn (Galle)",
+     url: "https://srilankacricket.lk/2025/06/sri-lanka-a-sorry-72-4-in-drawn-first-test-a-fly-in-the-ointment-despite-bad-declaration-by-bangladesh/"}
+  - {id: slc_sl_ban_t2, status: official, check: search, accessed: 2026-12-26, publisher: Sri Lanka Cricket, title: "Sri Lanka beat Bangladesh by an innings and 78 runs",
+     url: "https://srilankacricket.lk/2025/06/sri-lanka-trounce-bangladesh-by-an-innings-and-78-runs-under-gangling-spin-wizard-prabath-jayasuriyas-5-wicket-seizure-win-series-1-0/"}
+  - {id: icc_sl_ban_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Sri Lanka vs Bangladesh, 2nd Test match centre",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/matches/260597/sri-lanka-vs-bangladesh"}
+  - {id: cwi_wi_aus_t1, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "West Indies v Australia, 1st Test scorecard",
+     url: "https://matchcentre.windiescricket.com/match/25afea40-4fe0-4be0-a9d4-76390960493b/scorecard"}
+  - {id: ca_wi_aus_t1, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia v West Indies, 1st Test report",
+     url: "https://www.cricket.com.au/news/4297944/australia-v-west-indies-first-test-live-report-day-three-scores-watch-highlights-barbados-kensington-oval-hazlewood-cummins-starc-lyon-webster-shamar-carey"}
+  - {id: cwi_wi_aus_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "West Indies v Australia, 2nd Test scorecard",
+     url: "https://matchcentre.windiescricket.com/match/753e2cec-59b5-4fb2-9d76-567a48d9734b/scorecard"}
+  - {id: ca_wi_aus_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia beat West Indies, 2nd Test report",
+     url: "https://www.cricket.com.au/news/4304749/report-australia-beat-west-indies-second-test-day-four-scores-watch-highlights-scorecard-grenada-national-stadium-starc-hazlewood-cummins"}
+  - {id: cwi_results_sabina, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "Results - Sabina Park",
+     url: "https://www.windiescricket.com/results/ground_id/1056/"}
+  - {id: icc_wi_aus_t3, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Cummins hails pace duo after big win over West Indies",
+     url: "https://www.icc-cricket.com/news/cummins-hails-pace-duo-after-big-win-over-west-indies"}
+  - {id: bcci_ind_wi_t1, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs West Indies, 1st Test",
+     url: "https://www.bcci.tv/matches/2fb3411c-dafb-41e6-99bf-8627c9fd2e76/india-vs-west-indies"}
+  - {id: icc_ind_wi_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "India make WTC gains with massive win over Windies",
+     url: "https://www.icc-cricket.com/news/india-make-wtc-gains-with-massive-win-over-windies"}
+  - {id: bcci_ind_wi_t2, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "West Indies tour of India 2025, 2nd Test",
+     url: "https://www.bcci.tv/events/218/west-indies-tour-of-india-2025/match/1895/2nd-test"}
+  - {id: cwi_results_delhi, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "Results - Arun Jaitley Stadium",
+     url: "https://www.windiescricket.com/results/ground_id/1114/"}
+  - {id: pcb_pak_sa_t1_news, status: official, check: search, accessed: 2026-12-26, publisher: PCB, title: "Pakistan beat WTC champions South Africa in Lahore Test",
+     url: "https://www.pcb.com.pk/news-detail/pakistan-beat-wtc-champions-south-africa-in-lahore-test.html"}
+  - {id: pcb_pak_sa_t1, status: official, check: search, accessed: 2026-12-26, publisher: PCB, title: "Pakistan v South Africa, 1st Test match page",
+     url: "https://www.pcb.com.pk/south-africa-tour-of-pakistan-tests-odis-t20is-202526/match/36340.html"}
+  - {id: pcb_pak_sa_t2_news, status: official, check: search, accessed: 2026-12-26, publisher: PCB, title: "South Africa beat Pakistan to level series 1-1",
+     url: "https://www.pcb.com.pk/news-detail/south-africa-beat-pakistan-to-level-series-1-1.html"}
+  - {id: pcb_pak_sa_t2, status: official, check: search, accessed: 2026-12-26, publisher: PCB, title: "Pakistan v South Africa, 2nd Test match page",
+     url: "https://www.pcb.com.pk/south-africa-tour-of-pakistan-tests-odis-t20is-202526/match/36375.html"}
+  - {id: bcci_ind_sa_t1, status: official, check: fetched, accessed: 2026-12-26, publisher: BCCI, title: "India vs South Africa, 1st Test (Kolkata)",
+     url: "https://www.bcci.tv/matches/f4002609-671f-472d-b42a-dfee6160ca8d/india-vs-south-africa"}
+  - {id: icc_ind_sa_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Crucial WTC27 gains for South Africa following Kolkata win",
+     url: "https://www.icc-cricket.com/news/crucial-wtc27-gains-for-south-africa-following-kolkata-win"}
+  - {id: bcci_ind_sa_t2, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs South Africa, 2nd Test (Guwahati)",
+     url: "https://www.bcci.tv/matches/4c44050c-8dee-45f9-8195-5d3f227011cf/india-vs-south-africa"}
+  - {id: icc_ind_sa_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Proteas make WTC gains with historic India series win",
+     url: "https://www.icc-cricket.com/news/proteas-make-wtc-gains-with-historic-india-series-win"}
+  - {id: icc_nz_wi_t1, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Record West Indies performance denies New Zealand in Christchurch",
+     url: "https://www.icc-cricket.com/news/record-west-indies-performance-denies-new-zealand-in-christchurch"}
+  - {id: nzc_nz_wi_t2, status: official, check: search, accessed: 2026-12-26, publisher: New Zealand Cricket, title: "New Zealand v West Indies, 2nd Test scorecard",
+     url: "https://scoring.nzc.nz/match/4512dd22-4f43-4b8a-b5d7-1de3afa97fb0/scorecard"}
+  - {id: cwi_results_wellington, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "Results - Basin Reserve",
+     url: "https://www.windiescricket.com/results/ground_id/1223/"}
+  - {id: nzc_nz_wi_t3, status: official, check: search, accessed: 2026-12-26, publisher: New Zealand Cricket, title: "New Zealand v West Indies, 3rd Test scorecard",
+     url: "https://scoring.nzc.nz/match/3b4fb1e3-5685-4341-bf29-1c85882ed884/scorecard"}
+  - {id: icc_aus_eng_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Head heroics power Australia past England in Ashes opener",
+     url: "https://www.icc-cricket.com/news/head-heroics-power-australia-past-england-in-ashes-opener"}
+  - {id: ca_aus_eng_t1, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia v England, 1st Test match centre",
+     url: "https://www.cricket.com.au/matches/CA:21888/australia-men-england-men-men-s-ashes-2025-26"}
+  - {id: ca_aus_eng_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Ashes 2nd Test, Gabba, day four report",
+     url: "https://www.cricket.com.au/news/4415742/day-four-report-ashes-second-test-gabba-brisbane-2025-26-day-night-pink-ball-stokes-jacks-head-weatherald-labuschagne-smith"}
+  - {id: icc_aus_eng_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Australia extend WTC27 undefeated run with win over England",
+     url: "https://www.icc-cricket.com/news/australia-extend-wtc27-undefeated-run-with-win-over-england"}
+  - {id: icc_aus_eng_t3, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Ashes secured in Adelaide as Australia boost WTC27 hopes",
+     url: "https://www.icc-cricket.com/news/ashes-secured-in-adelaide-as-australia-boost-wtc27-hopes"}
+  - {id: ca_aus_eng_t3, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Ashes 3rd Test, Adelaide, match report",
+     url: "https://www.cricket.com.au/news/4423039/match-report-third-test-adelaide-oval-ashes-2025-australia-england-day-five-marnus-catch-nathan-lyon-hamstring-injury-starc-boland-wickets-jamie-smith-wicket"}
+  - {id: icc_aus_eng_t4, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "England break 14-year drought with rare Ashes Test triumph",
+     url: "https://www.icc-cricket.com/news/england-break-14-year-drought-with-rare-ashes-test-triumph"}
+  - {id: ca_aus_eng_t4, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Ashes 4th Test, MCG, match report",
+     url: "https://www.cricket.com.au/news/4425005/match-report-ashes-2025-australia-england-boxing-day-fourth-test-mcg-day-two-jacob-bethell-innings-duckett-crawley-root-stokes-carse-wickets"}
+  - {id: icc_aus_eng_t5, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Australia seal 4-1 Ashes win in Sydney",
+     url: "https://www.icc-cricket.com/news/australia-seal-4-1-ashes-win-in-sydney"}
+  - {id: ca_aus_eng_t5, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Ashes 5th Test, SCG, match report",
+     url: "https://www.cricket.com.au/news/4430508/australia-v-england-fifth-ashes-test-scg-sydney-day-five-match-report-highlights-videos-scores-australia-win-series-4-1-labuschagne-smith-carey-khawaja-final-innings-carse-jacks"}
+
+  # ======================= Results: series 9-17 (2026) =======================
+  - {id: icc_ban_pak_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Bangladesh jump India on WTC27 standings after Pakistan win",
+     url: "https://www.icc-cricket.com/news/bangladesh-jump-india-on-wtc27-standings-after-pakistan-win"}
+  - {id: pcb_ban_pak_t1, status: official, check: search, accessed: 2026-12-26, publisher: PCB, title: "Bangladesh beat Pakistan by 104 runs in first Test (fetch refused, 403)",
+     url: "https://www.pcb.com.pk/news-detail/bangladesh-beat-pakistan-by-104-runs-in-first-test.html"}
+  - {id: icc_ban_pak_series, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Bangladesh revel in historic home series win over Pakistan",
+     url: "https://www.icc-cricket.com/news/bangladesh-revel-in-historic-home-series-win-over-pakistan"}
+  - {id: ecb_eng_nz_series, status: official, check: search, accessed: 2026-12-26, publisher: ECB, title: "How to watch and follow England men v New Zealand Test series",
+     url: "https://www.ecb.co.uk/news/4494422/how-to-watch-and-follow-the-england-men-v-new-zealand-rothesay-test-series"}
+  - {id: icc_eng_nz_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "New Zealand drop in WTC standings after loss to England",
+     url: "https://www.icc-cricket.com/news/new-zealand-drop-in-wtc-standings-after-loss-to-england"}
+  - {id: ecb_eng_nz_t3, status: official, check: search, accessed: 2026-12-26, publisher: ECB, title: "England v New Zealand, 3rd Test overview",
+     url: "https://www.ecb.co.uk/matches/112507/overview"}
+  - {id: nzc_eng_nz_t3, status: official, check: search, accessed: 2026-12-26, publisher: New Zealand Cricket, title: "England v New Zealand, 3rd Test scorecard",
+     url: "https://scoring.nzc.nz/match/59d5aee5-9e66-4004-9a61-763a32ceb641"}
+  - {id: cwi_results_wi, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "West Indies men results",
+     url: "https://www.windiescricket.com/results/team_id/4/"}
+  - {id: cwi_wi_pak_series, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "Pakistan in West Indies 2026",
+     url: "https://www.windiescricket.com/series/pakistan-in-west-indies-2026-22164/"}
+  - {id: icc_wi_pak_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Babar thrilled as Pakistan rise WTC27 standings with triumph",
+     url: "https://www.icc-cricket.com/news/babar-thrilled-as-pakistan-rise-wtc27-standings-with-triumph"}
+  - {id: bcci_sl_ind_series, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India in Sri Lanka 2026",
+     url: "https://www.bcci.tv/series/international/97b4c72d-a7dd-42f7-9d4c-e2412d7dbae2/india-in-sri-lanka-9323"}
+  - {id: icc_sl_ind_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "India boost WTC prospects with big win in Galle",
+     url: "https://www.icc-cricket.com/news/india-boost-wtc-prospects-with-big-win-in-galle"}
+  - {id: slc_sl_ind_t2, status: official, check: search, accessed: 2026-12-26, publisher: Sri Lanka Cricket, title: "Sri Lanka secure WTC draw against India",
+     url: "https://srilankacricket.lk/2026/08/dinusha-leads-sri-lanka-to-remarkable-wtc-draw-against-india/"}
+  - {id: ecb_eng_pak_t1, status: official, check: search, accessed: 2026-12-26, publisher: ECB, title: "England v Pakistan, 1st Test day 3 highlights",
+     url: "https://www.ecb.co.uk/video/4564325/3rd-day-highlights--england-ease-to-victory--bright-bowling-from-tongue--archer--england-vs-pakistan--first-test"}
+  - {id: ecb_eng_pak_t2, status: official, check: search, accessed: 2026-12-26, publisher: ECB, title: "England v Pakistan, 2nd Test scorecard",
+     url: "https://www.ecb.co.uk/matches/112517/scorecard"}
+  - {id: icc_eng_pak_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "England dominate at Lord's to seal WTC series against Pakistan",
+     url: "https://www.icc-cricket.com/news/england-dominate-at-lord-s-to-seal-wtc-series-against-pakistan"}
+  - {id: icc_eng_pak_t3, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "England seal convincing WTC series sweep over Pakistan",
+     url: "https://www.icc-cricket.com/news/england-seal-convincing-wtc-series-sweep-over-pakistan"}
+  - {id: ca_aus_ban_t1, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia lose to Bangladesh, 1st Test Darwin",
+     url: "https://www.cricket.com.au/news/4560415/day-four-match-report-australia-lose-to-bangladesh-first-test-2026-darwin-scores-highlights-historic-victory-target-57-cameron-green-century-mehidy-hasan-miraz-five-wickets"}
+  - {id: icc_aus_ban_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Bangladesh notch historic first Test win in Australia",
+     url: "https://www.icc-cricket.com/news/bangladesh-notch-historic-first-test-win-in-australia"}
+  - {id: icc_aus_ban_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Clinical Australia down Bangladesh to level Test series",
+     url: "https://www.icc-cricket.com/news/clinical-australia-down-bangladesh-to-level-test-series"}
+  - {id: ca_aus_ban_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia beat Bangladesh by an innings, 2nd Test Mackay",
+     url: "https://www.cricket.com.au/news/4565090/match-report-australia-beat-bangladesh-innings-victory-day-two-second-test-mackay-highlights-scores-mitchell-starc-ten-wickets-pat-cummins-cameron-green-fifty"}
+  - {id: csa_home_season, status: official, check: search, accessed: 2026-12-26, publisher: Cricket South Africa, title: "CSA announces 2026-27 home season for the Proteas men (fetch refused)",
+     url: "https://cricket.co.za/csa-announces-unmissable-2026-27-home-season-for-the-proteas-men/"}
+  - {id: icc_sa_aus_series, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Sensational South Africa seal the series in Cape Town",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/sensational-south-africa-seal-the-series-in-cape-town"}
+  - {id: ca_sa_aus_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "South Africa v Australia, 2nd Test day five report",
+     url: "https://www.cricket.com.au/news/4597270/day-five-report-australia-south-africa-second-test-gqeberha-port-elizabeth"}
+  - {id: ca_sa_aus_t3, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "South Africa v Australia, 3rd Test day five report",
+     url: "https://www.cricket.com.au/news/4602015/south-africa-australia-third-test-series-decider-cape-town-newlands-day-five-report-stats-scores-highlights-rabada-harmer-green"}
+  - {id: icc_ban_wi_schedule, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Bangladesh reveal schedule for crucial West Indies WTC series",
+     url: "https://www.icc-cricket.com/news/bangladesh-reveal-schedule-for-crucial-west-indies-wtc-series"}
+  - {id: icc_ban_wi_t2, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "West Indies clinch WTC27 series after stalemate in Sylhet",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/west-indies-clinch-wtc27-series-after-stalemate-in-sylhet"}
+  - {id: cwi_ban_wi_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket West Indies, title: "West Indies finishes WTC with unbeaten series streak",
+     url: "https://www.windiescricket.com/news/west-indies-finishes-world-test-championship-with-unbeaten-series-streak/"}
+
+  # ======================= Results: series 18-22 (Nov-Dec 2026) =======================
+  - {id: bcci_nz_ind_t1, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "New Zealand vs India, 1st Test (Wellington)",
+     url: "https://www.bcci.tv/matches/591d95d2-032c-48d6-9377-521b0d75130e/new-zealand-vs-india"}
+  - {id: icc_nz_ind_t1, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "New Zealand vs India, 1st Test match centre",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/matches/271656/new-zealand-vs-india"}
+  - {id: icc_nz_ind_t2, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Rain puts dampener on WTC27 Final hopes for New Zealand, India (India max 62.96%)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/rain-puts-dampener-on-wtc27-final-hopes-for-new-zealand-india"}
+  - {id: bcci_nz_ind_t2, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "New Zealand vs India, 2nd Test (Christchurch)",
+     url: "https://www.bcci.tv/matches/dd909b2f-51ac-4bdc-9683-aa97fd21914b/new-zealand-vs-india"}
+  - {id: icc_sa_ban_t1, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Harmer drowns Bangladesh as South Africa go top of WTC charts",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/harmer-drowns-bangladesh-as-south-africa-go-top-of-wtc-charts"}
+  - {id: icc_sa_ban_t2, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Mulder's seven-for seals dominant WTC27 win for South Africa",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/mulder-s-seven-for-seals-dominant-wtc27-win-for-south-africa"}
+  - {id: icc_sa_ban_series, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Ackerman eyes England challenge after South Africa sweep",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/ackerman-eyes-england-challenge-after-south-africa-sweep"}
+  - {id: icc_pak_sl_t1_match, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Pakistan vs Sri Lanka, 1st Test match centre",
+     url: "https://www.icc-cricket.com/matches/274140/pakistan-vs-sri-lanka"}
+  - {id: icc_pak_sl_t2, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "Pakistan secure WTC27 series win over Sri Lanka",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/pakistan-secure-wtc27-series-win-over-sri-lanka"}
+  - {id: icc_pak_sl_t2_match, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "Pakistan vs Sri Lanka, 2nd Test match centre",
+     url: "https://www.icc-cricket.com/matches/274141/pakistan-vs-sri-lanka"}
+  - {id: ca_aus_nz_t1, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia v New Zealand, 1st Test day five report (Perth)",
+     url: "https://www.cricket.com.au/news/4622960/match-report-australia-v-new-zealand-day-five-stats-highlights-latest-news-corey-rocchiccioli-injury-alex-carey"}
+  - {id: ca_aus_nz_t2, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia v New Zealand, 2nd Test day five report (Adelaide)",
+     url: "https://www.cricket.com.au/news/4626772/match-report-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news-renshaw-steve-smith-runs-cameron-green-run-out-phillips-rae-injuries-starc-carey-hamstrings"}
+  - {id: nzc_aus_nz_t2, status: official, check: search, accessed: 2026-12-26, publisher: New Zealand Cricket, title: "Australia v New Zealand, 2nd Test scorecard",
+     url: "https://scoring.nzc.nz/match/a7d9adc8-219d-4bbe-bd42-c503970e2cdc/scorecard"}
+  - {id: icc_sa_eng_t1, status: official, check: fetched, accessed: 2026-12-26, publisher: ICC, title: "England breach South Africa resistance to win Wanderers Test",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/england-breach-south-africa-resistance-to-win-wanderers-test"}
+
+  # ======================= Fixtures (remaining) =======================
+  - {id: ca_summer_schedule, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australian cricket schedule 2026-27 summer",
+     url: "https://www.cricket.com.au/news/4473637/australian-cricket-schedule-2026-27-summer-tests-odi-t20i-bangladesh-new-zealand-england-150th-women-fixtures-dates-start-times"}
+  - {id: ca_aus_nz_series, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "Australia v New Zealand Tests 2026-27 (series page; dates shown in UTC)",
+     url: "https://www.cricket.com.au/matches/series/CA:4605/australia-v-new-zealand-tests-2026-27-men"}
+  - {id: ecb_sa_eng_tour, status: official, check: search, accessed: 2026-12-26, publisher: ECB, title: "All you need to know about England men's Test tour of South Africa",
+     url: "https://www.ecb.co.uk/news/4618999/all-you-need-to-know-about-england-mens-test-tour-of-south-africa"}
+  - {id: icc_india_home_schedule, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "India announce schedule for blockbuster home season",
+     url: "https://www.icc-cricket.com/news/india-announce-schedule-for-blockbuster-home-season"}
+  - {id: bcci_ind_aus_t1, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs Australia, 1st Test, 21 Jan 2027",
+     url: "https://www.bcci.tv/matches/02155f5a-753d-416f-9fba-65735127face/india-vs-australia"}
+  - {id: bcci_ind_aus_t2, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs Australia, 2nd Test, 29 Jan 2027",
+     url: "https://www.bcci.tv/matches/51fa3f36-2860-4ee6-86e9-3e70c56559d7/india-vs-australia"}
+  - {id: bcci_ind_aus_t3, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs Australia, 3rd Test, 11 Feb 2027",
+     url: "https://www.bcci.tv/matches/69a4ca6b-061f-495f-9ded-4b28d578921b/More"}
+  - {id: bcci_ind_aus_t4, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs Australia, 4th Test, 19 Feb 2027",
+     url: "https://www.bcci.tv/matches/237274/india-vs-australia/match-details"}
+  - {id: bcci_ind_aus_t5, status: official, check: search, accessed: 2026-12-26, publisher: BCCI, title: "India vs Australia, 5th Test, 27 Feb 2027",
+     url: "https://www.bcci.tv/matches/49e86c1d-2f75-4c9a-92c1-9adb187e3eb5/india-vs-australia"}
+  - {id: ca_ind_aus_schedule, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "India reveal schedule for five-Test Australia tour",
+     url: "https://www.cricket.com.au/news/4476875/australia-v-india-test-series-border-gavaskar-trophy-2027-schedule-venues-revealed"}
+  - {id: ca_ind_aus_series, status: official, check: search, accessed: 2026-12-26, publisher: Cricket Australia, title: "India v Australia Tests 2027 (series page)",
+     url: "https://www.cricket.com.au/matches/series/CA:4617/india-v-australia-tests-2027-men"}
+  - {id: nzc_home_schedule, status: official, check: search, accessed: 2026-12-26, publisher: New Zealand Cricket, title: "Historic India mega-tour headlines international home schedule",
+     url: "https://www.nzc.nz/news-items/historic-india-mega-tour-headlines-international-home-schedule/"}
+  - {id: icc_nz_home_schedule, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "New Zealand announce schedule for action-packed home summer",
+     url: "https://www.icc-cricket.com/news/new-zealand-announce-schedule-for-action-packed-home-summer"}
+  - {id: slc_nz_tour, status: official, check: search, accessed: 2026-12-26, publisher: Sri Lanka Cricket, title: "Sri Lanka national men's tour of New Zealand 2027 (no dates)",
+     url: "https://srilankacricket.lk/2026/06/sri-lanka-national-mens-tour-of-new-zealand-2027/"}
+  - {id: ecb_ban_eng_schedule, status: official, check: search, accessed: 2026-12-26, publisher: ECB, title: "Schedule for England men's Test series in Bangladesh confirmed",
+     url: "https://www.ecb.co.uk/news/4620106/schedule-for-england-mens-test-series-in-bangladesh-confirmed"}
+  - {id: icc_ban_eng_schedule, status: official, check: search, accessed: 2026-12-26, publisher: ICC, title: "England confirm schedule for Bangladesh WTC27 series",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/england-confirm-schedule-for-bangladesh-wtc27-series"}
+  - {id: bcb_media_rights, status: official, check: search, accessed: 2026-12-26, publisher: Bangladesh Cricket Board, title: "Media rights - Bangladesh home series 2026-27 (2 Tests v England, no dates)",
+     url: "https://www.tigercricket.com.bd/detail/worldwide-media-rights-bilateral-international-home-series-involving-the-bangladesh-national-cricket-team-men-in-2026-27"}
+  - {id: icc_sl_sa_schedule, status: official, check: search, accessed: 2026-12-26, published: 2026-12-16, publisher: ICC, title: "Dates confirmed for Proteas WTC27 series against Sri Lanka",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/dates-confirmed-for-proteas-wtc27-series-against-sri-lanka"}
+  - {id: pcb_home_ftp, status: official, check: search, accessed: 2026-12-26, publisher: PCB, title: "Pakistan to host 10 Test-playing nations between 2023 and 2027 (NZ: two Tests, March 2027; fetch refused)",
+     url: "https://www.pcb.com.pk/press-release-detail/pakistan-to-host-10-test-playing-nations-between-2023-and-2027-.html"}
+  - {id: nzc_pak_tour, status: official, check: search, accessed: 2026-12-26, published: 2026-05-07, publisher: New Zealand Cricket, title: "NZC squad news mentioning two Tests in Pakistan to finish the cycle",
+     url: "https://www.nzc.nz/news-items/jamieson-o-rourke-sears-return-to-test-arena-foxcroft-earns-maiden-call-up/"}
+
+  # ======================= Secondary (discovery / cross-check only) =======================
+  - {id: wiki_wtc_2025_27, status: secondary, check: fetched, accessed: 2026-12-26, publisher: Wikipedia,
+     title: "2025-2027 World Test Championship (discovery only, not cited as record)",
+     url: "https://en.wikipedia.org/wiki/2025%E2%80%932027_World_Test_Championship"}
+  - {id: openpress_2026_12_23, status: secondary, check: fetched, accessed: 2026-12-26, publisher: The Open Press,
+     title: "WTC Points Table 2025-27: India fourth at 48.72 PCT (23 Dec 2026)",
+     url: "https://theopenpress.in/article/wtc-points-table-2025-27-23-december-2026"}
+  - {id: wisden_permutations, status: unreachable, check: none, accessed: 2026-12-26, publisher: Wisden,
+     title: "WTC 2025-27 permutations ahead of Boxing Day Tests (HTTP 403)",
+     url: "https://www.wisden.com/series/world-test-championship-2025-27/cricket-news/wtc-2025-27-permutations-what-each-team-needs-reach-final"}
