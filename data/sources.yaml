@@ -338,3 +338,12 @@ sources:
   - {id: icc_sa_eng_t2_day2, status: official, check: search, accessed: 2026-12-28, publisher: ICC,
      title: "South Africa move ahead after England's lower-order fight (day 2: SA 247 & 83-2, ENG 267)",
      url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/south-africa-move-ahead-after-england-s-lower-order-fight"}
+  # ---- Phase 3 re-check, 28 Dec 2026 (later the same day): still no result in either Test ----
+  # The ICC day-3 article links the MCG scorecard as match 270223; icc_aus_nz_t3_match above
+  # (found by search) gives 270222. Neither page's scorecard was fetched; the id is not used anywhere.
+  - {id: icc_aus_nz_t3_day3, status: official, check: fetched, accessed: 2026-12-28, publisher: ICC,
+     title: "New Zealand grind with the bat to move ahead in Melbourne (stumps day 3: NZ 346-7, lead 118)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/new-zealand-grind-with-the-bat-to-move-ahead-in-melbourne"}
+  - {id: cricsheet_recent_matches, status: official, check: fetched, accessed: 2026-12-28, publisher: Cricsheet,
+     title: "Recently added matches: no Test after the AUS v NZ 2nd Test (ended 21 Dec 2026)",
+     url: "https://cricsheet.org/matches/"}

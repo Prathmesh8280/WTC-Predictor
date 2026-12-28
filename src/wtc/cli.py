@@ -58,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
     sim.add_argument("--seed", type=int, default=20261226)
     sim.add_argument("--out", default="results", help="output directory (default results/)")
     sim.add_argument("--repo-url", default="github.com/Prathmesh8280/WTC-Predictor")
+    ph3 = sub.add_parser("phase3", help="Phase 3: match impact, pathways, rivals, rooting guide, benchmark")
+    ph3.add_argument("--original", default="results/forecast_2026-12-26.json",
+                     help="preserved pre-Boxing Day forecast to compare against")
+    ph3.add_argument("--out", default="results/phase3-analysis.json")
+    ph3.add_argument("--mc", type=int, default=100_000, help="Monte Carlo seasons per cross-check")
+    ph3.add_argument("--boot", type=int, default=100, help="bootstrap refits for parameter uncertainty")
     vid = sub.add_parser("video-data", help="write the video's JSON from a saved forecast")
     vid.add_argument("forecast", help="e.g. results/forecast_2026-12-26.json")
     vid.add_argument("--out", default="video/data/simulation-results.json")
@@ -92,8 +98,17 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {path}")
         return 0
 
+    if a.cmd == "phase3":
+        from . import phase3
+        from .forecast import default_history
+
+        hist = (Path(a.data) / "historical" / "tests.csv") if a.data else default_history()
+        full = phase3.run(ds, hist, Path(a.original), mc_n=a.mc, n_boot=a.boot)
+        print(f"wrote {phase3.write(full, Path(a.out))}")
+        return 0
+
     matches = ds.matches
-    title = f"WTC 2025-27 standings - {ds.standings_meta.get('as_of', '')}"
+    title =f"WTC 2025-27 standings - {ds.standings_meta.get('as_of', '')}"
     if a.cmd == "scenario":
         sc = load_scenario(a.file)
         matches = apply_scenario(matches, sc)

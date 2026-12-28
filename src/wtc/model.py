@@ -145,11 +145,17 @@ def fit(
     half_life: float = 2.0,
     variant: str = "team_home_draw",
 ) -> FittedModel:
-    """Fit on matches that started before `as_of`, decay measured from `as_of`."""
-    if variant not in VARIANTS:
+    """Fit on matches that started before `as_of`, decay measured from `as_of`.
+
+    `variant="strength_only"` is a benchmark baseline, not a production candidate
+    (it is not in VARIANTS): it has no home advantage at all.
+    """
+    if variant not in VARIANTS + ("strength_only",):
         raise ValueError(f"unknown variant {variant!r}")
     train = [m for m in matches if m.start < as_of]
     hi, ai, hf, y, w = _arrays(train, as_of, half_life)
+    if variant == "strength_only":
+        hf = np.zeros_like(hf)  # home advantage never enters; h0 stays at its start, 0
 
     def nll(theta):
         s, h0, u, k0, c = _unpack(theta, variant)

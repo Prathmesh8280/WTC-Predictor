@@ -352,7 +352,15 @@ def _enumerate_by_series(
     test_rankings: Mapping[str, int] | None,
     bounds,
     outlook,
+    on_leaf=None,
 ) -> dict[str, TeamOutlook]:
+    """Walk every series-level aggregate in `plan`.
+
+    `on_leaf(tops, ties)`, if given, is called once per aggregate, in walk order
+    (mixed radix over `plan.series_plans`, first plan most significant), with the
+    team indices that finish in the top two outright and those left in an unresolved
+    tie across the 2nd/3rd boundary. It observes the walk and changes nothing.
+    """
     teams = plan.teams
     key = list(plan.base_key)
     away_key = list(plan.base_away_key)
@@ -406,6 +414,8 @@ def _enumerate_by_series(
         if len(order) <= FINALISTS:
             for i in order:
                 top_w[i] += weight
+            if on_leaf is not None:
+                on_leaf(order, ())
             return
         boundary = key[order[FINALISTS - 1]]
         if key[order[FINALISTS]] != boundary:
@@ -413,6 +423,8 @@ def _enumerate_by_series(
                 top_w[i] += weight
             for i in order[FINALISTS:]:
                 out_w[i] += weight
+            if on_leaf is not None:
+                on_leaf(order[:FINALISTS], ())
             return
         # Teams level on points percentage across the 2nd/3rd line: break the tie.
         above = [i for i in order if key[i] > boundary]
@@ -423,18 +435,23 @@ def _enumerate_by_series(
         for i in above:
             top_w[i] += weight
         position = len(above) + 1
+        tops, ties = list(above), []
         for blk in split(group, 0):
             last = position + len(blk) - 1
             if len(blk) > 1 and position <= FINALISTS < last:
                 for i in blk:
                     tie_w[i] += weight
+                ties.extend(blk)
             elif position <= FINALISTS:
                 for i in blk:
                     top_w[i] += weight
+                tops.extend(blk)
             else:
                 for i in blk:
                     out_w[i] += weight
             position += len(blk)
+        if on_leaf is not None:
+            on_leaf(tops, ties)
 
     plans = plan.series_plans
     deepest = len(plans) - 1

@@ -12,6 +12,16 @@ Tests**: 54 Tests played and 17 still to play.
 - **Phase 2** (probabilistic): a match-outcome model fitted to historical Tests, a
   Monte Carlo simulation of the rest of the cycle, and an exact probability-weighted
   cross-check. Results and method: [SIMULATION_REPORT.md](SIMULATION_REPORT.md).
+- **Phase 3** (explanation): what has to happen for India to qualify, covering:
+  - the impact of every remaining Test, and India's 21 possible series results;
+  - the points each rival can afford, and dependency matrices;
+  - a fan rooting guide;
+  - a model benchmark against simple baselines, with sensitivity analysis.
+
+  Documents:
+  - [PHASE3_ANALYSIS.md](PHASE3_ANALYSIS.md)
+  - [FAN_ROOTING_GUIDE.md](FAN_ROOTING_GUIDE.md)
+  - [MODEL_BENCHMARK.md](MODEL_BENCHMARK.md)
 
 **Pre-Boxing Day forecast (26 Dec 2026):** South Africa 93.6%, New Zealand 55.3%,
 Australia 41.1%, **India 9.9%**, England 0.1%. A 5-0 series win over Australia lifts
@@ -23,6 +33,18 @@ Even a 5-0 sweep does not guarantee a place. India's best possible finish is 62.
 if South Africa add 24 more points *and* New Zealand add 48, both finish above it and
 India are third. Possible is not the same as likely: India *can* still qualify (a fact of
 the table), with an *estimated* 9.9% chance (a model).
+
+**Phase 3 in brief:**
+- **India need about four wins from five.** Four or five wins supply 85% of their chance. Two wins is the
+  mathematical minimum, and then only as 2W 3D.
+- **India's realistic rival is New Zealand.** South Africa finish above India in at least 78.8% of cases
+  on every pathway.
+- **Indian fans should back the teams playing New Zealand:** Pakistan, Sri Lanka and Australia. They should
+  also back England v South Africa and Sri Lanka v South Africa. The Australia advice flips only if India
+  lose a home Test to Australia.
+- **The model beats historical base rates** but is statistically indistinguishable from simple Elo or
+  strength ratings. India's 9.9% is therefore best read as "about 10%, plausibly 3-18%". The
+  rooting advice holds under every alternative tested.
 
 ---
 
@@ -90,6 +112,26 @@ against exact probability-weighted enumeration, and writes:
 | `results/forecast_2026-12-26.json` | full forecast: model, backtest, match probabilities, all teams, India scenarios, Boxing Day impacts, convergence and consistency checks. **The pre-Boxing Day forecast; kept unchanged for later comparison.** |
 | `results/simulation-results.json` | the video's input (schema 1.1.0, `video/SCHEMA.md`); identical to `video/data/simulation-results.json` |
 
+### Phase 3: pathways, match impact and rooting guide
+
+```bash
+python -m wtc phase3                       # ~5 min; writes results/phase3-analysis.json
+python -m wtc phase3 --mc 20000 --boot 20  # quicker: fewer Monte Carlo seasons and bootstrap refits
+python -m pytest tests/test_phase3.py      # reweighting = re-enumeration, scenario replay, export checks
+```
+
+`phase3` settles all 979,776 series-level season outcomes once with the Phase 1
+engine (`season_table.py`). It then answers every conditional question exactly, by
+reweighting that table:
+- a Test fixed to a result;
+- an India series outcome;
+- a rival's points;
+- a different match model.
+
+Monte Carlo is used only as a cross-check. The JSON is designed for the video
+storyboard; its sections are listed at the end of [PHASE3_ANALYSIS.md](PHASE3_ANALYSIS.md).
+The original forecast file is read, never rewritten.
+
 ### Video
 
 `video/` is a Remotion project that renders the forecast as a 52-second 1080×1350
@@ -103,9 +145,21 @@ cd video && npm ci && npm run render                        # -> out/wtc-qualifi
 
 ### Data status
 
-Checked on **28 Dec 2026**: both Boxing Day Tests (MCG, Centurion) are still in
-progress, so no fixture has a new result and the 26 Dec forecast is current. See
-"Data freshness" in [SIMULATION_REPORT.md](SIMULATION_REPORT.md).
+Checked on **28 Dec 2026**, and again for Phase 3 later that day: both Boxing Day
+Tests are still in progress, so no fixture has a new result and the 26 Dec forecast is
+current. Latest official reports:
+- **MCG:** at stumps on day 3, New Zealand were 346-7, leading by 118.
+- **Centurion:** at stumps on day 2, SA were 247 & 83-2 and England 267.
+
+See "Data freshness" in [SIMULATION_REPORT.md](SIMULATION_REPORT.md) and section 1 of
+[PHASE3_ANALYSIS.md](PHASE3_ANALYSIS.md).
+
+**When the Boxing Day results are official:**
+1. Move both Tests from `fixtures.yaml` to `results.yaml`, with any penalties.
+2. Update `standings.yaml` (`as_of`).
+3. Run `simulate` (a new `forecast_<date>.json`) and `phase3 --original results/forecast_2026-12-26.json`.
+
+The Phase 3 tests that pin the 26 Dec numbers will then fail on purpose. Update them to the new snapshot.
 
 To rebuild the historical data from Cricsheet (optional; the CSV is committed):
 
@@ -130,7 +184,7 @@ data/
   standings.yaml   published table as of 26 Dec 2026, official checkpoints, source conflicts
   historical/      tests.csv: Cricsheet Test results 2010-2026 between the nine teams (+ meta)
 scenarios/         example scenario files
-results/           Phase 2 outputs (forecast_<date>.json, simulation-results.json)
+results/           Phase 2 outputs (forecast_<date>.json, simulation-results.json), Phase 3 phase3-analysis.json
 tools/             build_history.py: rebuild data/historical from the Cricsheet archive
 src/wtc/
   yamlio.py        YAML loading that rejects duplicate mapping keys
@@ -146,6 +200,9 @@ src/wtc/
   model.py         Phase 2 match model (ordered logit), backtest, model selection
   simulation.py    Monte Carlo + exact probability-weighted enumeration
   forecast.py      Phase 2 pipeline and JSON export
+  season_table.py  Phase 3: every season outcome settled once, reweighted per question
+  phase3.py        Phase 3: match impact, pathways, dependency, rooting guide, sensitivity
+  benchmark.py     Phase 3: rolling-origin benchmark (base rates, strength-only, Elo, nested)
 tests/             unit tests (synthetic) + tests against the real data
 audit/             independent cross-checks and benchmarks (do not import wtc)
 ```
