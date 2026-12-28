@@ -61,7 +61,7 @@ export const Eyebrow: React.FC<{children: React.ReactNode; color?: string}> = ({
   <div
     style={{
       fontFamily: font.family,
-      fontSize: 24,
+      fontSize: 28,
       fontWeight: 700,
       letterSpacing: 5,
       textTransform: 'uppercase',
@@ -130,7 +130,7 @@ export const ProgressRail: React.FC<{total: number}> = ({total}) => {
 export const Pill: React.FC<{children: React.ReactNode; tone?: 'india' | 'dim'}> = ({children, tone = 'dim'}) => (
   <span
     style={{
-      fontSize: 22,
+      fontSize: 24,
       fontWeight: 700,
       letterSpacing: 1.4,
       padding: '7px 16px',

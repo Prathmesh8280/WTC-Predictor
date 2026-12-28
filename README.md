@@ -19,6 +19,11 @@ India to 76.0%, 4-0 with a draw to 52.7%, 4-1 to 39.8%. Indian fans should want
 Australia to beat New Zealand at the MCG (+1.7 points) and England to beat South
 Africa at Centurion (+1.8).
 
+Even a 5-0 sweep does not guarantee a place. India's best possible finish is 62.96%;
+if South Africa add 24 more points *and* New Zealand add 48, both finish above it and
+India are third. Possible is not the same as likely: India *can* still qualify (a fact of
+the table), with an *estimated* 9.9% chance (a model).
+
 ---
 
 ## Quick start
@@ -83,7 +88,24 @@ against exact probability-weighted enumeration, and writes:
 | File | Contents |
 |---|---|
 | `results/forecast_2026-12-26.json` | full forecast: model, backtest, match probabilities, all teams, India scenarios, Boxing Day impacts, convergence and consistency checks. **The pre-Boxing Day forecast; kept unchanged for later comparison.** |
-| `results/simulation-results.json` | headline numbers in the video's schema v1.0.0 (`video/data/simulation-results.json`), with the extra sections under `extras` |
+| `results/simulation-results.json` | the video's input (schema 1.1.0, `video/SCHEMA.md`); identical to `video/data/simulation-results.json` |
+
+### Video
+
+`video/` is a Remotion project that renders the forecast as a 52-second 1080×1350
+(4:5) MP4 for LinkedIn: `video/out/wtc-qualification.mp4`. Its only input is generated
+from the saved forecast, never edited by hand (a test checks this):
+
+```bash
+python -m wtc video-data results/forecast_2026-12-26.json   # writes video/data/simulation-results.json
+cd video && npm ci && npm run render                        # -> out/wtc-qualification.mp4
+```
+
+### Data status
+
+Checked on **28 Dec 2026**: both Boxing Day Tests (MCG, Centurion) are still in
+progress, so no fixture has a new result and the 26 Dec forecast is current. See
+"Data freshness" in [SIMULATION_REPORT.md](SIMULATION_REPORT.md).
 
 To rebuild the historical data from Cricsheet (optional; the CSV is committed):
 

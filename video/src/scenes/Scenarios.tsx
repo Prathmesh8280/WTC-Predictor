@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {theme} from '../theme';
+import {fmtProb, theme} from '../theme';
 import {Reveal, SceneFrame, SceneHeading} from '../components/ui';
 import type {SimulationResults} from '../types';
 
@@ -14,17 +14,19 @@ export const Scenarios: React.FC<{data: SimulationResults; duration: number}> = 
   return (
     <SceneFrame>
       <div style={{opacity: out, display: 'flex', flexDirection: 'column', height: '100%'}}>
-        <SceneHeading eyebrow="What has to happen" title="It depends on the run-in" />
+        <SceneHeading
+          eyebrow={`${data.focusTeam.name} v ${data.remainingFixtures[0]?.opponentName ?? 'the rest'}`}
+          title={
+            data.possibility.bestCaseGuaranteed
+              ? 'It depends on the series'
+              : `Even ${data.possibility.bestCaseDetail} needs help`
+          }
+        />
 
         <div style={{marginTop: 44, display: 'flex', flexDirection: 'column', gap: 20}}>
           {rows.map((s, i) => {
             const delay = 16 + i * 14;
             const w = interpolate(frame, [delay + 8, delay + 46], [0, s.probability], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-              easing: (t) => 1 - Math.pow(1 - t, 3),
-            });
-            const shown = interpolate(frame, [delay + 8, delay + 46], [0, s.probability * 100], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
               easing: (t) => 1 - Math.pow(1 - t, 3),
@@ -60,7 +62,7 @@ export const Scenarios: React.FC<{data: SimulationResults; duration: number}> = 
                       {s.label}
                     </div>
                     <div style={{fontSize: 44, fontWeight: 800, color: tone, fontVariantNumeric: 'tabular-nums'}}>
-                      {shown.toFixed(0)}%
+                      {fmtProb(w)}
                     </div>
                   </div>
                   <div style={{marginTop: 18, height: 12, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.055)', overflow: 'hidden'}}>
@@ -73,8 +75,8 @@ export const Scenarios: React.FC<{data: SimulationResults; duration: number}> = 
         </div>
 
         <Reveal delay={110} style={{marginTop: 'auto'}}>
-          <div style={{fontSize: 25, color: theme.textDim, lineHeight: 1.45}}>
-            Each bar: {data.focusTeam.name}'s qualification chance if the run-in ends that way.
+          <div style={{fontSize: 27, color: theme.textDim, lineHeight: 1.4}}>
+            Estimated chance {data.focusTeam.name} reach the final if the series ends this way. Every other Test is simulated.
           </div>
         </Reveal>
       </div>

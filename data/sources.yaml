@@ -322,3 +322,19 @@ sources:
   - {id: cricsheet_tests_male, status: secondary, check: fetched, accessed: 2026-12-26, publisher: Cricsheet,
      title: "Men's Test match archive, JSON (ODC-BY 1.0); basis of data/historical/tests.csv",
      url: "https://cricsheet.org/downloads/tests_male_json.zip"}
+  # ---- Status check of the Boxing Day Tests, 28 Dec 2026: both in progress (day 3), no result yet ----
+  - {id: icc_aus_nz_t3_match, status: official, check: search, accessed: 2026-12-28, publisher: ICC,
+     title: "Australia vs New Zealand, 3rd Test, MCG: WTC match page (in progress)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/matches/270222/australia-vs-new-zealand"}
+  - {id: ca_aus_nz_t3_match, status: official, check: search, accessed: 2026-12-28, publisher: Cricket Australia,
+     title: "Australia Men v New Zealand Men, 3rd Test match centre (AUS 228; NZ 174-5 at lunch, day 3)",
+     url: "https://www.cricket.com.au/matches/CA:40200/australia-men-new-zealand-men-australia-v-new-zealand-tests-2026-27-men"}
+  - {id: nzc_scoring_aus_nz_t3, status: official, check: search, accessed: 2026-12-28, publisher: New Zealand Cricket,
+     title: "NZC live scoring: AUS 228 all out; NZ 174/5 at lunch on day 3",
+     url: "https://scoring.nzc.nz/home"}
+  - {id: icc_sa_eng_t2_match, status: official, check: search, accessed: 2026-12-28, publisher: ICC,
+     title: "South Africa vs England, 2nd Test, Centurion: WTC match page (in progress)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/matches/269794/south-africa-vs-england"}
+  - {id: icc_sa_eng_t2_day2, status: official, check: search, accessed: 2026-12-28, publisher: ICC,
+     title: "South Africa move ahead after England's lower-order fight (day 2: SA 247 & 83-2, ENG 267)",
+     url: "https://www.icc-cricket.com/tournaments/world-test-championship/news/south-africa-move-ahead-after-england-s-lower-order-fight"}

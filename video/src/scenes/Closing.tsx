@@ -59,7 +59,13 @@ export const Closing: React.FC<{data: SimulationResults; duration: number}> = ({
               PLACEHOLDER DATA — NOT A REAL FORECAST
             </div>
           </Reveal>
-        ) : null}
+        ) : (
+          <Reveal delay={74} style={{marginTop: 46}}>
+            <div style={{fontSize: 27, color: theme.textDim, lineHeight: 1.4, maxWidth: 900}}>
+              Percentages are model estimates, not certainties. Assumes no further penalty points.
+            </div>
+          </Reveal>
+        )}
       </div>
     </SceneFrame>
   );
@@ -67,7 +73,7 @@ export const Closing: React.FC<{data: SimulationResults; duration: number}> = ({
 
 const Row: React.FC<{label: string; value: string; accent?: boolean}> = ({label, value, accent}) => (
   <div style={{display: 'flex', gap: 24, alignItems: 'baseline'}}>
-    <div style={{width: 230, flexShrink: 0, fontSize: 20, fontWeight: 700, letterSpacing: 3, color: theme.textFaint}}>
+    <div style={{width: 250, flexShrink: 0, fontSize: 24, fontWeight: 700, letterSpacing: 3, color: theme.textFaint}}>
       {label}
     </div>
     <div style={{fontSize: 29, fontWeight: 600, color: accent ? theme.india : theme.textDim, lineHeight: 1.35}}>

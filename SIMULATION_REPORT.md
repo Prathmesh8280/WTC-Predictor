@@ -12,10 +12,13 @@ Reproduce with `python -m wtc simulate` (100,000 seasons, seed 20261226).
 9.79% ± 0.09, exact 9.89%).
 
 India (48.72%) can finish no higher than 62.96%, reached only by beating Australia 5-0.
-A sweep would hold Australia to at most 51.5%. But South Africa (70.00%, four Tests
-left) need only 22 more points, for example two wins, to stay above 62.96%, and New
-Zealand (63.33%, six left) need 45, for example four wins. India reach the final only
-if at least one of the two falls short, so even 5-0 is not enough on its own.
+A sweep would hold Australia to at most 51.5% (and England to 53.2%). But South
+Africa (70.00%, four Tests left) stay above 62.96% with 24 more points (two wins, or
+a win and three draws), and New Zealand (63.33%, six left) with 48 (four wins, or
+three wins and three draws). India reach the final only if at least one of the two
+falls short, so even 5-0 is not enough on its own. Neither can finish exactly level
+with India. In this model P(5-0 qualifies) = 1 − P(SA ≥ 24) × P(NZ ≥ 48) =
+1 − 0.7878 × 0.3041 = 76.0%, an independent closed-form check of the enumeration.
 
 | Team | Qualification probability | Monte Carlo (± 1 s.e.) |
 |---|---:|---:|
@@ -248,7 +251,64 @@ and similar scenarios briefly reported the 5-0 Monte Carlo figure. The exact
 cross-check exposed it (76.0% Monte Carlo against 39.8% exact for 4-1). The cache is
 now keyed by the full results, and a regression test covers it.
 
-Test suite: 96 passed (82 Phase 1 + 14 Phase 2), CPython 3.14.4, numpy 2.5.5, scipy 1.18.1.
+Test suite: 101 passed (82 Phase 1 + 14 Phase 2 + 5 video data), CPython 3.14.4,
+numpy 2.5.5, scipy 1.18.1.
+
+### Pre-publication audit (28 Dec 2026)
+
+An independent review, run in a separate context with its own code that does not
+import `wtc`, re-derived the table from the YAML data and re-enumerated all 979,776
+aggregates with numpy:
+
+| Quantity | This report | Independent |
+|---|---:|---:|
+| India, baseline | 0.098879 | 0.098879 |
+| India, 5-0 | 0.760425 | 0.760425 (also by the closed form above) |
+| India, if New Zealand win at the MCG | 0.059602 | 0.059602 |
+| India, if New Zealand and South Africa both win | 0.046691 | 0.046691 |
+
+It found no leakage. Training uses only Tests that started before the cutoff, with
+decay measured from it. Each backtest fold trains only on years before its test
+year. The audit also confirmed the probability weighting, the Monte Carlo standard
+errors, the conditional scenarios and the tie-break order. Of the 3,851 aggregates
+with a PCT tie at the 2nd/3rd boundary, all are settled by series wins or away PCT;
+the unresolved-tie probability is 0.
+
+It found no publication blockers. Minor points, all now disclosed or fixed:
+
+* *Fixed:* the thresholds for South Africa and New Zealand above were first given as
+  22 and 45 points. Points come in steps of 4, so the real figures are 24 and 48.
+* The backtest log loss of the selected model (0.925) is the best of 12 candidates,
+  so it is slightly optimistic as an estimate of future accuracy.
+* The Pakistan-home assumption for Pakistan v New Zealand and the no-new-penalties
+  assumption were not stress-tested.
+
+Concrete seasons behind "5-0 is not enough":
+* **India win 5-0 and miss:** South Africa beat England twice and lose both Tests in
+  Sri Lanka (108/168 = 64.29%). New Zealand lose both in Australia but win 2-0 in
+  Sri Lanka and Pakistan (124/192 = 64.58%). India finish third on 62.96%.
+* **India win 5-0 and qualify:** the same season, but New Zealand draw both Tests in
+  Pakistan (108/192 = 56.25%). India finish second.
+
+## Data freshness (checked 28 Dec 2026)
+
+Neither Boxing Day Test has finished. On 28 Dec (day 3 of 5) the ICC match pages, the
+Cricket Australia match centre and New Zealand Cricket's live scoring show both in
+progress:
+
+* Australia v New Zealand, MCG: Australia 228; New Zealand 174-5 at lunch on day 3.
+* South Africa v England, Centurion: South Africa 247 and 83-2; England 267 (close of
+  day 2).
+
+No remaining fixture has a result. The Cricsheet archive downloaded again on 28 Dec is
+byte-identical to the one the model was fitted on (SHA-256 `46e365db…100ee5`, in
+`data/historical/tests_meta.json`), so there is no new historical data either. So **no updated forecast is needed yet**, and
+`results/forecast_2026-12-26.json` remains the current, pre-Boxing Day forecast. The
+Boxing Day tables above already give India's chances for each possible result. Once
+a result is official, add it to `data/results.yaml` with its ICC source, move the
+snapshot date and run `python -m wtc simulate`; that writes a new
+`forecast_<date>.json` alongside the original. The URLs checked are in
+`data/sources.yaml`. The official sources did not conflict.
 
 ## Penalty points
 

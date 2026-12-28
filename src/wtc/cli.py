@@ -58,8 +58,21 @@ def main(argv: list[str] | None = None) -> int:
     sim.add_argument("--seed", type=int, default=20261226)
     sim.add_argument("--out", default="results", help="output directory (default results/)")
     sim.add_argument("--repo-url", default="github.com/Prathmesh8280/WTC-Predictor")
+    vid = sub.add_parser("video-data", help="write the video's JSON from a saved forecast")
+    vid.add_argument("forecast", help="e.g. results/forecast_2026-12-26.json")
+    vid.add_argument("--out", default="video/data/simulation-results.json")
+    vid.add_argument("--repo-url", default="github.com/Prathmesh8280/WTC-Predictor")
 
     a = p.parse_args(argv)
+    if a.cmd == "video-data":  # needs no dataset: everything is in the saved forecast
+        import json
+
+        from .forecast import write_video
+
+        full = json.loads(Path(a.forecast).read_text(encoding="utf-8"))
+        print(f"wrote {write_video(full, Path(a.out), a.repo_url)}")
+        return 0
+
     try:
         ds = load_dataset(Path(a.data) if a.data else find_data_dir())
     except FileNotFoundError as e:

@@ -10,7 +10,8 @@ two ever disagree.
 ## Conventions
 
 - **All probabilities are fractions in `0..1`**, never percentages. `0.374` means 37.4%.
-  The video does the `×100` and the rounding.
+  The video does the `×100` and the rounding. Export at least 6 decimals: rounding
+  twice (e.g. 0.527477 → 0.5275 → "52.8%") makes the video disagree with the report.
 - **`pct` is the exception**: it is the WTC points percentage as normally published,
   `0..100` (e.g. `59.8`). This matches how the ICC reports it.
 - Strings are rendered verbatim. The video never reformats or translates them.
@@ -25,6 +26,7 @@ two ever disagree.
 | `standings` | array | Full table. The video shows the **top 7**. |
 | `remainingFixtures` | array | Focus team's remaining series. The video shows **all**; 2–4 entries fit comfortably. |
 | `simulation` | object | Headline numbers. |
+| `possibility` | object | *(1.1.0)* Mathematical possibility, kept apart from estimated probability. |
 | `scenarios` | array | What-if branches. The video shows the **first 5**. |
 | `takeaway` | string | One sentence, **≤ ~90 characters**. Rendered at 62px; longer text will wrap past three lines and overflow. |
 
@@ -32,7 +34,7 @@ two ever disagree.
 
 | Key | Type | Notes |
 |---|---|---|
-| `schemaVersion` | string | `"1.0.0"`. Bump if you change the shape. |
+| `schemaVersion` | string | `"1.1.0"`. Bump if you change the shape. |
 | `cycle` | string | e.g. `"2025-27"`. Shown in the hook. |
 | `generatedAt` | string | ISO 8601 timestamp. Not currently rendered; kept for traceability. |
 | `dataAsOf` | string | Shown verbatim in the closing card. Any readable form, e.g. `"2026-01-14"`. |
@@ -75,6 +77,20 @@ matches, nothing is highlighted and the scene still renders.
 | `qualificationProbability` | number | `0..1`. The headline figure. Also sets the share of grid cells that light up blue. |
 | `finishDistribution` | array of `{rank, probability}` | `probability` is `0..1`. Ranks 1 and 2 are coloured as qualifying. **Supply 5 buckets** (ranks 1–5); more will squeeze the bars. These need not sum to 1 if you truncate the tail. |
 
+## `possibility` (added in 1.1.0)
+
+Facts of the ICC table, not model estimates, except `bestCaseProbability`. The hook,
+the fixtures card and the probability panel use them to separate *what can happen*
+from *how likely it is*.
+
+| Key | Type | Notes |
+|---|---|---|
+| `stillPossible` | boolean | The focus team finishes top two in at least one outcome. |
+| `bestCaseDetail` | string | Best result in the remaining Tests, e.g. `"5-0"`. ≤ 6 characters. |
+| `bestCasePct` | number | Focus team's final PCT (`0..100`) with that result. |
+| `bestCaseProbability` | number | `0..1`. Estimated chance of reaching the final with that result. |
+| `bestCaseGuaranteed` | boolean | `true` only if that result alone guarantees the final. Changes the hook's wording. |
+
 ## `scenarios[]`
 
 | Key | Type | Notes |
@@ -89,7 +105,7 @@ matches, nothing is highlighted and the scene still renders.
 ```json
 {
   "meta": {
-    "schemaVersion": "1.0.0",
+    "schemaVersion": "1.1.0",
     "cycle": "2025-27",
     "generatedAt": "2027-01-14T09:00:00Z",
     "dataAsOf": "2027-01-14",
@@ -110,6 +126,10 @@ matches, nothing is highlighted and the scene still renders.
     "qualificationProbability": 0.374,
     "finishDistribution": [{"rank": 1, "probability": 0.121}]
   },
+  "possibility": {
+    "stillPossible": true, "bestCaseDetail": "5-0", "bestCasePct": 62.96,
+    "bestCaseProbability": 0.760425, "bestCaseGuaranteed": false
+  },
   "scenarios": [
     {"id": "sweep", "label": "Win every remaining Test", "detail": "5-0", "probability": 0.912}
   ],
@@ -119,7 +139,8 @@ matches, nothing is highlighted and the scene still renders.
 
 ## Integration checklist for the engine
 
-1. Write the file to `video/data/simulation-results.json`.
+1. Write the file to `video/data/simulation-results.json` (from the repo root:
+   `python -m wtc video-data results/forecast_<date>.json`).
 2. Keep probabilities as `0..1`; keep `pct` as `0..100`.
 3. Pre-sort `standings` by `rank`.
 4. Respect the length limits above — they are layout constraints, not style advice.

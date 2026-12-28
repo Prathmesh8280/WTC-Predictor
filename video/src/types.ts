@@ -64,12 +64,30 @@ export interface Scenario {
   probability: number;
 }
 
+/**
+ * Mathematical possibility, kept apart from estimated probability (schema 1.1.0).
+ * "Possible" is a fact of the ICC table; "probability" is a model estimate.
+ */
+export interface Possibility {
+  /** Can the focus team still finish top two in at least one outcome? */
+  stillPossible: boolean;
+  /** The best result for the focus team in its remaining Tests, e.g. "5-0". */
+  bestCaseDetail: string;
+  /** The focus team's final PCT (0-100) with that best result. */
+  bestCasePct: number;
+  /** 0-1: estimated chance of reaching the final with that best result. */
+  bestCaseProbability: number;
+  /** True only if the best result alone guarantees a place in the final. */
+  bestCaseGuaranteed: boolean;
+}
+
 export interface SimulationResults {
   meta: Meta;
   focusTeam: TeamRef;
   standings: StandingsRow[];
   remainingFixtures: Fixture[];
   simulation: Simulation;
+  possibility: Possibility;
   scenarios: Scenario[];
   takeaway: string;
 }

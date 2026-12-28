@@ -232,21 +232,38 @@ ASSUMPTIONS = [
 ]
 
 
+VIDEO_SCHEMA = "1.1.0"
+# Short labels for the video (schema limits: label <= 34 chars, detail <= 6 chars).
+_VIDEO_SCENARIO = {
+    "5W": ("Win all five Tests", "5-0"),
+    "4W1D": ("Four wins and a draw", "4W 1D"),
+    "4W1L": ("Four wins, one defeat", "4-1"),
+    "3W2D": ("Three wins, two draws", "3W 2D"),
+    "3W2L": ("Three wins, two defeats", "3-2"),
+}
+
+
 def video_payload(full: dict, repo_url: str) -> dict:
-    """The video's schema v1.0.0 (video/data/simulation-results.json), plus extras."""
+    """The video's input (video/SCHEMA.md, schema 1.1.0), built from a saved forecast.
+
+    Every probability the video shows is the exact model probability, the same figure
+    as SIMULATION_REPORT.md; the Monte Carlo agrees with it to within sampling error.
+    The finishing-position histogram is the one quantity only the Monte Carlo
+    produces, so it comes from the simulated seasons.
+    """
     ind = next(t for t in full["qualification"] if t["code"] == FOCUS)
-    p = ind["exact"]
-    best = {b["matchId"]: b["bestForIndia"] for b in full["boxingDay"]["matches"]}
+    sweep = full["india"]["scenarios"][0]
+    assert sweep["id"] == "5W"
+    as_of = date.fromisoformat(full["meta"]["snapshotDate"])
     return {
         "meta": {
-            "schemaVersion": "1.0.0",
+            "schemaVersion": VIDEO_SCHEMA,
             "cycle": "2025-27",
             "generatedAt": full["meta"]["generatedAt"],
-            "dataAsOf": full["meta"]["snapshotDate"],
+            "dataAsOf": f"{as_of.day} {as_of:%b %Y}, before the Boxing Day Tests",
             "isPlaceholder": False,
             "repoUrl": repo_url,
-            "methodology": "Ordered-logit model on Cricsheet Tests since 2010; "
-            f"{full['meta']['simulations']:,} Monte Carlo seasons with ICC tie-breaks",
+            "methodology": "Ordered-logit match model + ICC rules",
         },
         "focusTeam": {"code": FOCUS, "name": TEAMS[FOCUS]},
         "standings": [
@@ -260,29 +277,23 @@ def video_payload(full: dict, repo_url: str) -> dict:
         ],
         "simulation": {
             "iterations": full["meta"]["simulations"],
-            "qualificationProbability": round(ind["monteCarlo"], 4),
-            "finishDistribution": [d for d in ind["finishDistribution"] if d["probability"] > 0],
+            "qualificationProbability": round(ind["exact"], 6),
+            "finishDistribution": [d for d in ind["finishDistribution"] if d["rank"] <= 5],
+        },
+        "possibility": {
+            "stillPossible": ind["exact"] + ind["exactUnresolvedTie"] > 0,
+            "bestCaseDetail": "5-0",
+            "bestCasePct": sweep["indiaFinalPct"],
+            "bestCaseProbability": round(sweep["exact"], 6),
+            "bestCaseGuaranteed": sweep["exact"] >= 1.0,
         },
         "scenarios": [
-            {"id": s["id"], "label": s["label"], "detail": s["detail"],
-             "probability": round(s["exact"], 4)}
+            {"id": s["id"], "label": _VIDEO_SCENARIO[s["id"]][0],
+             "detail": _VIDEO_SCENARIO[s["id"]][1], "probability": round(s["exact"], 6)}
             for s in full["india"]["scenarios"]
         ],
-        "takeaway": f"India {100 * p:.0f}% now; a 5-0 sweep of Australia lifts that to "
-        f"{100 * full['india']['scenarios'][0]['exact']:.0f}%.",
-        # Additional sections (not in schema v1.0.0; safe to ignore).
-        "extras": {
-            "seed": full["meta"]["seed"],
-            "qualificationAllTeams": [
-                {"code": t["code"], "name": t["name"], "probability": round(t["exact"], 4),
-                 "monteCarlo": round(t["monteCarlo"], 4)}
-                for t in full["qualification"]
-            ],
-            "matchProbabilities": full["remainingFixtures"],
-            "boxingDay": full["boxingDay"],
-            "boxingDayBestForIndia": best,
-            "assumptions": full["assumptions"],
-        },
+        "takeaway": f"Even a 5-0 sweep leaves India at {100 * sweep['exact']:.0f}%: "
+        "they need New Zealand or South Africa to slip.",
     }
 
 
@@ -291,8 +302,14 @@ def write(full: dict, out_dir: Path, repo_url: str) -> list[Path]:
     a = out_dir / f"forecast_{full['meta']['snapshotDate']}.json"
     b = out_dir / "simulation-results.json"
     a.write_text(json.dumps(full, indent=2) + "\n", encoding="utf-8")
-    b.write_text(json.dumps(video_payload(full, repo_url), indent=2) + "\n", encoding="utf-8")
+    write_video(full, b, repo_url)
     return [a, b]
+
+
+def write_video(full: dict, path: Path, repo_url: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(video_payload(full, repo_url), indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 def default_history() -> Path:

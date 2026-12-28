@@ -70,7 +70,7 @@ export const Fixtures: React.FC<{data: SimulationResults; duration: number}> = (
                     <div style={{fontSize: 40, fontWeight: 700, color: theme.text, letterSpacing: -1}}>
                       vs {f.opponentName}
                     </div>
-                    <div style={{fontSize: 24, color: theme.textFaint, marginTop: 8}}>{f.window}</div>
+                    <div style={{fontSize: 28, color: theme.textDim, marginTop: 8}}>{f.window}</div>
                   </div>
                   <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-end'}}>
                     <Pill tone="india">{f.tests} {f.tests === 1 ? 'TEST' : 'TESTS'}</Pill>
@@ -82,8 +82,31 @@ export const Fixtures: React.FC<{data: SimulationResults; duration: number}> = (
           })}
         </div>
 
+        {/* A fact of the table, not a model estimate: the ceiling if every Test is won. */}
+        <Reveal delay={70} style={{marginTop: 36}}>
+          <div
+            style={{
+              padding: '26px 28px',
+              borderRadius: 18,
+              backgroundColor: 'rgba(53,208,138,0.07)',
+              border: `1px solid ${theme.good}55`,
+            }}
+          >
+            <div style={{fontSize: 24, fontWeight: 700, letterSpacing: 3, color: theme.good}}>BEST POSSIBLE FINISH</div>
+            <div style={{display: 'flex', alignItems: 'baseline', gap: 18, marginTop: 10}}>
+              <span style={{fontSize: 84, fontWeight: 800, color: theme.text, letterSpacing: -3, fontVariantNumeric: 'tabular-nums'}}>
+                {data.possibility.bestCasePct.toFixed(2)}%
+              </span>
+              <span style={{fontSize: 30, fontWeight: 600, color: theme.textDim}}>PCT with a {data.possibility.bestCaseDetail} sweep</span>
+            </div>
+            <div style={{fontSize: 27, color: theme.textDim, lineHeight: 1.4, marginTop: 6}}>
+              Mathematically, that is the ceiling. Whether it is enough depends on the rivals.
+            </div>
+          </div>
+        </Reveal>
+
         <Reveal delay={90} style={{marginTop: 'auto'}}>
-          <div style={{fontSize: 26, color: theme.textDim, lineHeight: 1.45}}>
+          <div style={{fontSize: 28, color: theme.textDim, lineHeight: 1.4}}>
             Every one of these is worth 12 points — and every rival result matters too.
           </div>
         </Reveal>

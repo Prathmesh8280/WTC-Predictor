@@ -188,7 +188,7 @@ All expected values were calculated by hand first, with derivations in the test 
 
 | Scenario | India final | Hand-calculated PCT | Engine | Status (hand) | Engine status (exact mode) | Independent enumeration |
 |---|---|---|---|---|---|---|
-| 5 wins | 136/216 | 62.96 | 62.96 | In contention: SA (needs ≥ 106/168) and NZ (needs ≥ 121/192) can both pass | in_contention | IND top-2 in 43,086 of 46,656 series combinations |
+| 5 wins | 136/216 | 62.96 | 62.96 | In contention: SA (needs ≥ 106/168, i.e. 108 in practice) and NZ (needs ≥ 121/192, i.e. 124 in practice) can both pass | in_contention | IND top-2 in 43,086 of 46,656 series combinations |
 | 4 wins, 1 draw | 128/216 | 59.26 | 59.26 | In contention | in_contention | 35,580 / 46,656 |
 | 4 wins, 1 loss | 124/216 | 57.41 | 57.41 | In contention. AUS's maximum is 148/264 = 56.06, so AUS can't pass IND | in_contention; AUS max 56.06 | 32,148 / 46,656 |
 | 5 losses | 76/216 | 35.19 | 35.19 | **Eliminated**: SA's minimum (50.00) and AUS's minimum (172/264 = 65.15) are both above | eliminated | 0 / 46,656 |

@@ -27,13 +27,20 @@ export const VIDEO = {
 
 /** Scene boundaries in frames @30fps. */
 export const SCENES = {
-  hook: {from: 0, duration: 120},
-  standings: {from: 120, duration: 255},
-  fixtures: {from: 375, duration: 195},
-  simulation: {from: 570, duration: 225},
-  probability: {from: 795, duration: 255},
-  scenarios: {from: 1050, duration: 240},
-  closing: {from: 1290, duration: 180},
+  hook: {from: 0, duration: 165},
+  standings: {from: 165, duration: 255},
+  fixtures: {from: 420, duration: 195},
+  simulation: {from: 615, duration: 225},
+  probability: {from: 840, duration: 285},
+  scenarios: {from: 1125, duration: 255},
+  closing: {from: 1380, duration: 195},
 } as const;
 
-export const TOTAL_FRAMES = SCENES.closing.from + SCENES.closing.duration; // 1470 = 49s
+export const TOTAL_FRAMES = SCENES.closing.from + SCENES.closing.duration; // 1575 = 52.5s
+
+/** Probability as a percentage string; never rounds a non-zero chance down to "0%". */
+export const fmtProb = (p: number, digits = 1): string => {
+  const floor = Math.pow(10, -digits) / 100;
+  if (p > 0 && p < floor) return `<${(floor * 100).toFixed(digits)}%`;
+  return `${(p * 100).toFixed(digits)}%`;
+};

@@ -17,7 +17,7 @@ export const Standings: React.FC<{data: SimulationResults; duration: number}> = 
       <div style={{opacity: out, display: 'flex', flexDirection: 'column', height: '100%'}}>
         <SceneHeading eyebrow="Where it stands" title="The table right now" />
 
-        <div style={{display: 'flex', gap: 24, marginTop: 36, paddingLeft: 4, color: theme.textFaint, fontSize: 20, fontWeight: 700, letterSpacing: 2}}>
+        <div style={{display: 'flex', gap: 24, marginTop: 36, paddingLeft: 4, color: theme.textFaint, fontSize: 24, fontWeight: 700, letterSpacing: 2}}>
           <div style={{width: 48}}>#</div>
           <div style={{flex: 1}}>TEAM</div>
           <div style={{width: 110, textAlign: 'right'}}>W-L-D</div>
@@ -72,10 +72,10 @@ export const Standings: React.FC<{data: SimulationResults; duration: number}> = 
                       {r.name}
                     </span>
                     {isFocus ? (
-                      <span style={{fontSize: 19, fontWeight: 800, letterSpacing: 2, color: theme.india}}>● FOCUS</span>
+                      <span style={{fontSize: 22, fontWeight: 800, letterSpacing: 2, color: theme.india}}>● FOCUS</span>
                     ) : null}
                   </div>
-                  <div style={{position: 'relative', width: 110, textAlign: 'right', fontSize: 24, fontWeight: 600, color: theme.textDim, fontVariantNumeric: 'tabular-nums'}}>
+                  <div style={{position: 'relative', width: 110, textAlign: 'right', fontSize: 27, fontWeight: 600, color: theme.textDim, fontVariantNumeric: 'tabular-nums'}}>
                     {r.won}-{r.lost}-{r.drawn}
                   </div>
                   <div
@@ -98,7 +98,7 @@ export const Standings: React.FC<{data: SimulationResults; duration: number}> = 
         </div>
 
         <Reveal delay={92} style={{marginTop: 'auto'}}>
-          <div style={{fontSize: 24, color: theme.textFaint, letterSpacing: 0.5}}>
+          <div style={{fontSize: 27, color: theme.textDim, letterSpacing: 0.3}}>
             PCT = percentage of available points won · Top 2 play the final
           </div>
         </Reveal>
