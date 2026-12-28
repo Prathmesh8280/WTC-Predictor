@@ -69,7 +69,9 @@ These are the last two Tests of New Zealand's campaign. Pakistan winning both wo
 
 *Caveat:* the venue has not been announced. If these Tests are played at a neutral venue instead of in Pakistan, New Zealand's chances improve and India's overall chance falls from 9.9% to about 8.5%.
 
-### 4. Australia v New Zealand, 2 Tests (MCG from 26 Dec, SCG from 4 Jan)
+### 4. Australia v New Zealand, last 2 of 4 Tests (MCG from 26 Dec, SCG from 4 Jan)
+*Series so far: New Zealand lead 1-0 with one draw (Perth drawn, New Zealand won in Adelaide).*
+
 **Support: Australia**, even though they are India's opponents in January.
 
 | Result of one Test | India's chance |
@@ -82,7 +84,9 @@ This is the one match where **the right team to support depends on India's own r
 
 *At stumps on day 3 at the MCG, New Zealand were 346-7, 118 ahead. A New Zealand win there is the worst Boxing Day result for India.*
 
-### 5. South Africa v England, 2 Tests (Centurion from 26 Dec, Cape Town from 3 Jan)
+### 5. South Africa v England, last 2 of 3 Tests (Centurion from 26 Dec, Cape Town from 3 Jan)
+*Series so far: England lead 1-0 (won in Johannesburg by 218 runs).*
+
 **Support: England.**
 - An England win takes India's chance to 11.7%; a South Africa win drops it to 9.0%.
 - England themselves are out of the race if South Africa win at Centurion. Fans should still back England, because every point South Africa drop makes them easier to catch.

@@ -21,6 +21,29 @@ def p3():
     return json.loads((ROOT / "results" / "phase3-analysis.json").read_text(encoding="utf-8"))
 
 
+def test_series_scorelines_respect_completed_tests(s):
+    """Hypothetical results cover only unplayed Tests; full-series scores include the played ones."""
+    from wtc.data_loader import load_dataset
+    from wtc.story import _completed_by_series, _series_result
+
+    done = _completed_by_series(load_dataset(ROOT / "data"))
+    assert done[21] == (0, 1, 1) and done[22] == (0, 1, 0)  # NZ 1-0 (1 drawn), ENG 1-0 at 26 Dec
+    for f in s["fixtures"]:
+        d = done[f["series"]]
+        assert f["testsInSeries"] == f["tests"] + sum(d)
+        assert (f["scoreSoFar"] is not None) == (sum(d) > 0)
+    for st in s["example"]["steps"][1:]:
+        d = done[st["series"]]
+        r, full = st["remainingResult"], st["fullSeries"]
+        assert (full["homeWins"], full["awayWins"], full["draws"]) == (
+            d[0] + r["homeWins"], d[1] + r["awayWins"], d[2] + r["draws"])
+        assert st["seriesResult"] == _series_result(st["home"], st["away"], *full.values())
+        if sum(d):  # under way: the headline must not read as a full-series score
+            assert st["scoreBefore"] and "remaining" in st["result"].lower()
+        else:
+            assert st["scoreBefore"] is None and st["result"] == st["seriesResult"]
+
+
 def test_video_copy_matches_results_copy(s):
     assert s == json.loads((ROOT / "results" / "phase4-story.json").read_text(encoding="utf-8"))
 

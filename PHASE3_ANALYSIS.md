@@ -98,10 +98,12 @@ Baseline: 9.89%.
 | India v Australia (5) | 14.78 | 76.0 | 5-0 → 76.04% | 0-0, 5 draws → 0% |
 | New Zealand v Sri Lanka (2) | 3.94 | 15.9 | Sri Lanka 2-0 → 21.78% | NZ 2-0 → 5.85% |
 | Pakistan v New Zealand (2) | 3.72 | 15.2 | Pakistan 2-0 → 18.98% | NZ 2-0 → 3.82% |
-| Australia v New Zealand (2) | 3.08 | 10.4 | Australia 2-0 → 13.39% | NZ 2-0 → 3.03% |
+| Australia v New Zealand (last 2 of 4) | 3.08 | 10.4 | Australia win both → 13.39% (series AUS 2-1, 1 drawn) | NZ win both → 3.03% (series NZ 3-0, 1 drawn) |
 | Sri Lanka v South Africa (2) | 1.28 | 6.6 | Sri Lanka 2-0 → 15.32% | SA 2-0 → 8.76% |
-| South Africa v England (2) | 1.26 | 7.1 | England 2-0 → 15.82% | SA 2-0 → 8.76% |
+| South Africa v England (last 2 of 3) | 1.26 | 7.1 | England win both → 15.82% (series ENG 3-0) | SA win both → 8.76% (series SA 2-1) |
 | Bangladesh v England (2) | 0.01 | 0.0 | (none) | (none) |
+
+Results are for the Tests still to play. Two series were already under way on 26 Dec: New Zealand led Australia 1-0 with one draw (Perth drawn, NZ won in Adelaide), and England led South Africa 1-0 (England won in Johannesburg). Those results are fixed in every calculation; the full-series score is in brackets.
 
 Three of the four most important series outside India's own involve New Zealand, who still have six Tests to play.
 
@@ -162,8 +164,8 @@ How to read the 5-0 row:
 **India's race is with New Zealand, not South Africa.** South Africa finish above India in at least 78.8% of cases on every pathway, so they are close to a lock for one place. The realistic target is to finish above New Zealand. Below four wins, Australia becomes a third team that must also be kept below India.
 
 **Representative scenarios.** For each pathway, the JSON (`pathways.outcomes[].representative`) holds the single most likely full set of series results in which India qualify, and the one in which they miss. Each scenario has a tiny probability of its own (about 1 in 10,000), so read them as illustrations of what is typical, not predictions. Two examples:
-- **5-0 and qualify.** Australia beat New Zealand 2-0, South Africa beat England 2-0, NZ beat Sri Lanka 2-0, NZ split 1-1 in Pakistan, and SA split 1-1 in Sri Lanka. Final: SA 71.43%, India 62.96%, NZ 58.33%.
-- **5-0 and miss.** As above, except Australia v NZ ends 1-1. NZ finish on 64.58% and pass India.
+- **5-0 and qualify.** Australia win both remaining Tests against New Zealand (series 2-1 to Australia, one drawn), South Africa win both remaining Tests against England (series 2-1 to South Africa), NZ beat Sri Lanka 2-0, NZ split 1-1 in Pakistan, and SA split 1-1 in Sri Lanka. Final: SA 71.43%, India 62.96%, NZ 58.33%.
+- **5-0 and miss.** As above, except Australia and New Zealand win one of the remaining Tests each (series 2-1 to New Zealand, one drawn). NZ finish on 64.58% and pass India.
 
 That single Test at the SCG is the difference.
 
@@ -182,13 +184,13 @@ The 8.2% is the chance that South Africa *also* stay at or below 12. The same pa
 
 **The two-rival grid (`dependency.saByNz`).** The grid for 5-0 is a clean corner: India miss only when SA gain ≥ 24 *and* NZ gain ≥ 48. This grid is the most direct picture for the video of "what India need from others".
 
-**Australia v New Zealand: draw or decisive?** This depends on India's own results. India's chance by the remaining two-Test result:
+**Australia v New Zealand: draw or decisive?** This depends on India's own results. India's chance by the result of the two remaining Tests (MCG and SCG; New Zealand already lead 1-0 with one draw):
 
-| India v Australia | AUS 2-0 | 1-1 | 2 draws | NZ 2-0 | Best for India |
+| India v Australia | AUS win both | one each | both drawn | NZ win both | Best for India |
 |---|---:|---:|---:|---:|---|
-| 5W | 90.4% | 63.0% | 80.4% | 34.3% | Australia 2-0 |
-| 4W 1L | 56.8% | 23.4% | 37.2% | 9.9% | Australia 2-0 |
-| 3W 2D | 49.7% | 15.3% | 19.2% | 4.2% | Australia 2-0 |
+| 5W | 90.4% | 63.0% | 80.4% | 34.3% | Australia win both |
+| 4W 1L | 56.8% | 23.4% | 37.2% | 9.9% | Australia win both |
+| 3W 2D | 49.7% | 15.3% | 19.2% | 4.2% | Australia win both |
 | **3W 1D 1L** | 0.6% | 7.7% | **14.3%** | 2.2% | **two draws** |
 
 Australia only becomes a threat when India drop a Test to them. At 3W 1D 1L, two Australia wins over New Zealand would push Australia above India, so the best result is two draws: they keep both Australia and New Zealand down.
@@ -255,7 +257,7 @@ Details are in [MODEL_BENCHMARK.md](MODEL_BENCHMARK.md).
 | `standings`, `remainingFixtures` | Current table; 17 Tests with dates, a date-confirmed flag and model probabilities | Standings, fixture timeline |
 | `eligibility` | All nine teams: possible / guaranteed / probability | Who's still alive |
 | `matchImpact` | Per Test: outcome probabilities; India and every contender's chance for each result; swing; expected move; ranks | Bar chart of important Tests; "if X wins" cards |
-| `seriesImpact` | Per series: every scoreline, with India's chance; best result by India pathway | Rooting by scenario |
+| `seriesImpact` | Per series: every result of the Tests still to play (win/draw counts exclude completed Tests, as in `representative`), with India's chance; best result by India pathway | Rooting by scenario |
 | `pathways` | 21 India outcomes: PCT, possible/guaranteed, pathway / conditional / joint probability, rival thresholds, representative scenarios with final tables | Pathway ladder, best and worst cases |
 | `dependency` | Matrices of India pathway × rival points, and SA × NZ grids for 4 pathways | Heatmaps |
 | `rootingGuide` | 5 key non-India Tests, preferred result, dependence on India's results | Rooting cards |

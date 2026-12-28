@@ -18,11 +18,17 @@ export interface Roadmap {
   threat: {id: string; label: string; aboveIndia: Record<'SA' | 'NZ' | 'AUS', number>;
     thresholds: Record<'SA' | 'NZ' | 'AUS', {maxGainStayingBelow: number | null; minGainToFinishAbove: number | null; maxPointsAvailable: number; canFinishAboveIndia: boolean}>}[];
   australiaAboveIndia: {id: string; probability: number; canPass: boolean}[];
-  fixtures: {series: number; home: Code; away: Code; name: string; tests: number; dates: string[]; datesConfirmed: boolean;
+  // tests = Tests still to play; testsInSeries/playedSoFar/scoreSoFar describe a series already under way
+  fixtures: {series: number; home: Code; away: Code; name: string; tests: number; testsInSeries: number;
+    playedSoFar: {homeWins: number; awayWins: number; draws: number}; scoreSoFar: string | null;
+    dates: string[]; datesConfirmed: boolean;
     support: Code | 'draw' | null; indiaIf: Res; outcomeProbability: Res; best: keyof Res; worst: keyof Res;
     seriesExpectedMovePP: number; seriesSwingPP: number; why: string}[];
   example: {indiaResult: string; probabilityOfThisExactSeason: number; finalTopTwo: Code[];
-    steps: {series: number | null; label: string; home?: Code; away?: Code; result?: string; india: number; minor?: boolean;
+    // result = remaining-Test results when the series is under way (scoreBefore set), else the full series;
+    // seriesResult is always the full-series scoreline including Tests already played
+    steps: {series: number | null; label: string; home?: Code; away?: Code; result?: string; scoreBefore?: string | null;
+      seriesResult?: string; remainingTests?: number; testsInSeries?: number; india: number; minor?: boolean;
       table: {code: Code; pct: number}[]}[]};
   surprise: {pct: number; threeWinsTwoLosses: {qualify: number; ausAbove: number}; twoWinsThreeDraws: {qualify: number; ausAbove: number}};
   method: {historicalTests: number; since: number; outcomes: number; matchCombinations: number; monteCarloSeasons: number;

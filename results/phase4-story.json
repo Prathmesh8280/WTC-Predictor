@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T10:21:02Z",
+    "generatedAt": "2026-12-28T11:17:59Z",
     "forecastDate": "26 Dec 2026",
     "forecastNote": "before the Boxing Day Tests",
     "checkedOn": "28 Dec 2026",
@@ -400,6 +400,13 @@
       "away": "AUS",
       "name": "India v Australia",
       "tests": 5,
+      "testsInSeries": 5,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 0,
+        "draws": 0
+      },
+      "scoreSoFar": null,
       "dates": [
         "2027-01-21",
         "2027-01-29",
@@ -438,6 +445,13 @@
       "away": "SL",
       "name": "New Zealand v Sri Lanka",
       "tests": 2,
+      "testsInSeries": 2,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 0,
+        "draws": 0
+      },
+      "scoreSoFar": null,
       "dates": [
         "2027-02-04",
         "2027-02-12"
@@ -470,6 +484,13 @@
       "away": "NZ",
       "name": "Pakistan v New Zealand",
       "tests": 2,
+      "testsInSeries": 2,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 0,
+        "draws": 0
+      },
+      "scoreSoFar": null,
       "dates": [
         "2027-03-01",
         "2027-03-02"
@@ -502,6 +523,13 @@
       "away": "NZ",
       "name": "Australia v New Zealand",
       "tests": 2,
+      "testsInSeries": 4,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 1,
+        "draws": 1
+      },
+      "scoreSoFar": "New Zealand lead 1-0 (1 drawn)",
       "dates": [
         "2026-12-26",
         "2027-01-04"
@@ -534,6 +562,13 @@
       "away": "SA",
       "name": "Sri Lanka v South Africa",
       "tests": 2,
+      "testsInSeries": 2,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 0,
+        "draws": 0
+      },
+      "scoreSoFar": null,
       "dates": [
         "2027-03-03",
         "2027-03-11"
@@ -566,6 +601,13 @@
       "away": "ENG",
       "name": "South Africa v England",
       "tests": 2,
+      "testsInSeries": 3,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 1,
+        "draws": 0
+      },
+      "scoreSoFar": "England lead 1-0",
       "dates": [
         "2026-12-26",
         "2027-01-03"
@@ -598,6 +640,13 @@
       "away": "ENG",
       "name": "Bangladesh v England",
       "tests": 2,
+      "testsInSeries": 2,
+      "playedSoFar": {
+        "homeWins": 0,
+        "awayWins": 0,
+        "draws": 0
+      },
+      "scoreSoFar": null,
       "dates": [
         "2027-02-14",
         "2027-02-22"
@@ -657,10 +706,21 @@
         "label": "Australia v New Zealand",
         "home": "AUS",
         "away": "NZ",
-        "result": "Australia win 2-0",
-        "homeWins": 2,
-        "awayWins": 0,
-        "draws": 0,
+        "remainingTests": 2,
+        "testsInSeries": 4,
+        "remainingResult": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "scoreBefore": "New Zealand lead 1-0 (1 drawn)",
+        "seriesResult": "Australia win 2-1 (1 drawn)",
+        "fullSeries": {
+          "homeWins": 2,
+          "awayWins": 1,
+          "draws": 1
+        },
+        "result": "Australia win both remaining Tests",
         "india": 0.1339,
         "table": [
           {
@@ -687,10 +747,21 @@
         "label": "South Africa v England",
         "home": "SA",
         "away": "ENG",
-        "result": "South Africa win 2-0",
-        "homeWins": 2,
-        "awayWins": 0,
-        "draws": 0,
+        "remainingTests": 2,
+        "testsInSeries": 3,
+        "remainingResult": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "scoreBefore": "England lead 1-0",
+        "seriesResult": "South Africa win 2-1",
+        "fullSeries": {
+          "homeWins": 2,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "result": "South Africa win both remaining Tests",
         "india": 0.1271,
         "table": [
           {
@@ -717,10 +788,21 @@
         "label": "India v Australia",
         "home": "IND",
         "away": "AUS",
+        "remainingTests": 5,
+        "testsInSeries": 5,
+        "remainingResult": {
+          "homeWins": 4,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "India win 4-1",
+        "fullSeries": {
+          "homeWins": 4,
+          "awayWins": 1,
+          "draws": 0
+        },
         "result": "India win 4-1",
-        "homeWins": 4,
-        "awayWins": 1,
-        "draws": 0,
         "india": 0.5297,
         "table": [
           {
@@ -747,10 +829,21 @@
         "label": "New Zealand v Sri Lanka",
         "home": "NZ",
         "away": "SL",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "Series drawn 1-1",
+        "fullSeries": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
         "result": "Series drawn 1-1",
-        "homeWins": 1,
-        "awayWins": 1,
-        "draws": 0,
         "india": 0.7516,
         "table": [
           {
@@ -777,10 +870,21 @@
         "label": "Bangladesh v England",
         "home": "BAN",
         "away": "ENG",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "England win 2-0",
+        "fullSeries": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
         "result": "England win 2-0",
-        "homeWins": 0,
-        "awayWins": 2,
-        "draws": 0,
         "india": 0.7516,
         "table": [
           {
@@ -807,10 +911,21 @@
         "label": "Pakistan v New Zealand",
         "home": "PAK",
         "away": "NZ",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "Series drawn 1-1",
+        "fullSeries": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
         "result": "Series drawn 1-1",
-        "homeWins": 1,
-        "awayWins": 1,
-        "draws": 0,
         "india": 1.0,
         "table": [
           {
@@ -837,10 +952,21 @@
         "label": "Sri Lanka v South Africa",
         "home": "SL",
         "away": "SA",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "Series drawn 1-1",
+        "fullSeries": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
         "result": "Series drawn 1-1",
-        "homeWins": 1,
-        "awayWins": 1,
-        "draws": 0,
         "india": 1.0,
         "table": [
           {

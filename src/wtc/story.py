@@ -58,6 +58,54 @@ def _r(x, k=4):
     return round(float(x), k)
 
 
+def _completed_by_series(ds) -> dict[int, tuple[int, int, int]]:
+    """(home wins, away wins, draws) already played in each series."""
+    out: dict[int, list[int]] = {s.series_no: [0, 0, 0] for s in ds.series}
+    for m in ds.matches:
+        if m.is_played:
+            k = {Outcome.HOME_WIN: 0, Outcome.AWAY_WIN: 1, Outcome.DRAW: 2}.get(m.outcome)
+            if k is not None:
+                out[m.series_no][k] += 1
+    return {k: tuple(v) for k, v in out.items()}
+
+
+def _drawn(d):
+    return f" ({d} drawn)" if d else ""
+
+
+def _series_result(home, away, hw, aw, d):
+    """Full-series scoreline, e.g. 'Australia win 2-1 (1 drawn)'."""
+    if hw > aw:
+        return f"{TEAMS[home]} win {hw}-{aw}" + _drawn(d)
+    if aw > hw:
+        return f"{TEAMS[away]} win {aw}-{hw}" + _drawn(d)
+    return f"Series drawn {hw}-{aw}" + _drawn(d)
+
+
+def _lead(home, away, hw, aw, d):
+    """Score so far in a series that is under way, e.g. 'New Zealand lead 1-0'."""
+    if hw > aw:
+        return f"{TEAMS[home]} lead {hw}-{aw}" + _drawn(d)
+    if aw > hw:
+        return f"{TEAMS[away]} lead {aw}-{hw}" + _drawn(d)
+    return f"Level {hw}-{aw}" + _drawn(d)
+
+
+def _remaining_result(home, away, hw, aw, d):
+    """Results of the remaining Tests only, worded so they can't be read as the series score."""
+    n = hw + aw + d
+    every = "both remaining Tests" if n == 2 else f"all {n} remaining Tests"
+    if hw == n:
+        return f"{TEAMS[home]} win {every}"
+    if aw == n:
+        return f"{TEAMS[away]} win {every}"
+    if d == n:
+        return f"{every[0].upper()}{every[1:]} drawn"
+    parts = [f"{TEAMS[home]} win {hw}" if hw else "", f"{TEAMS[away]} win {aw}" if aw else "",
+             f"{d} drawn" if d else ""]
+    return "Remaining Tests: " + ", ".join(p for p in parts if p)
+
+
 def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
     p3 = json.loads(phase3_path.read_text(encoding="utf-8"))
     mdl = p3["meta"]["model"]
@@ -122,9 +170,13 @@ def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
         r = impact[ms[0].match_id]
         s = next(x for x in p3["seriesImpact"] if x["series"] == no)
         best, worst = r["bestForIndia"], r["worstForIndia"]
+        done = _completed_by_series(ds)[no]
         fixtures.append({
             "series": no, "home": ms[0].home, "away": ms[0].away, "name": SERIES_NAME[no],
-            "tests": len(ms), "dates": [m.start.isoformat() for m in ms],
+            "tests": len(ms), "testsInSeries": len(ms) + sum(done),
+            "playedSoFar": {"homeWins": done[0], "awayWins": done[1], "draws": done[2]},
+            "scoreSoFar": _lead(ms[0].home, ms[0].away, *done) if sum(done) else None,
+            "dates": [m.start.isoformat() for m in ms],
             "datesConfirmed": all(m.end is not None for m in ms),
             "venues": [m.venue for m in ms],
             "support": {"home": ms[0].home, "away": ms[0].away, "draw": "draw"}[best]
@@ -137,6 +189,7 @@ def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
 
     # ---- example season, series by series ----------------------------------------------
     j = an.path_index(*EXAMPLE_PATH)
+    so_far = _completed_by_series(ds)
     row = int(np.argmax(np.where((an.key == j) & q, w, -1)))
     agg = {d["series"]: d for d in tb.describe(row)}
     fixed: dict[str, Outcome] = {}
@@ -165,16 +218,19 @@ def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
         played[a["home"]] += len(ms)
         played[a["away"]] += len(ms)
         p = float(tb.weights(probs, fixed)[q].sum())
-        if hw > aw:
-            res = f"{TEAMS[a['home']]} win {hw}-{aw}"
-        elif aw > hw:
-            res = f"{TEAMS[a['away']]} win {aw}-{hw}"
-        else:
-            res = "Series drawn " + (f"{hw}-{aw}" if hw else "0-0")
-        if dr and hw != aw:
-            res += f" ({dr} drawn)" if dr > 1 else " (1 drawn)"
+        # hw/aw/dr are the results of the REMAINING Tests only; completed Tests of the
+        # same series stay fixed and are added to get the full-series scoreline.
+        done = so_far[no]
+        full = (done[0] + hw, done[1] + aw, done[2] + dr)
+        underway = sum(done) > 0
+        series_txt = _series_result(a["home"], a["away"], *full)
         steps.append({"series": no, "label": SERIES_NAME[no], "home": a["home"], "away": a["away"],
-                      "result": res, "homeWins": hw, "awayWins": aw, "draws": dr,
+                      "remainingTests": len(ms), "testsInSeries": len(ms) + sum(done),
+                      "remainingResult": {"homeWins": hw, "awayWins": aw, "draws": dr},
+                      "scoreBefore": _lead(a["home"], a["away"], *done) if underway else None,
+                      "seriesResult": series_txt,
+                      "fullSeries": {"homeWins": full[0], "awayWins": full[1], "draws": full[2]},
+                      "result": _remaining_result(a["home"], a["away"], hw, aw, dr) if underway else series_txt,
                       "india": _r(p), "table": table(),
                       "minor": no == 25})
     final_top = [t for t in TEAMS if tb.top[row] & tb.bit(t)]

@@ -123,6 +123,13 @@ const dateText = (f: (typeof data.fixtures)[number]) => {
   return a.split(' ')[1] === b.split(' ')[1] ? `${a.split(' ')[0]} & ${b}` : `${a} & ${b}`;
 };
 
+// score so far in a series already under way, e.g. "NZ lead 1-0 (1 drawn)"
+const shortScore = (f: (typeof data.fixtures)[number]) => {
+  const {homeWins: h, awayWins: a, draws: d} = f.playedSoFar;
+  const lead = h > a ? `${f.home} lead ${h}-${a}` : a > h ? `${f.away} lead ${a}-${h}` : `Level ${h}-${a}`;
+  return lead + (d ? ` (${d} drawn)` : '');
+};
+
 export const Rooting: React.FC<{dur: number}> = ({dur}) => {
   const fx = data.fixtures.filter((f) => f.support !== null);
   return (
@@ -160,7 +167,10 @@ const FixtureCard: React.FC<{f: (typeof data.fixtures)[number]; i: number}> = ({
         <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
           <Flag code={f.home} h={28} /> <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 34}}>{f.home} v {f.away}</span> <Flag code={f.away} h={28} />
         </div>
-        <div style={{fontSize: 20, color: C.dim, marginTop: 4}}>{f.tests} Tests · {dateText(f)}</div>
+        <div style={{fontSize: 20, color: C.dim, marginTop: 4}}>
+          {f.testsInSeries > f.tests ? `Last ${f.tests} of ${f.testsInSeries}` : `${f.tests} Tests`} · {dateText(f)}
+        </div>
+        {f.scoreSoFar && <div style={{fontSize: 20, color: C.text, fontWeight: 700, marginTop: 2}}>{shortScore(f)}</div>}
       </div>
       <div style={{flex: 1}}>
         <div style={{fontSize: 18, letterSpacing: 2, color: C.dim, fontWeight: 700}}>CHEER FOR</div>

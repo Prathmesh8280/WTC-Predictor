@@ -8,6 +8,8 @@ import {data, NAME, pct, type Code} from './data';
 const STEPS = data.example.steps.filter((s) => !s.minor);
 const INTRO = 44;
 const GAP = 46;
+// 42px rows, plus a 20px second line under each series already under way
+const ROWS_H = STEPS.slice(1).reduce((h, s) => h + 46 + (s.scoreBefore ? 20 : 0), 0);
 
 export const Example: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
@@ -42,20 +44,28 @@ export const Example: React.FC<{dur: number}> = ({dur}) => {
           <Spark pos={pos} />
         </Panel>
       </div>
-      <div style={{marginTop: 16, display: 'flex', flexDirection: 'column', gap: 4, minHeight: 6 * 46}}>
+      <div style={{marginTop: 16, display: 'flex', flexDirection: 'column', gap: 4, minHeight: ROWS_H}}>
         {STEPS.slice(1).map((s, i) => {
           const start = INTRO + i * GAP;
           const t = interpolate(f, [start, start + 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
           const prev = STEPS[i].india;
           const up = s.india >= prev;
           return (
-            <div key={i} style={{opacity: t, transform: `translateX(${(1 - t) * 50}px)`, display: 'flex', alignItems: 'center', gap: 14, height: 42}}>
-              <Flag code={s.home!} h={26} />
-              <span style={{fontFamily: F.head, fontWeight: 700, fontSize: 30, width: 130}}>{s.home} v {s.away}</span>
-              <span style={{fontSize: 27, fontWeight: 600, flex: 1}}>{s.result}</span>
-              <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 32, color: up ? C.green : C.red}}>
-                {up ? '▲' : '▼'} {s.india >= 0.9995 ? 'India qualify' : pct(s.india)}
-              </span>
+            <div key={i} style={{opacity: t, transform: `translateX(${(1 - t) * 50}px)`}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 42}}>
+                <Flag code={s.home!} h={26} />
+                <span style={{fontFamily: F.head, fontWeight: 700, fontSize: 30, width: 130}}>{s.home} v {s.away}</span>
+                <span style={{fontSize: 27, fontWeight: 600, flex: 1}}>{s.result}</span>
+                <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 32, color: up ? C.green : C.red}}>
+                  {up ? '▲' : '▼'} {s.india >= 0.9995 ? 'India qualify' : pct(s.india)}
+                </span>
+              </div>
+              {s.scoreBefore && (
+                // series already under way: show the score so far and the full-series result
+                <div style={{fontSize: 20, color: C.dim, marginLeft: 54, marginTop: -4, height: 24}}>
+                  Series so far: {s.scoreBefore} → full series: {s.seriesResult}
+                </div>
+              )}
             </div>
           );
         })}
