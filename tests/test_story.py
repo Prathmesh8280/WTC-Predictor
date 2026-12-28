@@ -192,5 +192,5 @@ def test_watch_list_nuance_backed_by_data(s):
     for path in ("3W 1D 1L", "3W 2L"):
         assert best[path]["homeWins"] < 2
     assert aus_nz["watchNote"]
-    # closing card: "Your teams until March" = the sides the watch list backs
+    # slide cut's closing card: "Your teams until March" = the sides the watch list backs
     assert {f["support"] for f in s["fixtures"] if f["support"]} == {"IND", "SL", "PAK", "AUS", "ENG"}

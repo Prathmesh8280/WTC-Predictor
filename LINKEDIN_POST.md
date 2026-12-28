@@ -2,6 +2,8 @@
 
 *Attach `video/out/india-road-to-wtc-final-journey.mp4`. All figures come from the 26 Dec 2026 forecast (before the Boxing Day Tests). If the Boxing Day results are in when you post, re-run the forecast or keep the "before Boxing Day" wording.*
 
+*Keep the two numbers apart: "about 10%" is India's overall chance across every possible ending. The video's season is one illustrative route to the final, not the forecast.*
+
 ---
 
 I was getting bored over the weekend, and as an Indian cricket fan, I had one question on my mind: can India still qualify for the WTC final?
@@ -17,6 +19,8 @@ Short answer: yes, but it's a long shot. My model gives India about a 10% chance
 🇦🇺 **Every India defeat counts twice.** Losing to Australia costs India points and hands them to a team chasing the same final. If India win four or more, Australia can't catch them. After a 3-2 series, Australia finish above India about 94% of the time.
 
 🤯 **Same points, very different odds.** 3-2 and two wins plus three draws both leave India on exactly 51.85%. The second gives India about 18 times the chance, because draws give Australia only 4 points instead of 12.
+
+🎬 **About the video.** The animation follows one possible, model-derived scenario in which India reach the WTC final: the model's most likely set of results in which India beat Australia 4-1 and qualify. It is not a prediction of how every remaining series will unfold. Instead, it shows how different results across the cricketing world can push India's qualification chances up or down, series by series. That exact sequence of results is itself a long shot (about 1 in 9,000). India's overall chance is still the roughly 10% above.
 
 On the build: I used 641 Tests since 2010 from Cricsheet's open data. I built a simple, explainable match model (team strength, home advantage, draw rate), then calculated every possible ending of the 17 remaining Tests under the ICC's points and tie-break rules. That's 129 million combinations, computed exactly and cross-checked with 100,000 simulations.
 

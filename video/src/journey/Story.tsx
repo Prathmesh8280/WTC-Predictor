@@ -22,6 +22,14 @@ const APPLY: Record<number, number> = {24: 232, 25: 24, 27: 70}; // frame (in th
 const applyAt = (s: JStep) => APPLY[s.series!] ?? 44;
 const MOVE = 26;
 
+// the opening: India's chance alone first, then the panel, table and top bar arrive
+const HERO_OUT = 116; // the hero's words fade out
+const FLY = 124; // the number moves from centre stage into the India panel
+const FLY_DUR = 28;
+const CHROME = 136; // the India panel, its sparkline and header fade in
+const T_TAB = 148; // the table rows slide in
+const T_BAR = OPEN - 22; // the top bar ("one possible season") arrives as the journey begins
+
 export const START: number[] = [];
 let acc = OPEN;
 for (const s of SERIES) {
@@ -65,7 +73,7 @@ export const Story: React.FC = () => {
     <AbsoluteFill style={{fontFamily: F.body, color: C.text, opacity: out}}>
       <TopBar f={f} />
       <Indicator f={f} pos={pos} />
-      <Hook f={f} />
+      <Hero f={f} />
       {SERIES.map((s, i) => (s.series === 24 ? <IndiaCard key={i} i={i} f={f} /> : <SeriesCard key={i} i={i} f={f} />))}
       <Finale f={f} />
       <Table f={f} pos={pos} />
@@ -94,25 +102,24 @@ const Skew: React.FC<{children: React.ReactNode; accent?: boolean}> = ({children
 );
 
 const TopBar: React.FC<{f: number}> = ({f}) => {
-  const t = ramp(f, 0, 14);
-  const j = ramp(f, OPEN - 26, 18); // switch from "actual" to "hypothetical"
-  const layer = (o: number, left: React.ReactNode, right: React.ReactNode) => (
-    <div style={{position: 'absolute', inset: 0, opacity: o, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-      <div style={{display: 'flex'}}>{left}</div>
-      {right}
-    </div>
-  );
+  const t = ramp(f, T_BAR, 18);
   return (
-    <div style={{position: 'absolute', left: X, right: X, top: Y_TOP, height: 48, opacity: t}}>
-      {layer(1 - j, <><Skew accent>WTC 2025-27</Skew><Skew>Where things stand</Skew></>, <Chip kind="actual">● Actual · 26 Dec 2026</Chip>)}
-      {layer(j, <><Skew accent>India</Skew><Skew>One road to the final</Skew></>, <Chip kind="if">One possible season · not a prediction</Chip>)}
+    <div style={{position: 'absolute', left: X, right: X, top: Y_TOP, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between', ...fade(t, -14)}}>
+      <div style={{display: 'flex'}}><Skew accent>India</Skew><Skew>One road to the final</Skew></div>
+      <Chip kind="if">One possible season · not a prediction</Chip>
     </div>
   );
 };
 
 // ------------------------------------------------------------- India's chance (sticky)
+// where the number sits on its own at the start, relative to its place in the panel
+const HERO_DX = 164;
+const HERO_DY = 366;
+const HERO_SCALE = 2.3;
+
 const Indicator: React.FC<{f: number; pos: number}> = ({f, pos}) => {
-  const tIn = ramp(f, 2, 16);
+  const chrome = ramp(f, CHROME, 22);
+  const hero = 1 - ramp(f, FLY, FLY_DUR);
   const k0 = Math.floor(pos + 1e-9);
   const fr = pos - k0;
   const a = STEPS[k0];
@@ -126,11 +133,13 @@ const Indicator: React.FC<{f: number; pos: number}> = ({f, pos}) => {
     const e = START[i] + applyAt(s) + MOVE;
     return Math.max(m, interpolate(f, [e - 8, e, e + 14], [0, 1, 0], cl));
   }, 0);
-  const sub = f < OPEN - 20 ? 'Model estimate · 26 Dec' : qualified ? 'In this season' : 'After the results so far';
+  const sub = pos < 1e-3 ? 'Model estimate · 26 Dec' : qualified ? 'In this season' : 'After the results so far';
+  const sc = (1 + 0.07 * bump) * (0.85 + 0.15 * numIn) * (1 + (HERO_SCALE - 1) * hero);
   return (
-    <div style={{position: 'absolute', left: X, right: X, top: Y_IND, height: H_IND, ...fade(tIn, -16)}}>
-      <div style={{height: '100%', boxSizing: 'border-box', padding: '16px 26px', borderRadius: 22, background: `linear-gradient(180deg, ${C.panel2}, ${C.panel})`, border: `1px solid ${C.line}`, borderLeft: `8px solid ${qualified ? C.green : C.india}`, boxShadow: '0 18px 40px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column'}}>
-        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+    <div style={{position: 'absolute', left: X, right: X, top: Y_IND, height: H_IND}}>
+      <div style={{position: 'absolute', inset: 0, borderRadius: 22, background: `linear-gradient(180deg, ${C.panel2}, ${C.panel})`, border: `1px solid ${C.line}`, borderLeft: `8px solid ${qualified ? C.green : C.india}`, boxShadow: '0 18px 40px rgba(0,0,0,0.35)', opacity: chrome}} />
+      <div style={{position: 'relative', height: '100%', boxSizing: 'border-box', padding: '17px 27px 17px 34px', display: 'flex', flexDirection: 'column'}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', opacity: chrome}}>
           <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 28, letterSpacing: 2, textTransform: 'uppercase'}}>
             <Flag code="IND" h={22} style={{marginRight: 12, verticalAlign: -2}} />
             India's chance of reaching the final
@@ -138,10 +147,10 @@ const Indicator: React.FC<{f: number; pos: number}> = ({f, pos}) => {
           <span style={{fontSize: 21, color: C.dim}}>{sub}</span>
         </div>
         <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-          <div style={{fontFamily: F.head, fontWeight: 800, fontSize: qualified ? 96 : 122, lineHeight: 1, color: qualified ? C.green : C.india, fontVariantNumeric: 'tabular-nums', transform: `scale(${(1 + 0.07 * bump) * (0.85 + 0.15 * numIn)})`, opacity: numIn, transformOrigin: 'left center', width: 430}}>
+          <div style={{fontFamily: F.head, fontWeight: 800, fontSize: qualified ? 96 : 122, lineHeight: 1, color: qualified ? C.green : C.india, fontVariantNumeric: 'tabular-nums', transform: `translate(${HERO_DX * hero}px, ${HERO_DY * hero}px) scale(${sc})`, opacity: numIn, transformOrigin: 'left center', width: 430, textShadow: `0 0 60px rgba(47,128,255,${0.5 * hero})`}}>
             {qualified ? 'QUALIFIED' : `${(v * 100).toFixed(1)}%`}
           </div>
-          <Spark pos={f < OPEN ? 0 : pos} show={ramp(f, 30, 20)} />
+          <Spark pos={f < OPEN ? 0 : pos} show={ramp(f, CHROME + 6, 20)} />
         </div>
       </div>
     </div>
@@ -180,19 +189,22 @@ const Spark: React.FC<{pos: number; show: number}> = ({pos, show}) => {
 };
 
 // ------------------------------------------------------------------------ the hook
-const Hook: React.FC<{f: number}> = ({f}) => {
-  const o = interpolate(f, [OPEN - 28, OPEN - 10], [1, 0], cl);
+/** The opening: one question and one number (the number itself is the India indicator's). */
+const Hero: React.FC<{f: number}> = ({f}) => {
+  const o = 1 - ramp(f, HERO_OUT, 14);
   if (o <= 0) return null;
+  const line: React.CSSProperties = {position: 'absolute', left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', textAlign: 'center'};
   return (
-    <div style={{position: 'absolute', left: X, right: X, top: Y_STAGE, height: H_STAGE, opacity: o, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-      <div style={{fontFamily: F.head, fontWeight: 800, fontSize: 78, lineHeight: 0.98, textTransform: 'uppercase', ...fade(ramp(f, 6, 16), 30)}}>
-        India have roughly a <span style={{color: C.india}}>10% chance</span> of reaching the WTC final.
+    <div style={{position: 'absolute', left: X, right: X, top: 0, bottom: 0, opacity: o}}>
+      <div style={{...line, top: 372, gap: 16, ...fade(ramp(f, 6, 16), 20)}}>
+        <Flag code="IND" h={36} />
+        <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 46, letterSpacing: 2, textTransform: 'uppercase'}}>India's chance of reaching the WTC final</span>
       </div>
-      <div style={{marginTop: 26, fontFamily: F.head, fontWeight: 800, fontSize: 78, lineHeight: 0.98, textTransform: 'uppercase', color: C.saffron, ...fade(ramp(f, 64, 16), 30)}}>
-        But what exactly needs to happen?
+      <div style={{...line, top: 778, fontSize: 26, fontWeight: 600, letterSpacing: 2, color: C.dim, textTransform: 'uppercase', ...fade(ramp(f, 40, 14), 12)}}>
+        Model estimate · {data.meta.forecastDate}
       </div>
-      <div style={{marginTop: 28, fontSize: 32, fontWeight: 600, color: C.dim, ...fade(ramp(f, 116, 16), 20)}}>
-        Let's follow one possible road to the final.
+      <div style={{...line, top: 886, fontFamily: F.head, fontWeight: 800, fontSize: 80, lineHeight: 0.98, textTransform: 'uppercase', color: C.saffron, ...fade(ramp(f, 58, 16), 26)}}>
+        <span>But what exactly<br />needs to happen?</span>
       </div>
     </div>
   );
@@ -409,16 +421,17 @@ const Table: React.FC<{f: number; pos: number}> = ({f, pos}) => {
   const b = STEPS[Math.min(k0 + 1, STEPS.length - 1)];
   const order = (s: JStep) => s.table.map((r) => r.code);
   const val = (s: JStep, c: Code) => s.table.find((r) => r.code === c)!.pct;
-  const j = ramp(f, OPEN - 26, 18);
+  // the table is the real one until the first hypothetical result lands
+  const j = ramp(f, START[0] + applyAt(SERIES[0]) - 8, 16);
   // which result's change to show next to the table (from when it lands until the next card)
   let shown = -1;
   SERIES.forEach((s, i) => {
     if (f >= START[i] + applyAt(s) && f < START[i] + DUR[s.series!] - 6) shown = i;
   });
-  const cut = interpolate(f, [24, 44], [0, 1], cl);
+  const cut = interpolate(f, [T_TAB + 24, T_TAB + 44], [0, 1], cl);
   return (
     <div style={{position: 'absolute', left: X, right: X, top: Y_TABLE, height: 420}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 32, opacity: ramp(f, 4, 14)}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 32, opacity: ramp(f, T_TAB - 4, 14)}}>
         <div style={{position: 'relative', fontFamily: F.head, fontWeight: 800, fontSize: 26, letterSpacing: 2, textTransform: 'uppercase'}}>
           <span style={{opacity: 1 - j}}>WTC table on 26 Dec</span>
           <span style={{opacity: j, position: 'absolute', left: 0, whiteSpace: 'nowrap', color: C.saffron}}>WTC table in this season</span>
@@ -431,12 +444,12 @@ const Table: React.FC<{f: number; pos: number}> = ({f, pos}) => {
         const p = pa + (pb - pa) * fr;
         const v = val(a, c) + (val(b, c) - val(a, c)) * fr;
         const isInd = c === 'IND';
-        const tIn = ramp(f, 4 + n * 6, 18);
+        const tIn = ramp(f, T_TAB + n * 6, 18);
         const tag = RIVAL_TAG[c];
         const tagT = tag && tag.from >= 0 ? ramp(f, START[tag.from] + 10, 16) : 0;
         const d = shown >= 0 ? val(SERIES[shown], c) - val(STEPS[shown], c) : 0;
         const dT = shown >= 0 ? ramp(f, START[shown] + applyAt(SERIES[shown]) + MOVE - 6, 12) : 0;
-        const pulse = isInd ? interpolate(f, [52, 66, 84], [0, 1, 0], cl) : 0;
+        const pulse = isInd ? interpolate(f, [T_TAB + 30, T_TAB + 44, T_TAB + 62], [0, 1, 0], cl) : 0;
         return (
           <div key={c} style={{position: 'absolute', left: 0, right: 0, top: rowTop(p), height: ROW_H, display: 'flex', alignItems: 'center', gap: 16, padding: '0 18px', borderRadius: 14, boxSizing: 'border-box', opacity: tIn, transform: `translateX(${(1 - tIn) * 60}px) scale(${1 + 0.02 * pulse})`, background: isInd ? 'linear-gradient(90deg, rgba(47,128,255,0.30), rgba(47,128,255,0.08))' : 'rgba(255,255,255,0.045)', border: isInd ? '2px solid rgba(47,128,255,0.75)' : '1px solid transparent'}}>
             <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 36, width: 26, color: C.dim}}>{Math.round(p) + 1}</span>
@@ -446,7 +459,7 @@ const Table: React.FC<{f: number; pos: number}> = ({f, pos}) => {
               {tag && tagT > 0 && <div style={{fontSize: 17, fontWeight: 800, letterSpacing: 1.5, color: C.saffron, textTransform: 'uppercase', marginTop: 3, opacity: tagT}}>{tag.text}</div>}
             </div>
             <div style={{flex: 1, height: 14, background: 'rgba(255,255,255,0.06)', borderRadius: 7, overflow: 'hidden'}}>
-              <div style={{width: `${Math.max(0, Math.min(1, (v - 40) / 40)) * 100 * ramp(f, 10 + n * 6, 30)}%`, height: '100%', background: TEAM[c], borderRadius: 7}} />
+              <div style={{width: `${Math.max(0, Math.min(1, (v - 40) / 40)) * 100 * ramp(f, T_TAB + 6 + n * 6, 30)}%`, height: '100%', background: TEAM[c], borderRadius: 7}} />
             </div>
             <span style={{fontFamily: F.head, fontWeight: 800, fontSize: 42, width: 128, textAlign: 'right', fontVariantNumeric: 'tabular-nums'}}>{(fr < 0.5 ? val(a, c) : val(b, c)).toFixed(2)}%</span>
             <span style={{width: 92, textAlign: 'right', fontFamily: F.head, fontWeight: 800, fontSize: 26, color: d > 0 ? C.green : C.red, opacity: Math.abs(d) > 0.004 ? dT : 0}}>
