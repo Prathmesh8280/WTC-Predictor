@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {SmokeTest} from './SmokeTest';
 import {WTCQualification} from './WTCQualification';
+import {ROADMAP_FRAMES, RoadToFinal} from './roadmap/RoadToFinal';
 import {TOTAL_FRAMES, VIDEO} from './theme';
 import placeholder from '../data/simulation-results.json';
 import type {SimulationResults} from './types';
@@ -17,6 +18,14 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       width={1080}
       height={1350}
+    />
+    <Composition
+      id="RoadToFinal"
+      component={RoadToFinal}
+      durationInFrames={ROADMAP_FRAMES}
+      fps={VIDEO.fps}
+      width={VIDEO.width}
+      height={VIDEO.height}
     />
     <Composition
       id="WTCQualification"

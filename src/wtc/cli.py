@@ -64,6 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     ph3.add_argument("--out", default="results/phase3-analysis.json")
     ph3.add_argument("--mc", type=int, default=100_000, help="Monte Carlo seasons per cross-check")
     ph3.add_argument("--boot", type=int, default=100, help="bootstrap refits for parameter uncertainty")
+    st = sub.add_parser("story", help="Phase 4: data for the roadmap video and LinkedIn post")
+    st.add_argument("--phase3", default="results/phase3-analysis.json")
+    st.add_argument("--repo-url", default="github.com/Prathmesh8280/WTC-Predictor")
     vid = sub.add_parser("video-data", help="write the video's JSON from a saved forecast")
     vid.add_argument("forecast", help="e.g. results/forecast_2026-12-26.json")
     vid.add_argument("--out", default="video/data/simulation-results.json")
@@ -107,8 +110,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {phase3.write(full, Path(a.out))}")
         return 0
 
+    if a.cmd == "story":
+        from . import story
+        from .forecast import default_history
+
+        hist = (Path(a.data) / "historical" / "tests.csv") if a.data else default_history()
+        data = story.build(ds, hist, Path(a.phase3), a.repo_url)
+        for p in story.write(data, Path("results/phase4-story.json"), Path("video/data/roadmap.json")):
+            print(f"wrote {p}")
+        return 0
+
     matches = ds.matches
-    title =f"WTC 2025-27 standings - {ds.standings_meta.get('as_of', '')}"
+    title = f"WTC 2025-27 standings - {ds.standings_meta.get('as_of', '')}"
     if a.cmd == "scenario":
         sc = load_scenario(a.file)
         matches = apply_scenario(matches, sc)

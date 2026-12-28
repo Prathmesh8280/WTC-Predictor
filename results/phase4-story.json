@@ -1,0 +1,902 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-28T10:21:02Z",
+    "forecastDate": "26 Dec 2026",
+    "forecastNote": "before the Boxing Day Tests",
+    "checkedOn": "28 Dec 2026",
+    "checkNote": "Boxing Day Tests still in progress at the last official check",
+    "repoUrl": "github.com/Prathmesh8280/WTC-Predictor"
+  },
+  "standings": [
+    {
+      "rank": 1,
+      "code": "SA",
+      "name": "South Africa",
+      "played": 10,
+      "won": 7,
+      "lost": 3,
+      "drawn": 0,
+      "deductions": 0,
+      "points": 84,
+      "pct": 70.0
+    },
+    {
+      "rank": 2,
+      "code": "NZ",
+      "name": "New Zealand",
+      "played": 10,
+      "won": 5,
+      "lost": 1,
+      "drawn": 4,
+      "deductions": 0,
+      "points": 76,
+      "pct": 63.33
+    },
+    {
+      "rank": 3,
+      "code": "AUS",
+      "name": "Australia",
+      "played": 15,
+      "won": 9,
+      "lost": 5,
+      "drawn": 1,
+      "deductions": 0,
+      "points": 112,
+      "pct": 62.22
+    },
+    {
+      "rank": 4,
+      "code": "IND",
+      "name": "India",
+      "played": 13,
+      "won": 5,
+      "lost": 4,
+      "drawn": 4,
+      "deductions": 0,
+      "points": 76,
+      "pct": 48.72
+    },
+    {
+      "rank": 5,
+      "code": "ENG",
+      "name": "England",
+      "played": 17,
+      "won": 8,
+      "lost": 8,
+      "drawn": 1,
+      "deductions": 14,
+      "points": 86,
+      "pct": 42.16
+    }
+  ],
+  "baseline": {
+    "SA": 0.936007,
+    "NZ": 0.553028,
+    "AUS": 0.411145,
+    "IND": 0.098879,
+    "ENG": 0.000942
+  },
+  "eliminated": [
+    "BAN",
+    "PAK",
+    "SL",
+    "WI"
+  ],
+  "indiaResults": [
+    {
+      "id": "5W",
+      "label": "Win 5-0",
+      "indiaPct": 62.96,
+      "pathProbability": 0.0272,
+      "qualifyIfPath": 0.7604,
+      "possible": true
+    },
+    {
+      "id": "4W 1D",
+      "label": "Win 4, draw 1",
+      "indiaPct": 59.26,
+      "pathProbability": 0.0481,
+      "qualifyIfPath": 0.5275,
+      "possible": true
+    },
+    {
+      "id": "4W 1L",
+      "label": "Win 4-1",
+      "indiaPct": 57.41,
+      "pathProbability": 0.0956,
+      "qualifyIfPath": 0.3975,
+      "possible": true
+    },
+    {
+      "id": "3W 2D",
+      "label": "Win 3, draw 2",
+      "indiaPct": 55.56,
+      "pathProbability": 0.034,
+      "qualifyIfPath": 0.2973,
+      "possible": true
+    },
+    {
+      "id": "3W 1D 1L",
+      "label": "Win 3, draw 1, lose 1",
+      "indiaPct": 53.7,
+      "pathProbability": 0.1352,
+      "qualifyIfPath": 0.0334,
+      "possible": true
+    },
+    {
+      "id": "worse",
+      "label": "Anything worse",
+      "indiaPct": null,
+      "pathProbability": 0.6599,
+      "qualifyIfPath": 0.0003,
+      "possible": true
+    }
+  ],
+  "partners": {
+    "SA": 0.8516,
+    "NZ": 0.1354,
+    "AUS": 0.0119,
+    "ENG": 0.0011
+  },
+  "finalPairs": [
+    {
+      "teams": [
+        "NZ",
+        "SA"
+      ],
+      "probability": 0.4909
+    },
+    {
+      "teams": [
+        "AUS",
+        "SA"
+      ],
+      "probability": 0.3609
+    },
+    {
+      "teams": [
+        "IND",
+        "SA"
+      ],
+      "probability": 0.0842
+    },
+    {
+      "teams": [
+        "AUS",
+        "NZ"
+      ],
+      "probability": 0.0485
+    },
+    {
+      "teams": [
+        "IND",
+        "NZ"
+      ],
+      "probability": 0.0134
+    },
+    {
+      "teams": [
+        "AUS",
+        "IND"
+      ],
+      "probability": 0.0012
+    },
+    {
+      "teams": [
+        "AUS",
+        "ENG"
+      ],
+      "probability": 0.0006
+    }
+  ],
+  "threat": [
+    {
+      "id": "5W",
+      "label": "Win 5-0",
+      "aboveIndia": {
+        "SA": 0.7878,
+        "NZ": 0.3041,
+        "AUS": 0.0
+      },
+      "withIndia": {
+        "SA": 0.6414,
+        "NZ": 0.118,
+        "AUS": 0.0002
+      },
+      "thresholds": {
+        "SA": {
+          "maxGainStayingBelow": 20,
+          "minGainToFinishAbove": 24,
+          "maxPointsAvailable": 48,
+          "canFinishAboveIndia": true
+        },
+        "NZ": {
+          "maxGainStayingBelow": 44,
+          "minGainToFinishAbove": 48,
+          "maxPointsAvailable": 72,
+          "canFinishAboveIndia": true
+        },
+        "AUS": {
+          "maxGainStayingBelow": 24,
+          "minGainToFinishAbove": null,
+          "maxPointsAvailable": 24,
+          "canFinishAboveIndia": false
+        }
+      }
+    },
+    {
+      "id": "4W 1D",
+      "label": "Win 4, draw 1",
+      "aboveIndia": {
+        "SA": 0.9182,
+        "NZ": 0.5146,
+        "AUS": 0.0
+      },
+      "withIndia": {
+        "SA": 0.4672,
+        "NZ": 0.0579,
+        "AUS": 0.0016
+      },
+      "thresholds": {
+        "SA": {
+          "maxGainStayingBelow": 12,
+          "minGainToFinishAbove": 16,
+          "maxPointsAvailable": 48,
+          "canFinishAboveIndia": true
+        },
+        "NZ": {
+          "maxGainStayingBelow": 36,
+          "minGainToFinishAbove": 40,
+          "maxPointsAvailable": 72,
+          "canFinishAboveIndia": true
+        },
+        "AUS": {
+          "maxGainStayingBelow": 24,
+          "minGainToFinishAbove": null,
+          "maxPointsAvailable": 24,
+          "canFinishAboveIndia": false
+        }
+      }
+    },
+    {
+      "id": "4W 1L",
+      "label": "Win 4-1",
+      "aboveIndia": {
+        "SA": 0.9182,
+        "NZ": 0.6561,
+        "AUS": 0.0
+      },
+      "withIndia": {
+        "SA": 0.3348,
+        "NZ": 0.0568,
+        "AUS": 0.0057
+      },
+      "thresholds": {
+        "SA": {
+          "maxGainStayingBelow": 12,
+          "minGainToFinishAbove": 16,
+          "maxPointsAvailable": 48,
+          "canFinishAboveIndia": true
+        },
+        "NZ": {
+          "maxGainStayingBelow": 32,
+          "minGainToFinishAbove": 36,
+          "maxPointsAvailable": 72,
+          "canFinishAboveIndia": true
+        },
+        "AUS": {
+          "maxGainStayingBelow": 24,
+          "minGainToFinishAbove": null,
+          "maxPointsAvailable": 24,
+          "canFinishAboveIndia": false
+        }
+      }
+    },
+    {
+      "id": "3W 2D",
+      "label": "Win 3, draw 2",
+      "aboveIndia": {
+        "SA": 0.9695,
+        "NZ": 0.7248,
+        "AUS": 0.0
+      },
+      "withIndia": {
+        "SA": 0.2706,
+        "NZ": 0.0232,
+        "AUS": 0.0033
+      },
+      "thresholds": {
+        "SA": {
+          "maxGainStayingBelow": 8,
+          "minGainToFinishAbove": 12,
+          "maxPointsAvailable": 48,
+          "canFinishAboveIndia": true
+        },
+        "NZ": {
+          "maxGainStayingBelow": 28,
+          "minGainToFinishAbove": 32,
+          "maxPointsAvailable": 72,
+          "canFinishAboveIndia": true
+        },
+        "AUS": {
+          "maxGainStayingBelow": 24,
+          "minGainToFinishAbove": null,
+          "maxPointsAvailable": 24,
+          "canFinishAboveIndia": false
+        }
+      }
+    },
+    {
+      "id": "3W 1D 1L",
+      "label": "Win 3, draw 1, lose 1",
+      "aboveIndia": {
+        "SA": 0.9811,
+        "NZ": 0.8355,
+        "AUS": 0.5374
+      },
+      "withIndia": {
+        "SA": 0.022,
+        "NZ": 0.0083,
+        "AUS": 0.0029
+      },
+      "thresholds": {
+        "SA": {
+          "maxGainStayingBelow": 4,
+          "minGainToFinishAbove": 8,
+          "maxPointsAvailable": 48,
+          "canFinishAboveIndia": true
+        },
+        "NZ": {
+          "maxGainStayingBelow": 24,
+          "minGainToFinishAbove": 28,
+          "maxPointsAvailable": 72,
+          "canFinishAboveIndia": true
+        },
+        "AUS": {
+          "maxGainStayingBelow": 12,
+          "minGainToFinishAbove": 16,
+          "maxPointsAvailable": 24,
+          "canFinishAboveIndia": true
+        }
+      }
+    }
+  ],
+  "australiaAboveIndia": [
+    {
+      "id": "5W",
+      "probability": 0.0,
+      "canPass": false
+    },
+    {
+      "id": "4W 1D",
+      "probability": 0.0,
+      "canPass": false
+    },
+    {
+      "id": "4W 1L",
+      "probability": 0.0,
+      "canPass": false
+    },
+    {
+      "id": "3W 2D",
+      "probability": 0.0,
+      "canPass": false
+    },
+    {
+      "id": "3W 1D 1L",
+      "probability": 0.537407,
+      "canPass": true
+    },
+    {
+      "id": "3W 2L",
+      "probability": 0.937076,
+      "canPass": true
+    }
+  ],
+  "fixtures": [
+    {
+      "series": 24,
+      "home": "IND",
+      "away": "AUS",
+      "name": "India v Australia",
+      "tests": 5,
+      "dates": [
+        "2027-01-21",
+        "2027-01-29",
+        "2027-02-11",
+        "2027-02-19",
+        "2027-02-27"
+      ],
+      "datesConfirmed": true,
+      "venues": [
+        "VCA Stadium, Nagpur",
+        "MA Chidambaram Stadium, Chennai",
+        "Barsapara Cricket Stadium, Guwahati",
+        "JSCA International Stadium Complex, Ranchi",
+        "Narendra Modi Stadium, Ahmedabad"
+      ],
+      "support": "IND",
+      "indiaIf": {
+        "home": 0.165015,
+        "away": 0.024966,
+        "draw": 0.058692
+      },
+      "outcomeProbability": {
+        "home": 0.4864,
+        "away": 0.3417,
+        "draw": 0.1719
+      },
+      "best": "home",
+      "worst": "away",
+      "seriesExpectedMovePP": 14.78,
+      "seriesSwingPP": 76.04,
+      "why": "Nothing matters more. Each win lifts India's chance; each defeat helps Australia too."
+    },
+    {
+      "series": 23,
+      "home": "NZ",
+      "away": "SL",
+      "name": "New Zealand v Sri Lanka",
+      "tests": 2,
+      "dates": [
+        "2027-02-04",
+        "2027-02-12"
+      ],
+      "datesConfirmed": true,
+      "venues": [
+        "Bay Oval, Mount Maunganui",
+        "Seddon Park, Hamilton"
+      ],
+      "support": "SL",
+      "indiaIf": {
+        "home": 0.078442,
+        "away": 0.156726,
+        "draw": 0.132038
+      },
+      "outcomeProbability": {
+        "home": 0.6991,
+        "away": 0.1746,
+        "draw": 0.1263
+      },
+      "best": "away",
+      "worst": "home",
+      "seriesExpectedMovePP": 3.94,
+      "seriesSwingPP": 15.93,
+      "why": "New Zealand are India's main rival for second place. Every point they drop helps."
+    },
+    {
+      "series": 27,
+      "home": "PAK",
+      "away": "NZ",
+      "name": "Pakistan v New Zealand",
+      "tests": 2,
+      "dates": [
+        "2027-03-01",
+        "2027-03-02"
+      ],
+      "datesConfirmed": false,
+      "venues": [
+        "TBC",
+        "TBC"
+      ],
+      "support": "PAK",
+      "indiaIf": {
+        "home": 0.140393,
+        "away": 0.065303,
+        "draw": 0.11642
+      },
+      "outcomeProbability": {
+        "home": 0.331,
+        "away": 0.4984,
+        "draw": 0.1706
+      },
+      "best": "home",
+      "worst": "away",
+      "seriesExpectedMovePP": 3.72,
+      "seriesSwingPP": 15.17,
+      "why": "New Zealand's last two Tests. A slip here can hand India second place."
+    },
+    {
+      "series": 21,
+      "home": "AUS",
+      "away": "NZ",
+      "name": "Australia v New Zealand",
+      "tests": 2,
+      "dates": [
+        "2026-12-26",
+        "2027-01-04"
+      ],
+      "datesConfirmed": true,
+      "venues": [
+        "MCG, Melbourne",
+        "SCG, Sydney"
+      ],
+      "support": "AUS",
+      "indiaIf": {
+        "home": 0.11559,
+        "away": 0.059602,
+        "draw": 0.098314
+      },
+      "outcomeProbability": {
+        "home": 0.5948,
+        "away": 0.2508,
+        "draw": 0.1543
+      },
+      "best": "home",
+      "worst": "away",
+      "seriesExpectedMovePP": 3.08,
+      "seriesSwingPP": 10.36,
+      "why": "If India win four or more, Australia can't catch them. New Zealand can."
+    },
+    {
+      "series": 26,
+      "home": "SL",
+      "away": "SA",
+      "name": "Sri Lanka v South Africa",
+      "tests": 2,
+      "dates": [
+        "2027-03-03",
+        "2027-03-11"
+      ],
+      "datesConfirmed": true,
+      "venues": [
+        "Galle International Stadium",
+        "Pallekele International Cricket Stadium, Kandy"
+      ],
+      "support": "SL",
+      "indiaIf": {
+        "home": 0.115436,
+        "away": 0.090005,
+        "draw": 0.10012
+      },
+      "outcomeProbability": {
+        "home": 0.2843,
+        "away": 0.5531,
+        "draw": 0.1626
+      },
+      "best": "home",
+      "worst": "away",
+      "seriesExpectedMovePP": 1.28,
+      "seriesSwingPP": 6.56,
+      "why": "South Africa's last two Tests: another chance for them to drop points."
+    },
+    {
+      "series": 22,
+      "home": "SA",
+      "away": "ENG",
+      "name": "South Africa v England",
+      "tests": 2,
+      "dates": [
+        "2026-12-26",
+        "2027-01-03"
+      ],
+      "datesConfirmed": true,
+      "venues": [
+        "SuperSport Park, Centurion",
+        "Newlands, Cape Town"
+      ],
+      "support": "ENG",
+      "indiaIf": {
+        "home": 0.090172,
+        "away": 0.116707,
+        "draw": 0.100809
+      },
+      "outcomeProbability": {
+        "home": 0.5772,
+        "away": 0.2648,
+        "draw": 0.1581
+      },
+      "best": "away",
+      "worst": "home",
+      "seriesExpectedMovePP": 1.26,
+      "seriesSwingPP": 7.06,
+      "why": "South Africa lead the table. India can only take their place if they drop points."
+    },
+    {
+      "series": 25,
+      "home": "BAN",
+      "away": "ENG",
+      "name": "Bangladesh v England",
+      "tests": 2,
+      "dates": [
+        "2027-02-14",
+        "2027-02-22"
+      ],
+      "datesConfirmed": true,
+      "venues": [
+        "Shere Bangla National Stadium, Mirpur",
+        "Sylhet International Cricket Stadium"
+      ],
+      "support": null,
+      "indiaIf": {
+        "home": 0.098941,
+        "away": 0.098842,
+        "draw": 0.098941
+      },
+      "outcomeProbability": {
+        "home": 0.2274,
+        "away": 0.6255,
+        "draw": 0.1471
+      },
+      "best": "home",
+      "worst": "away",
+      "seriesExpectedMovePP": 0.01,
+      "seriesSwingPP": 0.02,
+      "why": "England can't catch India here. This series doesn't move India's chances."
+    }
+  ],
+  "example": {
+    "indiaResult": "4W 1L",
+    "probabilityOfThisExactSeason": 0.000112,
+    "steps": [
+      {
+        "series": null,
+        "label": "Today",
+        "india": 0.0989,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 70.0
+          },
+          {
+            "code": "NZ",
+            "pct": 63.33
+          },
+          {
+            "code": "AUS",
+            "pct": 62.22
+          },
+          {
+            "code": "IND",
+            "pct": 48.72
+          }
+        ]
+      },
+      {
+        "series": 21,
+        "label": "Australia v New Zealand",
+        "home": "AUS",
+        "away": "NZ",
+        "result": "Australia win 2-0",
+        "homeWins": 2,
+        "awayWins": 0,
+        "draws": 0,
+        "india": 0.1339,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 70.0
+          },
+          {
+            "code": "AUS",
+            "pct": 66.67
+          },
+          {
+            "code": "NZ",
+            "pct": 52.78
+          },
+          {
+            "code": "IND",
+            "pct": 48.72
+          }
+        ],
+        "minor": false
+      },
+      {
+        "series": 22,
+        "label": "South Africa v England",
+        "home": "SA",
+        "away": "ENG",
+        "result": "South Africa win 2-0",
+        "homeWins": 2,
+        "awayWins": 0,
+        "draws": 0,
+        "india": 0.1271,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0
+          },
+          {
+            "code": "AUS",
+            "pct": 66.67
+          },
+          {
+            "code": "NZ",
+            "pct": 52.78
+          },
+          {
+            "code": "IND",
+            "pct": 48.72
+          }
+        ],
+        "minor": false
+      },
+      {
+        "series": 24,
+        "label": "India v Australia",
+        "home": "IND",
+        "away": "AUS",
+        "result": "India win 4-1",
+        "homeWins": 4,
+        "awayWins": 1,
+        "draws": 0,
+        "india": 0.5297,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0
+          },
+          {
+            "code": "IND",
+            "pct": 57.41
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06
+          },
+          {
+            "code": "NZ",
+            "pct": 52.78
+          }
+        ],
+        "minor": false
+      },
+      {
+        "series": 23,
+        "label": "New Zealand v Sri Lanka",
+        "home": "NZ",
+        "away": "SL",
+        "result": "Series drawn 1-1",
+        "homeWins": 1,
+        "awayWins": 1,
+        "draws": 0,
+        "india": 0.7516,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0
+          },
+          {
+            "code": "IND",
+            "pct": 57.41
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06
+          },
+          {
+            "code": "NZ",
+            "pct": 52.38
+          }
+        ],
+        "minor": false
+      },
+      {
+        "series": 25,
+        "label": "Bangladesh v England",
+        "home": "BAN",
+        "away": "ENG",
+        "result": "England win 2-0",
+        "homeWins": 0,
+        "awayWins": 2,
+        "draws": 0,
+        "india": 0.7516,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0
+          },
+          {
+            "code": "IND",
+            "pct": 57.41
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06
+          },
+          {
+            "code": "NZ",
+            "pct": 52.38
+          }
+        ],
+        "minor": true
+      },
+      {
+        "series": 27,
+        "label": "Pakistan v New Zealand",
+        "home": "PAK",
+        "away": "NZ",
+        "result": "Series drawn 1-1",
+        "homeWins": 1,
+        "awayWins": 1,
+        "draws": 0,
+        "india": 1.0,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0
+          },
+          {
+            "code": "IND",
+            "pct": 57.41
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06
+          },
+          {
+            "code": "NZ",
+            "pct": 52.08
+          }
+        ],
+        "minor": false
+      },
+      {
+        "series": 26,
+        "label": "Sri Lanka v South Africa",
+        "home": "SL",
+        "away": "SA",
+        "result": "Series drawn 1-1",
+        "homeWins": 1,
+        "awayWins": 1,
+        "draws": 0,
+        "india": 1.0,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 71.43
+          },
+          {
+            "code": "IND",
+            "pct": 57.41
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06
+          },
+          {
+            "code": "NZ",
+            "pct": 52.08
+          }
+        ],
+        "minor": false
+      }
+    ],
+    "finalTopTwo": [
+      "IND",
+      "SA"
+    ]
+  },
+  "surprise": {
+    "pct": 51.85,
+    "assert": true,
+    "threeWinsTwoLosses": {
+      "qualify": 0.000527,
+      "ausAbove": 0.937076
+    },
+    "twoWinsThreeDraws": {
+      "qualify": 0.009693,
+      "ausAbove": 0.537407
+    }
+  },
+  "method": {
+    "historicalTests": 641,
+    "since": 2010,
+    "outcomes": 979776,
+    "matchCombinations": 129140163,
+    "monteCarloSeasons": 100000,
+    "logLoss": {
+      "base_rates": 0.9948,
+      "strength_only": 0.9305,
+      "elo": 0.9405,
+      "selected": 0.9251
+    },
+    "range": {
+      "low": 0.030315,
+      "high": 0.147412,
+      "bootP5": 0.049514,
+      "bootP95": 0.175722
+    }
+  }
+}

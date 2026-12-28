@@ -1,0 +1,233 @@
+"""Phase 4: the data behind "An Indian fan's roadmap to the WTC final" (video + post).
+
+    python -m wtc story            # writes video/data/roadmap.json and results/phase4-story.json
+
+No new modelling. It reuses the Phase 3 season table (exact, 979,776 outcomes) with the
+production model, plus the saved Phase 3 analysis, and adds only:
+  * who India would share the final with (and so whose place India take);
+  * how often each rival finishes above India for each India series result;
+  * one fully specified example season, settled step by step, for the animation.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+
+from .forecast import FOCUS
+from .models import TEAMS, Outcome
+from .phase3 import Analysis, _path_label
+from .rules import to_percent_2dp
+from .season_table import SeasonTable
+from .simulation import fixture_probabilities
+from .model import fit, load_history
+
+RIVALS = ("SA", "NZ", "AUS")
+ROWS = [  # India v Australia results shown in the video
+    ("5W", "Win 5-0", [(5, 0, 0)]),
+    ("4W 1D", "Win 4, draw 1", [(4, 1, 0)]),
+    ("4W 1L", "Win 4-1", [(4, 0, 1)]),
+    ("3W 2D", "Win 3, draw 2", [(3, 2, 0)]),
+    ("3W 1D 1L", "Win 3, draw 1, lose 1", [(3, 1, 1)]),
+    ("worse", "Anything worse", None),  # everything else
+]
+# Example season for the animation: the most likely set of results in which India
+# qualify after beating Australia 4-1 (India's single most likely qualifying route).
+EXAMPLE_PATH = (4, 0, 1)
+STEP_ORDER = [21, 22, 24, 23, 25, 27, 26]  # series in calendar order
+SERIES_NAME = {21: "Australia v New Zealand", 22: "South Africa v England",
+               23: "New Zealand v Sri Lanka", 24: "India v Australia",
+               25: "Bangladesh v England", 26: "Sri Lanka v South Africa",
+               27: "Pakistan v New Zealand"}
+WHY = {
+    23: "New Zealand are India's main rival for second place. Every point they drop helps.",
+    27: "New Zealand's last two Tests. A slip here can hand India second place.",
+    21: "If India win four or more, Australia can't catch them. New Zealand can.",
+    22: "South Africa lead the table. India can only take their place if they drop points.",
+    26: "South Africa's last two Tests: another chance for them to drop points.",
+    24: "Nothing matters more. Each win lifts India's chance; each defeat helps Australia too.",
+    25: "England can't catch India here. This series doesn't move India's chances.",
+}
+
+
+def _r(x, k=4):
+    return round(float(x), k)
+
+
+def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
+    p3 = json.loads(phase3_path.read_text(encoding="utf-8"))
+    mdl = p3["meta"]["model"]
+    model = fit(load_history(hist_path), __import__("datetime").date.fromisoformat(p3["meta"]["dataSnapshot"]),
+                mdl["halfLifeYears"], mdl["variant"])
+    probs = fixture_probabilities(model, ds.fixtures)
+    tb = SeasonTable.build(ds.series, ds.matches)
+    an = Analysis(ds, probs, tb)
+    assert round(an.p0, 6) == p3["pathways"]["baseline"], "model differs from the Phase 3 analysis"
+    w, q = an.w0, an.qual
+
+    # ---- India's own results -----------------------------------------------------------
+    paths = {p["id"]: p for p in p3["pathways"]["outcomes"]}
+    shown = set()
+    india_rows = []
+    for rid, label, members in ROWS:
+        if members is None:
+            ids = [p for p in paths if p not in shown]
+        else:
+            ids = [_path_label(*m) for m in members]
+        shown.update(ids)
+        pp = sum(paths[i]["pathProbability"] for i in ids)
+        joint = sum(paths[i]["jointProbability"] for i in ids)
+        india_rows.append({
+            "id": rid, "label": label,
+            "indiaPct": paths[ids[0]]["indiaFinalPct"] if len(ids) == 1 else None,
+            "pathProbability": _r(pp), "qualifyIfPath": _r(joint / pp if pp else 0, 4),
+            "possible": any(paths[i]["mathematicallyPossible"] for i in ids),
+        })
+
+    # ---- who India share the final with ------------------------------------------------
+    partners = {t: _r(w[q & tb.in_top(t)].sum() / an.p0) for t in ("SA", "NZ", "AUS", "ENG")}
+    pairs = []
+    for a, b in combinations(TEAMS, 2):
+        pr = float(w[tb.in_top(a) & tb.in_top(b)].sum())
+        if pr > 0.0005:
+            pairs.append({"teams": [a, b], "probability": _r(pr)})
+    pairs.sort(key=lambda x: -x["probability"])
+
+    # ---- rival threat by India result ---------------------------------------------------
+    threat = []
+    for rid, label, members in ROWS[:5]:
+        (iw, d, l), = members
+        j = an.path_index(iw, d, l)
+        sel = an.key == j
+        den = w[sel].sum()
+        threat.append({
+            "id": rid, "label": label,
+            "aboveIndia": {t: _r(w[sel & (an.cmp_with_india(t) > 0)].sum() / den) for t in RIVALS},
+            "withIndia": {t: _r(w[sel & q & tb.in_top(t)].sum() / den) for t in RIVALS},
+            "thresholds": {t: {k: paths[rid]["rivals"][t][k] for k in
+                               ("maxGainStayingBelow", "minGainToFinishAbove", "maxPointsAvailable",
+                                "canFinishAboveIndia")} for t in RIVALS},
+        })
+
+    # ---- rooting guide (per Test numbers from Phase 3; series order by expected impact) --
+    impact = {r["matchId"]: r for r in p3["matchImpact"]}
+    series_rank = [s["series"] for s in p3["seriesImpact"]]
+    fixtures = []
+    for no in series_rank:
+        ms = sorted((m for m in ds.fixtures if m.series_no == no), key=lambda m: m.start)
+        r = impact[ms[0].match_id]
+        s = next(x for x in p3["seriesImpact"] if x["series"] == no)
+        best, worst = r["bestForIndia"], r["worstForIndia"]
+        fixtures.append({
+            "series": no, "home": ms[0].home, "away": ms[0].away, "name": SERIES_NAME[no],
+            "tests": len(ms), "dates": [m.start.isoformat() for m in ms],
+            "datesConfirmed": all(m.end is not None for m in ms),
+            "venues": [m.venue for m in ms],
+            "support": {"home": ms[0].home, "away": ms[0].away, "draw": "draw"}[best]
+            if s["maxSwingPP"] >= 0.1 else None,
+            "indiaIf": r["indiaIf"], "outcomeProbability": r["outcomeProbability"],
+            "best": best, "worst": worst,
+            "seriesExpectedMovePP": s["expectedAbsChangePP"], "seriesSwingPP": s["maxSwingPP"],
+            "why": WHY[no],
+        })
+
+    # ---- example season, series by series ----------------------------------------------
+    j = an.path_index(*EXAMPLE_PATH)
+    row = int(np.argmax(np.where((an.key == j) & q, w, -1)))
+    agg = {d["series"]: d for d in tb.describe(row)}
+    fixed: dict[str, Outcome] = {}
+    played = {t: 0 for t in TEAMS}
+    pts = {t: 0 for t in TEAMS}
+    from .standings import compute_records
+    base = compute_records(ds.series, ds.matches)
+    for t in TEAMS:
+        played[t], pts[t] = base[t].played, base[t].net_points
+
+    def table():
+        rows = [{"code": t, "pct": float(to_percent_2dp(__import__("fractions").Fraction(pts[t], 12 * played[t])))}
+                for t in ("SA", "NZ", "AUS", "IND")]
+        return sorted(rows, key=lambda x: -x["pct"])
+
+    steps = [{"series": None, "label": "Today", "india": _r(an.p0), "table": table()}]
+    for no in STEP_ORDER:
+        a = agg[no]
+        ms = sorted((m for m in ds.fixtures if m.series_no == no), key=lambda m: m.test_no)
+        seq = [Outcome.HOME_WIN] * a["homeWins"] + [Outcome.AWAY_WIN] * a["awayWins"] + [Outcome.DRAW] * a["draws"]
+        for m, o in zip(ms, seq):
+            fixed[m.match_id] = o
+        hw, aw, dr = a["homeWins"], a["awayWins"], a["draws"]
+        pts[a["home"]] += 12 * hw + 4 * dr
+        pts[a["away"]] += 12 * aw + 4 * dr
+        played[a["home"]] += len(ms)
+        played[a["away"]] += len(ms)
+        p = float(tb.weights(probs, fixed)[q].sum())
+        if hw > aw:
+            res = f"{TEAMS[a['home']]} win {hw}-{aw}"
+        elif aw > hw:
+            res = f"{TEAMS[a['away']]} win {aw}-{hw}"
+        else:
+            res = "Series drawn " + (f"{hw}-{aw}" if hw else "0-0")
+        if dr and hw != aw:
+            res += f" ({dr} drawn)" if dr > 1 else " (1 drawn)"
+        steps.append({"series": no, "label": SERIES_NAME[no], "home": a["home"], "away": a["away"],
+                      "result": res, "homeWins": hw, "awayWins": aw, "draws": dr,
+                      "india": _r(p), "table": table(),
+                      "minor": no == 25})
+    final_top = [t for t in TEAMS if tb.top[row] & tb.bit(t)]
+
+    # ---- the surprise: same PCT, very different chance -----------------------------------
+    a, b = paths["3W 2L"], paths["2W 3D"]
+    surprise = {
+        "pct": a["indiaFinalPct"], "assert": a["indiaFinalPct"] == b["indiaFinalPct"],
+        "threeWinsTwoLosses": {"qualify": a["qualifyIfPath"], "ausAbove": a["rivals"]["AUS"]["probabilityAboveIndia"]},
+        "twoWinsThreeDraws": {"qualify": b["qualifyIfPath"], "ausAbove": b["rivals"]["AUS"]["probabilityAboveIndia"]},
+    }
+    assert surprise["assert"]
+
+    bench = p3["benchmark"]["metrics"]
+    sens = p3["sensitivity"]
+    case = {c["case"]: c["india"] for c in sens["cases"]}
+    return {
+        "meta": {
+            "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "forecastDate": "26 Dec 2026", "forecastNote": "before the Boxing Day Tests",
+            "checkedOn": "28 Dec 2026",
+            "checkNote": "Boxing Day Tests still in progress at the last official check",
+            "repoUrl": repo_url,
+        },
+        "standings": [s for s in p3["standings"] if s["code"] in ("SA", "NZ", "AUS", "IND", "ENG")],
+        "baseline": {e["code"]: e["probability"] for e in p3["eligibility"] if e["probability"] > 0},
+        "eliminated": [e["code"] for e in p3["eligibility"] if not e["mathematicallyPossible"]],
+        "indiaResults": india_rows,
+        "partners": partners,
+        "finalPairs": pairs,
+        "threat": threat,
+        "australiaAboveIndia": [
+            {"id": i, "probability": paths[i]["rivals"]["AUS"]["probabilityAboveIndia"],
+             "canPass": paths[i]["rivals"]["AUS"]["canFinishAboveIndia"]}
+            for i in ("5W", "4W 1D", "4W 1L", "3W 2D", "3W 1D 1L", "3W 2L")
+        ],
+        "fixtures": fixtures,
+        "example": {"indiaResult": "4W 1L", "probabilityOfThisExactSeason": _r(w[row], 6),
+                    "steps": steps, "finalTopTwo": final_top},
+        "surprise": surprise,
+        "method": {
+            "historicalTests": 641, "since": 2010, "outcomes": tb.n, "matchCombinations": 3 ** len(an.fixtures),
+            "monteCarloSeasons": 100_000,
+            "logLoss": {k: bench[k]["logLoss"] for k in ("base_rates", "strength_only", "elo", "selected")},
+            "range": {"low": min(case.values()), "high": max(case.values()),
+                      "bootP5": sens["bootstrap"]["india"]["p5"], "bootP95": sens["bootstrap"]["india"]["p95"]},
+        },
+    }
+
+
+def write(story: dict, *paths: Path) -> list[Path]:
+    text = json.dumps(story, indent=2) + "\n"
+    for p in paths:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return list(paths)

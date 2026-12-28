@@ -132,15 +132,43 @@ Monte Carlo is used only as a cross-check. The JSON is designed for the video
 storyboard; its sections are listed at the end of [PHASE3_ANALYSIS.md](PHASE3_ANALYSIS.md).
 The original forecast file is read, never rewritten.
 
-### Video
-
-`video/` is a Remotion project that renders the forecast as a 52-second 1080×1350
-(4:5) MP4 for LinkedIn: `video/out/wtc-qualification.mp4`. Its only input is generated
-from the saved forecast, never edited by hand (a test checks this):
+### Phase 4: the story (video + LinkedIn post)
 
 ```bash
-python -m wtc video-data results/forecast_2026-12-26.json   # writes video/data/simulation-results.json
-cd video && npm ci && npm run render                        # -> out/wtc-qualification.mp4
+python -m wtc story                        # ~10 s; writes video/data/roadmap.json + results/phase4-story.json
+cd video && npm run render                 # -> out/india-road-to-wtc-final.mp4 (90 s, 1080x1350)
+python -m pytest tests/test_story.py       # the video's data agrees with the Phase 3 analysis
+```
+
+**India's pathways across the three rivals** (forecast 26 Dec 2026):
+
+| Rival | Role | What it means for India |
+|---|---|---|
+| South Africa (94%) | Front-runner | India pass them only if SA slip against England (2 Tests) or in Sri Lanka (2 Tests). After an India 5-0, SA must take 20 or fewer of their last 48 points. |
+| New Zealand (55%) | Main rival | When India qualify, 85% of the time it is alongside SA, taking New Zealand's place. After an India 5-0, NZ need 48+ of their last 72 points to stay ahead. Three of the four biggest non-India series involve NZ. |
+| Australia (41%) | India's opponent | Cannot finish above India if India win 4+ Tests (or 3 wins and 2 draws). Finishes above India 54% of the time after 3W 1D 1L, and 94% after 3-2. |
+
+Who joins India when they qualify:
+- South Africa 85%;
+- New Zealand 14% (India qualify at South Africa's expense);
+- Australia 1%.
+
+The most likely final overall is SA v NZ (49%), ahead of SA v AUS (36%) and SA v IND (8%).
+
+Storyboard: [video/STORYBOARD.md](video/STORYBOARD.md). Post draft: [LINKEDIN_POST.md](LINKEDIN_POST.md).
+
+### Video
+
+`video/` is a Remotion project with two 1080×1350 (4:5) compositions:
+- **`RoadToFinal`**, the Phase 4 story video (90 s): `npm run render` → `video/out/india-road-to-wtc-final.mp4`.
+- **`WTCQualification`**, the original 52-second forecast video: `npm run render:v1` → `video/out/wtc-qualification.mp4`.
+
+Each reads only generated JSON, never edited by hand, and tests check this:
+
+```bash
+python -m wtc video-data results/forecast_2026-12-26.json   # v1 input: video/data/simulation-results.json
+python -m wtc story                                         # roadmap input: video/data/roadmap.json
+cd video && npm ci && npm run render
 ```
 
 ### Data status
@@ -203,6 +231,7 @@ src/wtc/
   season_table.py  Phase 3: every season outcome settled once, reweighted per question
   phase3.py        Phase 3: match impact, pathways, dependency, rooting guide, sensitivity
   benchmark.py     Phase 3: rolling-origin benchmark (base rates, strength-only, Elo, nested)
+  story.py         Phase 4: data for the roadmap video and post (reuses the Phase 3 season table)
 tests/             unit tests (synthetic) + tests against the real data
 audit/             independent cross-checks and benchmarks (do not import wtc)
 ```
