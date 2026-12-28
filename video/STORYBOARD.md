@@ -1,27 +1,40 @@
-# Storyboard: "An Indian fan's roadmap to the WTC final"
+# Storyboard: "India's road to the WTC final" (journey-led cut)
 
-**Composition:** `RoadToFinal`, 1080×1350 (4:5), 30 fps, 2,705 frames (90.2 s).
-**Render:** `npm run render` → `out/india-road-to-wtc-final.mp4`
-**Data:** `data/roadmap.json`. It is written by `python -m wtc story` from the Phase 3 analysis; never edit it by hand.
+**Composition:** `RoadToFinalJourney`, 1080×1350 (4:5), 30 fps, 2,640 frames (88.0 s).
+**Render:** `npm run render` → `out/india-road-to-wtc-final-journey.mp4`
+**Data:** `data/roadmap.json` (`journey`, `indiaResults`, `fixtures`, `method`). It is written by `python -m wtc story`; never edit it by hand.
 
-The earlier 52-second video (`WTCQualification`) is kept unchanged. Render it with `npm run render:v1`.
+The previous slide-based cut (`RoadToFinal`, 90 s) is unchanged: see [STORYBOARD_SLIDES.md](STORYBOARD_SLIDES.md) and `npm run render:slides`.
 
-| # | Scene (seconds) | What the viewer learns | Key numbers (from `roadmap.json`) |
+## Idea
+One continuous sporting story. The viewer follows one illustrative qualifying season, series by series, in fixture order. Two anchors never leave the screen during the journey:
+- **India's chance of reaching the final** (a probability, top panel, with a sparkline of the road so far).
+- **The WTC table** (points percentage, bottom), whose rows re-sort and show each result's PCT change.
+
+The supporting analysis appears at the moment it matters, instead of on separate slides.
+
+## Beats
+
+| Time (s) | Beat | On screen | Numbers (from `roadmap.json`) |
 |---|---|---|---|
-| 1 | Hook (0-5.7) | A fan's question: can India still reach the WTC final? "Instead of just hoping, I built a model to find out." | (none) |
-| 2 | Where things stand (5.7-13.7) | India are 4th; top two make the final; India's chance today | Standings; **9.9%** (estimate, 26 Dec 2026) |
-| 3 | What India control (13.7-24.7) | India's chance **if** each series result happens; even 5-0 isn't a guarantee | 76 / 53 / 40 / 30 / 3 / <0.1% |
-| 4 | Three rivals (24.7-34.2) | South Africa = front-runner, New Zealand = main rival, Australia = opponent | 94 / 55 / 41%; SA ≤20 of 48 and NZ 48+ of 72 after a 5-0; Australia can't catch India with 4+ wins |
-| 5 | Who joins India (34.2-43.2) | When India qualify, it's usually alongside South Africa (India take New Zealand's place). Australia's threat grows with every India defeat | 85 / 14 / 1%; Australia above India 0 / 0 / 54 / 94% |
-| 6 | Watch list (43.2-56.7) | Who to cheer for in each fixture, most important first, with India's chance either way | Per-Test conditional chances (see Phase 3 match impact) |
-| 7 | One road to the final (56.7-69.7) | A full example season (India win 4-1) animated result by result: live table and India's chance | 9.9 → 13.4 → 12.7 → 53.0 → 75.2% → qualified |
-| 8 | The twist (69.7-76.7) | Same 51.85%, 18× the chance: defeats hand Australia points | 0.05% v 0.97%; Australia above India 94% v 54% |
-| 9 | Behind the analysis (76.7-84.2) | Data, model, exact enumeration, honest limits; simulation noise ≠ forecast accuracy | 641 Tests; 129M combinations; 3-18% range; ±0.1 v ±4 pts |
-| 10 | The roadmap (84.2-90.2) | Three takeaways, "your teams until March", discussion question, repo, caveats | (none) |
+| 0-6.5 | **Hook** | The actual table on 26 Dec builds in ("ACTUAL" chip); India's chance counts up. "India have roughly a 10% chance of reaching the WTC final. But what exactly needs to happen?" Then "Let's follow one possible road to the final." | Table 70.00 / 63.33 / 62.22 / 48.72; **9.9%** |
+| 6.5-12.5 | Australia v New Zealand | Header switches to "One road to the final", with a dashed "One possible season · not a prediction" chip. Card: **Played**: New Zealand lead 1-0 (1 drawn). **What if**: Australia win both remaining Tests (full series 2-1). New Zealand get the "India's main rival" tag. | 9.9 → 13.4%; other way round 3.0% |
+| 12.5-18 | South Africa v England | Played: England lead 1-0. What if: South Africa win both remaining Tests. South Africa get the "Front-runners" tag. A result that **hurts** India. | 13.4 → 12.7%; best case instead 17.1% |
+| 18-32 | India v Australia | **What India control**: the ladder from 26 Dec (win 5-0 76%; win 4, draw 1 53%; win 4-1 40%; win 3, draw 2 30%; win 3, draw 1, lose 1 3%). "Even 5-0 isn't a guarantee." Australia get the "India's opponent" tag: they can't finish above India if India win four or more. The ladder then folds to the scenario's result: **India win 4-1**. India jump from 4th to 2nd. "53.0% here v 40% on 26 Dec: the earlier results in this season help India." | 12.7 → 53.0% |
+| 32-37.5 | New Zealand v Sri Lanka | Series drawn 1-1. Sri Lanka take a Test off New Zealand. | 53.0 → 75.2%; other way round (NZ 2-0) 25.2% |
+| 37.5-40.5 | Bangladesh v England | "Meanwhile". England win 2-0: no change for India. | 75.2% |
+| 40.5-45 | Sri Lanka v South Africa | Series drawn 1-1. South Africa drop a Test but are already sure of a top-two place: no change. | 75.2% |
+| 45-51.5 | Pakistan v New Zealand | **The stakes**: "New Zealand win 2-0? India are out (0%)". What if: series drawn 1-1. The indicator turns to QUALIFIED. | 75.2% → qualified |
+| 51.5-57.5 | Finale | India v South Africa in the final. "Australia finish just 1.35 percentage points behind India." Disclaimer box: one illustrative season, about a 1 in 9,000 chance. Then "So which matches should you watch? →" | Final table 71.43 / 57.41 / 56.06 / 52.08 |
+| 57.5-73.5 | **Watch list** (2 pages × 8 s) | Six fixtures, most important first: teams, dates, **score so far** where under way, CHEER FOR, India's chance if one Test goes each way. Australia v New Zealand carries the condition: "Only while India are winning…". Bangladesh v England is noted as irrelevant. | Per-Test chances from Phase 3 |
+| 73.5-82 | How I built it | Five steps: historical data → match model → every remaining fixture (129 million combinations, exact) → conditional analysis → honest limits. Panel: simulation noise ±0.1 v model uncertainty ±4 points. | 641 Tests; log-loss 0.925 / 0.995 / 0.941; 3-18% |
+| 82-88 | Close | "India's road to the WTC final isn't just about winning their own Tests. It's about what happens across the cricketing world." Your teams until March (IND, SL, PAK, AUS*, ENG), repo, caveat. | (none) |
 
 ## Design notes
-- **Broadcast look.** Night-stadium backdrop, skewed chapter tags, Barlow Condensed headlines with Inter body text, a cricket-ball motif, SVG flags (simplified, so nothing depends on emoji fonts) and a tricolour progress rail.
-- **Readable on a phone without sound.** Every point is on screen as text. Headlines are 62-142 px and body text 25-34 px; the smallest footnotes are 19-22 px.
-- **Conditional versus overall chances.** Overall chance appears once, in scene 2. Every later percentage is labelled "if …" (scene 3), "India's chance if one Test goes each way" (scene 6) or "India's chance after these results" (scene 7).
-- **Uncertainty is on screen.** A persistent footer reads "Model estimates · forecast 26 Dec 2026". Scene 9 shows the 3-18% range and separates simulation noise from model uncertainty. The example season is labelled as an illustration (about a 1 in 9,000 chance as an exact season).
-- **Every number comes from data.** Numbers are read from `roadmap.json` at render time. Wording that embeds a fact (for example "can't catch India") is checked against the same file by `tests/test_story.py`.
+- **Actual v hypothetical.** Solid white "Played" / "Actual" chips mark real results and the real 26 Dec table. Dashed saffron "What if" chips mark hypothetical ones. The header chip reads "One possible season · not a prediction" for the whole journey, and the table header changes from "WTC table on 26 Dec" to "WTC table in this season".
+- **Probability v PCT.** The top panel is always "India's chance of reaching the final" (a percentage chance). The table is always "points percentage (PCT)". Each card's verdict line gives the chance before and after ("12.7% → 53.0%"), and the table chips give the PCT change (▲4.45).
+- **Analytical safeguards.** Every probability on screen is the exact conditional chance from the season table, for exactly the results fixed so far. The "other way round" lines are exact too: India's chance for each alternative result of that series, given the same earlier results. Completed Tests are never overwritten (an assertion in `story.py`). The India ladder is labelled as the 26 Dec forecast, because it is conditional on India's series result alone.
+- **Order.** Series are in fixture order by start date. Pakistan v New Zealand (March, dates not yet announced) comes last. Compared with the earlier cut, the only change is that Sri Lanka v South Africa (3 & 11 Mar) now comes before Pakistan v New Zealand. India's chance after each of the first five series is unchanged.
+- **Mixed results.** The season includes results that hurt India (South Africa beat England; India lose a Test to Australia) as well as ones that help. It is the single most likely season in which India win 4-1 and qualify.
+- **Mobile.** Headlines are 52-96 px, card text 25-31 px, and the smallest text is the 15-17 px sparkline labels and table tags. Each step holds for at least 3 s after its verdict appears.
+- **Tests.** `tests/test_story.py` checks the journey against the example season, the alternatives and the stakes line, and every factual phrase on screen ("jump from fourth to second", "already sure of a top-two place", "only while India are winning", and so on).

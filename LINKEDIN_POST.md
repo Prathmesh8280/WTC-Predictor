@@ -1,6 +1,6 @@
 # LinkedIn post: draft
 
-*Attach `video/out/india-road-to-wtc-final.mp4`. All figures come from the 26 Dec 2026 forecast (before the Boxing Day Tests). If the Boxing Day results are in when you post, re-run the forecast or keep the "before Boxing Day" wording.*
+*Attach `video/out/india-road-to-wtc-final-journey.mp4`. All figures come from the 26 Dec 2026 forecast (before the Boxing Day Tests). If the Boxing Day results are in when you post, re-run the forecast or keep the "before Boxing Day" wording.*
 
 ---
 

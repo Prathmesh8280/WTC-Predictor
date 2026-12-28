@@ -136,7 +136,7 @@ The original forecast file is read, never rewritten.
 
 ```bash
 python -m wtc story                        # ~10 s; writes video/data/roadmap.json + results/phase4-story.json
-cd video && npm run render                 # -> out/india-road-to-wtc-final.mp4 (90 s, 1080x1350)
+cd video && npm run render                 # -> out/india-road-to-wtc-final-journey.mp4 (88 s, 1080x1350)
 python -m pytest tests/test_story.py       # the video's data agrees with the Phase 3 analysis
 ```
 
@@ -159,8 +159,9 @@ Storyboard: [video/STORYBOARD.md](video/STORYBOARD.md). Post draft: [LINKEDIN_PO
 
 ### Video
 
-`video/` is a Remotion project with two 1080×1350 (4:5) compositions:
-- **`RoadToFinal`**, the Phase 4 story video (90 s): `npm run render` → `video/out/india-road-to-wtc-final.mp4`.
+`video/` is a Remotion project with three 1080×1350 (4:5) compositions:
+- **`RoadToFinalJourney`**, the Phase 4 story video (88 s). One illustrative qualifying season animated series by series, then the fan watch list: `npm run render` → `video/out/india-road-to-wtc-final-journey.mp4`.
+- **`RoadToFinal`**, the earlier slide-based cut of the same story (90 s), kept for comparison: `npm run render:slides` → `video/out/india-road-to-wtc-final.mp4`.
 - **`WTCQualification`**, the original 52-second forecast video: `npm run render:v1` → `video/out/wtc-qualification.mp4`.
 
 Each reads only generated JSON, never edited by hand, and tests check this:

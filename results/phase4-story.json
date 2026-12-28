@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T11:17:59Z",
+    "generatedAt": "2026-12-28T11:55:52Z",
     "forecastDate": "26 Dec 2026",
     "forecastNote": "before the Boxing Day Tests",
     "checkedOn": "28 Dec 2026",
@@ -437,7 +437,9 @@
       "worst": "away",
       "seriesExpectedMovePP": 14.78,
       "seriesSwingPP": 76.04,
-      "why": "Nothing matters more. Each win lifts India's chance; each defeat helps Australia too."
+      "why": "Nothing matters more. Each win lifts India's chance; each defeat helps Australia too.",
+      "watchNote": null,
+      "bestByIndiaPath": {}
     },
     {
       "series": 23,
@@ -476,7 +478,40 @@
       "worst": "home",
       "seriesExpectedMovePP": 3.94,
       "seriesSwingPP": 15.93,
-      "why": "New Zealand are India's main rival for second place. Every point they drop helps."
+      "why": "New Zealand are India's main rival for second place. Every point they drop helps.",
+      "watchNote": null,
+      "bestByIndiaPath": {
+        "5W": {
+          "homeWins": 0,
+          "awayWins": 1,
+          "draws": 1
+        },
+        "4W 1D": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "4W 1L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 2D": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 1D 1L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 2L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        }
+      }
     },
     {
       "series": 27,
@@ -515,7 +550,40 @@
       "worst": "away",
       "seriesExpectedMovePP": 3.72,
       "seriesSwingPP": 15.17,
-      "why": "New Zealand's last two Tests. A slip here can hand India second place."
+      "why": "New Zealand's last two Tests. A slip here can hand India second place.",
+      "watchNote": null,
+      "bestByIndiaPath": {
+        "5W": {
+          "homeWins": 1,
+          "awayWins": 0,
+          "draws": 1
+        },
+        "4W 1D": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "4W 1L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 2D": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 1D 1L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 2L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        }
+      }
     },
     {
       "series": 21,
@@ -554,7 +622,40 @@
       "worst": "away",
       "seriesExpectedMovePP": 3.08,
       "seriesSwingPP": 10.36,
-      "why": "If India win four or more, Australia can't catch them. New Zealand can."
+      "why": "If India win four or more, Australia can't catch them. New Zealand can.",
+      "watchNote": "Only while India are winning. If India win just three and lose to Australia, India no longer want Australia winning here.",
+      "bestByIndiaPath": {
+        "5W": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "4W 1D": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "4W 1L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 2D": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 1D 1L": {
+          "homeWins": 0,
+          "awayWins": 0,
+          "draws": 2
+        },
+        "3W 2L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        }
+      }
     },
     {
       "series": 26,
@@ -593,7 +694,40 @@
       "worst": "away",
       "seriesExpectedMovePP": 1.28,
       "seriesSwingPP": 6.56,
-      "why": "South Africa's last two Tests: another chance for them to drop points."
+      "why": "South Africa's last two Tests: another chance for them to drop points.",
+      "watchNote": null,
+      "bestByIndiaPath": {
+        "5W": {
+          "homeWins": 1,
+          "awayWins": 0,
+          "draws": 1
+        },
+        "4W 1D": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "4W 1L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 2D": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 1D 1L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "3W 2L": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        }
+      }
     },
     {
       "series": 22,
@@ -632,7 +766,40 @@
       "worst": "home",
       "seriesExpectedMovePP": 1.26,
       "seriesSwingPP": 7.06,
-      "why": "South Africa lead the table. India can only take their place if they drop points."
+      "why": "South Africa lead the table. India can only take their place if they drop points.",
+      "watchNote": null,
+      "bestByIndiaPath": {
+        "5W": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "4W 1D": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "4W 1L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 2D": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 1D 1L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 2L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        }
+      }
     },
     {
       "series": 25,
@@ -671,7 +838,40 @@
       "worst": "away",
       "seriesExpectedMovePP": 0.01,
       "seriesSwingPP": 0.02,
-      "why": "England can't catch India here. This series doesn't move India's chances."
+      "why": "England can't catch India here. This series doesn't move India's chances.",
+      "watchNote": null,
+      "bestByIndiaPath": {
+        "5W": {
+          "homeWins": 1,
+          "awayWins": 0,
+          "draws": 1
+        },
+        "4W 1D": {
+          "homeWins": 0,
+          "awayWins": 1,
+          "draws": 1
+        },
+        "4W 1L": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "3W 2D": {
+          "homeWins": 0,
+          "awayWins": 1,
+          "draws": 1
+        },
+        "3W 1D 1L": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "3W 2L": {
+          "homeWins": 0,
+          "awayWins": 0,
+          "draws": 2
+        }
+      }
     }
   ],
   "example": {
@@ -992,6 +1192,839 @@
     "finalTopTwo": [
       "IND",
       "SA"
+    ]
+  },
+  "journey": {
+    "indiaResult": "4W 1L",
+    "probabilityOfThisExactSeason": 0.000112,
+    "order": [
+      21,
+      22,
+      24,
+      23,
+      25,
+      26,
+      27
+    ],
+    "finalTopTwo": [
+      "IND",
+      "SA"
+    ],
+    "steps": [
+      {
+        "series": null,
+        "label": "Today",
+        "india": 0.0989,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 70.0,
+            "points": 84,
+            "played": 10
+          },
+          {
+            "code": "NZ",
+            "pct": 63.33,
+            "points": 76,
+            "played": 10
+          },
+          {
+            "code": "AUS",
+            "pct": 62.22,
+            "points": 112,
+            "played": 15
+          },
+          {
+            "code": "IND",
+            "pct": 48.72,
+            "points": 76,
+            "played": 13
+          }
+        ]
+      },
+      {
+        "series": 21,
+        "label": "Australia v New Zealand",
+        "home": "AUS",
+        "away": "NZ",
+        "remainingTests": 2,
+        "testsInSeries": 4,
+        "remainingResult": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "scoreBefore": "New Zealand lead 1-0 (1 drawn)",
+        "seriesResult": "Australia win 2-1 (1 drawn)",
+        "fullSeries": {
+          "homeWins": 2,
+          "awayWins": 1,
+          "draws": 1
+        },
+        "result": "Australia win both remaining Tests",
+        "india": 0.1339,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 70.0,
+            "points": 84,
+            "played": 10
+          },
+          {
+            "code": "AUS",
+            "pct": 66.67,
+            "points": 136,
+            "played": 17
+          },
+          {
+            "code": "NZ",
+            "pct": 52.78,
+            "points": 76,
+            "played": 12
+          },
+          {
+            "code": "IND",
+            "pct": 48.72,
+            "points": 76,
+            "played": 13
+          }
+        ],
+        "minor": false,
+        "pointsGained": {
+          "AUS": 24,
+          "NZ": 0
+        },
+        "dates": [
+          "2026-12-26",
+          "2027-01-04"
+        ],
+        "datesConfirmed": true,
+        "venues": [
+          "MCG, Melbourne",
+          "SCG, Sydney"
+        ],
+        "why": "New Zealand, India's main rival, lose twice. Australia rise, but India play them next.",
+        "alternatives": [
+          {
+            "homeWins": 0,
+            "awayWins": 0,
+            "draws": 2,
+            "label": "Both remaining Tests drawn",
+            "probability": 0.0238,
+            "india": 0.1092
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 1,
+            "draws": 1,
+            "label": "Remaining Tests: New Zealand win 1, 1 drawn",
+            "probability": 0.0774,
+            "india": 0.0545
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 2,
+            "draws": 0,
+            "label": "New Zealand win both remaining Tests",
+            "probability": 0.0629,
+            "india": 0.0303
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 0,
+            "draws": 1,
+            "label": "Remaining Tests: Australia win 1, 1 drawn",
+            "probability": 0.1836,
+            "india": 0.114
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 1,
+            "draws": 0,
+            "label": "Remaining Tests: Australia win 1, New Zealand win 1",
+            "probability": 0.2984,
+            "india": 0.0733
+          },
+          {
+            "homeWins": 2,
+            "awayWins": 0,
+            "draws": 0,
+            "label": "Australia win both remaining Tests",
+            "probability": 0.3538,
+            "india": 0.1339
+          }
+        ],
+        "contrast": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0,
+          "label": "New Zealand win both remaining Tests",
+          "probability": 0.0629,
+          "india": 0.0303
+        }
+      },
+      {
+        "series": 22,
+        "label": "South Africa v England",
+        "home": "SA",
+        "away": "ENG",
+        "remainingTests": 2,
+        "testsInSeries": 3,
+        "remainingResult": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0
+        },
+        "scoreBefore": "England lead 1-0",
+        "seriesResult": "South Africa win 2-1",
+        "fullSeries": {
+          "homeWins": 2,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "result": "South Africa win both remaining Tests",
+        "india": 0.1271,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0,
+            "points": 108,
+            "played": 12
+          },
+          {
+            "code": "AUS",
+            "pct": 66.67,
+            "points": 136,
+            "played": 17
+          },
+          {
+            "code": "NZ",
+            "pct": 52.78,
+            "points": 76,
+            "played": 12
+          },
+          {
+            "code": "IND",
+            "pct": 48.72,
+            "points": 76,
+            "played": 13
+          }
+        ],
+        "minor": false,
+        "pointsGained": {
+          "SA": 24,
+          "ENG": 0
+        },
+        "dates": [
+          "2026-12-26",
+          "2027-01-03"
+        ],
+        "datesConfirmed": true,
+        "venues": [
+          "SuperSport Park, Centurion",
+          "Newlands, Cape Town"
+        ],
+        "why": "South Africa pull clear at the top. India are now chasing second place.",
+        "alternatives": [
+          {
+            "homeWins": 0,
+            "awayWins": 0,
+            "draws": 2,
+            "label": "Both remaining Tests drawn",
+            "probability": 0.025,
+            "india": 0.1401
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 1,
+            "draws": 1,
+            "label": "Remaining Tests: England win 1, 1 drawn",
+            "probability": 0.0837,
+            "india": 0.1472
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 2,
+            "draws": 0,
+            "label": "England win both remaining Tests",
+            "probability": 0.0701,
+            "india": 0.1707
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 0,
+            "draws": 1,
+            "label": "Remaining Tests: South Africa win 1, 1 drawn",
+            "probability": 0.1825,
+            "india": 0.1277
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 1,
+            "draws": 0,
+            "label": "Remaining Tests: South Africa win 1, England win 1",
+            "probability": 0.3056,
+            "india": 0.1323
+          },
+          {
+            "homeWins": 2,
+            "awayWins": 0,
+            "draws": 0,
+            "label": "South Africa win both remaining Tests",
+            "probability": 0.3331,
+            "india": 0.1271
+          }
+        ],
+        "contrast": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0,
+          "label": "England win both remaining Tests",
+          "probability": 0.0701,
+          "india": 0.1707
+        }
+      },
+      {
+        "series": 24,
+        "label": "India v Australia",
+        "home": "IND",
+        "away": "AUS",
+        "remainingTests": 5,
+        "testsInSeries": 5,
+        "remainingResult": {
+          "homeWins": 4,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "India win 4-1",
+        "fullSeries": {
+          "homeWins": 4,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "result": "India win 4-1",
+        "india": 0.5297,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0,
+            "points": 108,
+            "played": 12
+          },
+          {
+            "code": "IND",
+            "pct": 57.41,
+            "points": 124,
+            "played": 18
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06,
+            "points": 148,
+            "played": 22
+          },
+          {
+            "code": "NZ",
+            "pct": 52.78,
+            "points": 76,
+            "played": 12
+          }
+        ],
+        "minor": false,
+        "pointsGained": {
+          "IND": 48,
+          "AUS": 12
+        },
+        "dates": [
+          "2027-01-21",
+          "2027-01-29",
+          "2027-02-11",
+          "2027-02-19",
+          "2027-02-27"
+        ],
+        "datesConfirmed": true,
+        "venues": [
+          "VCA Stadium, Nagpur",
+          "MA Chidambaram Stadium, Chennai",
+          "Barsapara Cricket Stadium, Guwahati",
+          "JSCA International Stadium Complex, Ranchi",
+          "Narendra Modi Stadium, Ahmedabad"
+        ],
+        "why": "India jump from fourth to second. The one defeat gives Australia 12 points, but they stay below India.",
+        "alternatives": [],
+        "contrast": null
+      },
+      {
+        "series": 23,
+        "label": "New Zealand v Sri Lanka",
+        "home": "NZ",
+        "away": "SL",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "Series drawn 1-1",
+        "fullSeries": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "result": "Series drawn 1-1",
+        "india": 0.7516,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0,
+            "points": 108,
+            "played": 12
+          },
+          {
+            "code": "IND",
+            "pct": 57.41,
+            "points": 124,
+            "played": 18
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06,
+            "points": 148,
+            "played": 22
+          },
+          {
+            "code": "NZ",
+            "pct": 52.38,
+            "points": 88,
+            "played": 14
+          }
+        ],
+        "minor": false,
+        "pointsGained": {
+          "NZ": 12,
+          "SL": 12
+        },
+        "dates": [
+          "2027-02-04",
+          "2027-02-12"
+        ],
+        "datesConfirmed": true,
+        "venues": [
+          "Bay Oval, Mount Maunganui",
+          "Seddon Park, Hamilton"
+        ],
+        "why": "Sri Lanka take a Test off New Zealand. India's chance climbs again.",
+        "alternatives": [
+          {
+            "homeWins": 0,
+            "awayWins": 0,
+            "draws": 2,
+            "label": "Series drawn 0-0 (2 drawn)",
+            "probability": 0.0159,
+            "india": 1.0
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 1,
+            "draws": 1,
+            "label": "Sri Lanka win 1-0 (1 drawn)",
+            "probability": 0.0441,
+            "india": 1.0
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 2,
+            "draws": 0,
+            "label": "Sri Lanka win 2-0",
+            "probability": 0.0305,
+            "india": 1.0
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 0,
+            "draws": 1,
+            "label": "New Zealand win 1-0 (1 drawn)",
+            "probability": 0.1766,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 1,
+            "draws": 0,
+            "label": "Series drawn 1-1",
+            "probability": 0.2441,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 2,
+            "awayWins": 0,
+            "draws": 0,
+            "label": "New Zealand win 2-0",
+            "probability": 0.4888,
+            "india": 0.2516
+          }
+        ],
+        "contrast": {
+          "homeWins": 2,
+          "awayWins": 0,
+          "draws": 0,
+          "label": "New Zealand win 2-0",
+          "probability": 0.4888,
+          "india": 0.2516
+        }
+      },
+      {
+        "series": 25,
+        "label": "Bangladesh v England",
+        "home": "BAN",
+        "away": "ENG",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "England win 2-0",
+        "fullSeries": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0
+        },
+        "result": "England win 2-0",
+        "india": 0.7516,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 75.0,
+            "points": 108,
+            "played": 12
+          },
+          {
+            "code": "IND",
+            "pct": 57.41,
+            "points": 124,
+            "played": 18
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06,
+            "points": 148,
+            "played": 22
+          },
+          {
+            "code": "NZ",
+            "pct": 52.38,
+            "points": 88,
+            "played": 14
+          }
+        ],
+        "minor": true,
+        "pointsGained": {
+          "BAN": 0,
+          "ENG": 24
+        },
+        "dates": [
+          "2027-02-14",
+          "2027-02-22"
+        ],
+        "datesConfirmed": true,
+        "venues": [
+          "Shere Bangla National Stadium, Mirpur",
+          "Sylhet International Cricket Stadium"
+        ],
+        "why": "England can't reach the top two in this season. India's chance doesn't move.",
+        "alternatives": [
+          {
+            "homeWins": 0,
+            "awayWins": 0,
+            "draws": 2,
+            "label": "Series drawn 0-0 (2 drawn)",
+            "probability": 0.0216,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 1,
+            "draws": 1,
+            "label": "England win 1-0 (1 drawn)",
+            "probability": 0.1841,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 2,
+            "draws": 0,
+            "label": "England win 2-0",
+            "probability": 0.3912,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 0,
+            "draws": 1,
+            "label": "Bangladesh win 1-0 (1 drawn)",
+            "probability": 0.0669,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 1,
+            "draws": 0,
+            "label": "Series drawn 1-1",
+            "probability": 0.2845,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 2,
+            "awayWins": 0,
+            "draws": 0,
+            "label": "Bangladesh win 2-0",
+            "probability": 0.0517,
+            "india": 0.7516
+          }
+        ],
+        "contrast": null
+      },
+      {
+        "series": 26,
+        "label": "Sri Lanka v South Africa",
+        "home": "SL",
+        "away": "SA",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "Series drawn 1-1",
+        "fullSeries": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "result": "Series drawn 1-1",
+        "india": 0.7516,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 71.43,
+            "points": 120,
+            "played": 14
+          },
+          {
+            "code": "IND",
+            "pct": 57.41,
+            "points": 124,
+            "played": 18
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06,
+            "points": 148,
+            "played": 22
+          },
+          {
+            "code": "NZ",
+            "pct": 52.38,
+            "points": 88,
+            "played": 14
+          }
+        ],
+        "minor": false,
+        "pointsGained": {
+          "SL": 12,
+          "SA": 12
+        },
+        "dates": [
+          "2027-03-03",
+          "2027-03-11"
+        ],
+        "datesConfirmed": true,
+        "venues": [
+          "Galle International Stadium",
+          "Pallekele International Cricket Stadium, Kandy"
+        ],
+        "why": "South Africa drop a Test, but they are already sure of a top-two place. India's chance doesn't move.",
+        "alternatives": [
+          {
+            "homeWins": 0,
+            "awayWins": 0,
+            "draws": 2,
+            "label": "Series drawn 0-0 (2 drawn)",
+            "probability": 0.0265,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 1,
+            "draws": 1,
+            "label": "South Africa win 1-0 (1 drawn)",
+            "probability": 0.1799,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 2,
+            "draws": 0,
+            "label": "South Africa win 2-0",
+            "probability": 0.3059,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 0,
+            "draws": 1,
+            "label": "Sri Lanka win 1-0 (1 drawn)",
+            "probability": 0.0925,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 1,
+            "draws": 0,
+            "label": "Series drawn 1-1",
+            "probability": 0.3144,
+            "india": 0.7516
+          },
+          {
+            "homeWins": 2,
+            "awayWins": 0,
+            "draws": 0,
+            "label": "Sri Lanka win 2-0",
+            "probability": 0.0808,
+            "india": 0.7516
+          }
+        ],
+        "contrast": null
+      },
+      {
+        "series": 27,
+        "label": "Pakistan v New Zealand",
+        "home": "PAK",
+        "away": "NZ",
+        "remainingTests": 2,
+        "testsInSeries": 2,
+        "remainingResult": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "scoreBefore": null,
+        "seriesResult": "Series drawn 1-1",
+        "fullSeries": {
+          "homeWins": 1,
+          "awayWins": 1,
+          "draws": 0
+        },
+        "result": "Series drawn 1-1",
+        "india": 1.0,
+        "table": [
+          {
+            "code": "SA",
+            "pct": 71.43,
+            "points": 120,
+            "played": 14
+          },
+          {
+            "code": "IND",
+            "pct": 57.41,
+            "points": 124,
+            "played": 18
+          },
+          {
+            "code": "AUS",
+            "pct": 56.06,
+            "points": 148,
+            "played": 22
+          },
+          {
+            "code": "NZ",
+            "pct": 52.08,
+            "points": 100,
+            "played": 16
+          }
+        ],
+        "minor": false,
+        "pointsGained": {
+          "PAK": 12,
+          "NZ": 12
+        },
+        "dates": [
+          "2027-03-01",
+          "2027-03-02"
+        ],
+        "datesConfirmed": false,
+        "venues": [
+          "TBC",
+          "TBC"
+        ],
+        "why": "India needed New Zealand to drop just one Test. They do, and finish below India.",
+        "alternatives": [
+          {
+            "homeWins": 0,
+            "awayWins": 0,
+            "draws": 2,
+            "label": "Series drawn 0-0 (2 drawn)",
+            "probability": 0.0291,
+            "india": 1.0
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 1,
+            "draws": 1,
+            "label": "New Zealand win 1-0 (1 drawn)",
+            "probability": 0.1701,
+            "india": 1.0
+          },
+          {
+            "homeWins": 0,
+            "awayWins": 2,
+            "draws": 0,
+            "label": "New Zealand win 2-0",
+            "probability": 0.2484,
+            "india": 0.0
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 0,
+            "draws": 1,
+            "label": "Pakistan win 1-0 (1 drawn)",
+            "probability": 0.113,
+            "india": 1.0
+          },
+          {
+            "homeWins": 1,
+            "awayWins": 1,
+            "draws": 0,
+            "label": "Series drawn 1-1",
+            "probability": 0.3299,
+            "india": 1.0
+          },
+          {
+            "homeWins": 2,
+            "awayWins": 0,
+            "draws": 0,
+            "label": "Pakistan win 2-0",
+            "probability": 0.1095,
+            "india": 1.0
+          }
+        ],
+        "contrast": {
+          "homeWins": 0,
+          "awayWins": 2,
+          "draws": 0,
+          "label": "New Zealand win 2-0",
+          "probability": 0.2484,
+          "india": 0.0
+        }
+      }
     ]
   },
   "surprise": {

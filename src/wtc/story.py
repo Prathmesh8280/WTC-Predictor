@@ -39,6 +39,24 @@ ROWS = [  # India v Australia results shown in the video
 # qualify after beating Australia 4-1 (India's single most likely qualifying route).
 EXAMPLE_PATH = (4, 0, 1)
 STEP_ORDER = [21, 22, 24, 23, 25, 27, 26]  # series in calendar order
+# Journey video: the same season in fixture order. Sri Lanka v South Africa (3 & 11 Mar)
+# comes before Pakistan v New Zealand, whose March dates are not yet announced.
+JOURNEY_ORDER = [21, 22, 24, 23, 25, 26, 27]
+JOURNEY_WHY = {  # one line per step; facts checked in tests/test_story.py
+    21: "New Zealand, India's main rival, lose twice. Australia rise, but India play them next.",
+    22: "South Africa pull clear at the top. India are now chasing second place.",
+    24: "India jump from fourth to second. The one defeat gives Australia 12 points, but they stay below India.",
+    23: "Sri Lanka take a Test off New Zealand. India's chance climbs again.",
+    25: "England can't reach the top two in this season. India's chance doesn't move.",
+    26: "South Africa drop a Test, but they are already sure of a top-two place. India's chance doesn't move.",
+    27: "India needed New Zealand to drop just one Test. They do, and finish below India.",
+}
+# Watch-list wording where the preferred result depends on India's own series (checked
+# against bestByIndiaPath in tests/test_story.py).
+WATCH_NOTE = {
+    21: "Only while India are winning. If India win just three and lose to Australia, "
+        "India no longer want Australia winning here.",
+}
 SERIES_NAME = {21: "Australia v New Zealand", 22: "South Africa v England",
                23: "New Zealand v Sri Lanka", 24: "India v Australia",
                25: "Bangladesh v England", 26: "Sri Lanka v South Africa",
@@ -185,6 +203,8 @@ def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
             "best": best, "worst": worst,
             "seriesExpectedMovePP": s["expectedAbsChangePP"], "seriesSwingPP": s["maxSwingPP"],
             "why": WHY[no],
+            "watchNote": WATCH_NOTE.get(no),
+            "bestByIndiaPath": {k: v["best"] for k, v in s.get("byIndiaPath", {}).items()},
         })
 
     # ---- example season, series by series ----------------------------------------------
@@ -192,47 +212,86 @@ def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
     so_far = _completed_by_series(ds)
     row = int(np.argmax(np.where((an.key == j) & q, w, -1)))
     agg = {d["series"]: d for d in tb.describe(row)}
-    fixed: dict[str, Outcome] = {}
-    played = {t: 0 for t in TEAMS}
-    pts = {t: 0 for t in TEAMS}
     from .standings import compute_records
     base = compute_records(ds.series, ds.matches)
-    for t in TEAMS:
-        played[t], pts[t] = base[t].played, base[t].net_points
 
-    def table():
-        rows = [{"code": t, "pct": float(to_percent_2dp(__import__("fractions").Fraction(pts[t], 12 * played[t])))}
-                for t in ("SA", "NZ", "AUS", "IND")]
-        return sorted(rows, key=lambda x: -x["pct"])
+    def settle(order, detail=False):
+        """Fix the example season's results series by series, in `order`, recording after
+        each series the live table and India's exact conditional chance (season table)."""
+        fixed: dict[str, Outcome] = {}
+        played = {t: base[t].played for t in TEAMS}
+        pts = {t: base[t].net_points for t in TEAMS}
 
-    steps = [{"series": None, "label": "Today", "india": _r(an.p0), "table": table()}]
-    for no in STEP_ORDER:
-        a = agg[no]
-        ms = sorted((m for m in ds.fixtures if m.series_no == no), key=lambda m: m.test_no)
-        seq = [Outcome.HOME_WIN] * a["homeWins"] + [Outcome.AWAY_WIN] * a["awayWins"] + [Outcome.DRAW] * a["draws"]
-        for m, o in zip(ms, seq):
-            fixed[m.match_id] = o
-        hw, aw, dr = a["homeWins"], a["awayWins"], a["draws"]
-        pts[a["home"]] += 12 * hw + 4 * dr
-        pts[a["away"]] += 12 * aw + 4 * dr
-        played[a["home"]] += len(ms)
-        played[a["away"]] += len(ms)
-        p = float(tb.weights(probs, fixed)[q].sum())
-        # hw/aw/dr are the results of the REMAINING Tests only; completed Tests of the
-        # same series stay fixed and are added to get the full-series scoreline.
-        done = so_far[no]
-        full = (done[0] + hw, done[1] + aw, done[2] + dr)
-        underway = sum(done) > 0
-        series_txt = _series_result(a["home"], a["away"], *full)
-        steps.append({"series": no, "label": SERIES_NAME[no], "home": a["home"], "away": a["away"],
-                      "remainingTests": len(ms), "testsInSeries": len(ms) + sum(done),
-                      "remainingResult": {"homeWins": hw, "awayWins": aw, "draws": dr},
-                      "scoreBefore": _lead(a["home"], a["away"], *done) if underway else None,
-                      "seriesResult": series_txt,
-                      "fullSeries": {"homeWins": full[0], "awayWins": full[1], "draws": full[2]},
-                      "result": _remaining_result(a["home"], a["away"], hw, aw, dr) if underway else series_txt,
-                      "india": _r(p), "table": table(),
-                      "minor": no == 25})
+        def table():
+            rows = [{"code": t, "pct": float(to_percent_2dp(__import__("fractions").Fraction(pts[t], 12 * played[t])))}
+                    for t in ("SA", "NZ", "AUS", "IND")]
+            rows = sorted(rows, key=lambda x: -x["pct"])
+            if detail:
+                for r in rows:
+                    r.update(points=pts[r["code"]], played=played[r["code"]])
+            return rows
+
+        steps = [{"series": None, "label": "Today", "india": _r(an.p0), "table": table()}]
+        for no in order:
+            a = agg[no]
+            ms = sorted((m for m in ds.fixtures if m.series_no == no), key=lambda m: m.test_no)
+            alts = []
+            if detail and len(ms) == 2:
+                # India's exact chance for every possible result of this series, given the journey so far
+                lvl = list(tb.series_nos).index(no)
+                opts = tb.options[lvl]
+                lw = tb.level_weights(probs, fixed)[lvl]
+                for i, (h, aw_, d) in enumerate(opts):
+                    oh = np.zeros(len(opts))
+                    oh[i] = 1.0
+                    alts.append({"homeWins": int(h), "awayWins": int(aw_), "draws": int(d),
+                                 "label": _remaining_result(a["home"], a["away"], h, aw_, d) if sum(so_far[no])
+                                 else _series_result(a["home"], a["away"], h, aw_, d),
+                                 "probability": _r(lw[i]),
+                                 "india": _r(tb.weights(probs, fixed, {lvl: oh})[q].sum())})
+            seq = [Outcome.HOME_WIN] * a["homeWins"] + [Outcome.AWAY_WIN] * a["awayWins"] + [Outcome.DRAW] * a["draws"]
+            for m, o in zip(ms, seq):
+                assert not m.is_played  # completed results are never overwritten
+                fixed[m.match_id] = o
+            hw, aw, dr = a["homeWins"], a["awayWins"], a["draws"]
+            gain = {a["home"]: 12 * hw + 4 * dr, a["away"]: 12 * aw + 4 * dr}
+            for t, g in gain.items():
+                pts[t] += g
+                played[t] += len(ms)
+            p = float(tb.weights(probs, fixed)[q].sum())
+            # hw/aw/dr are the results of the REMAINING Tests only; completed Tests of the
+            # same series stay fixed and are added to get the full-series scoreline.
+            done = so_far[no]
+            full = (done[0] + hw, done[1] + aw, done[2] + dr)
+            underway = sum(done) > 0
+            series_txt = _series_result(a["home"], a["away"], *full)
+            st = {"series": no, "label": SERIES_NAME[no], "home": a["home"], "away": a["away"],
+                  "remainingTests": len(ms), "testsInSeries": len(ms) + sum(done),
+                  "remainingResult": {"homeWins": hw, "awayWins": aw, "draws": dr},
+                  "scoreBefore": _lead(a["home"], a["away"], *done) if underway else None,
+                  "seriesResult": series_txt,
+                  "fullSeries": {"homeWins": full[0], "awayWins": full[1], "draws": full[2]},
+                  "result": _remaining_result(a["home"], a["away"], hw, aw, dr) if underway else series_txt,
+                  "india": _r(p), "table": table(),
+                  "minor": no == 25}
+            if detail:
+                st.update(pointsGained=gain, dates=[m.start.isoformat() for m in ms],
+                          datesConfirmed=all(m.end is not None for m in ms),
+                          venues=[m.venue for m in ms], why=JOURNEY_WHY[no], alternatives=alts)
+                # the "had it gone the other way" line: the worst alternative after a result that
+                # helped India, the best after one that hurt; none if no result could move India
+                prev = steps[-1]["india"]
+                if alts and len({x["india"] for x in alts}) > 1:
+                    pick = min if p >= prev else max
+                    st["contrast"] = pick(alts, key=lambda x: x["india"])
+                else:
+                    st["contrast"] = None
+            steps.append(st)
+        assert steps[-1]["india"] == 1.0
+        return steps
+
+    steps = settle(STEP_ORDER)
+    journey = settle(JOURNEY_ORDER, detail=True)
     final_top = [t for t in TEAMS if tb.top[row] & tb.bit(t)]
 
     # ---- the surprise: same PCT, very different chance -----------------------------------
@@ -270,6 +329,9 @@ def build(ds, hist_path: Path, phase3_path: Path, repo_url: str) -> dict:
         "fixtures": fixtures,
         "example": {"indiaResult": "4W 1L", "probabilityOfThisExactSeason": _r(w[row], 6),
                     "steps": steps, "finalTopTwo": final_top},
+        # The same example season in fixture order, for the journey-led video (v3).
+        "journey": {"indiaResult": "4W 1L", "probabilityOfThisExactSeason": _r(w[row], 6),
+                    "order": JOURNEY_ORDER, "finalTopTwo": final_top, "steps": journey},
         "surprise": surprise,
         "method": {
             "historicalTests": 641, "since": 2010, "outcomes": tb.n, "matchCombinations": 3 ** len(an.fixtures),

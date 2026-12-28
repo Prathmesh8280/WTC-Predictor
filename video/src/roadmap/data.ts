@@ -23,18 +23,33 @@ export interface Roadmap {
     playedSoFar: {homeWins: number; awayWins: number; draws: number}; scoreSoFar: string | null;
     dates: string[]; datesConfirmed: boolean;
     support: Code | 'draw' | null; indiaIf: Res; outcomeProbability: Res; best: keyof Res; worst: keyof Res;
-    seriesExpectedMovePP: number; seriesSwingPP: number; why: string}[];
+    seriesExpectedMovePP: number; seriesSwingPP: number; why: string; watchNote: string | null; venues: string[]}[];
   example: {indiaResult: string; probabilityOfThisExactSeason: number; finalTopTwo: Code[];
     // result = remaining-Test results when the series is under way (scoreBefore set), else the full series;
     // seriesResult is always the full-series scoreline including Tests already played
     steps: {series: number | null; label: string; home?: Code; away?: Code; result?: string; scoreBefore?: string | null;
       seriesResult?: string; remainingTests?: number; testsInSeries?: number; india: number; minor?: boolean;
       table: {code: Code; pct: number}[]}[]};
+  // the same example season in fixture order, with per-step detail (journey video)
+  journey: {indiaResult: string; probabilityOfThisExactSeason: number; order: number[]; finalTopTwo: Code[]; steps: JStep[]};
   surprise: {pct: number; threeWinsTwoLosses: {qualify: number; ausAbove: number}; twoWinsThreeDraws: {qualify: number; ausAbove: number}};
   method: {historicalTests: number; since: number; outcomes: number; matchCombinations: number; monteCarloSeasons: number;
     logLoss: Record<'base_rates' | 'strength_only' | 'elo' | 'selected', number>;
     range: {low: number; high: number; bootP5: number; bootP95: number}};
 }
+
+type Agg = {homeWins: number; awayWins: number; draws: number};
+/** One possible result of a series' remaining Tests, with India's exact chance if it happens. */
+export type Alt = Agg & {label: string; probability: number; india: number};
+export type JStep = {
+  series: number | null; label: string; home?: Code; away?: Code;
+  result?: string; scoreBefore?: string | null; seriesResult?: string;
+  remainingTests?: number; testsInSeries?: number; remainingResult?: Agg; fullSeries?: Agg;
+  india: number; minor?: boolean; pointsGained?: Partial<Record<Code, number>>;
+  dates?: string[]; datesConfirmed?: boolean; venues?: string[]; why?: string;
+  alternatives?: Alt[]; contrast?: Alt | null;
+  table: {code: Code; pct: number; points: number; played: number}[];
+};
 
 export const data = raw as unknown as Roadmap;
 

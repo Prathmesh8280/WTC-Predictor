@@ -5,7 +5,8 @@
   "description": "Remotion video template for WTC 2025-27 qualification simulation",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render src/index.ts RoadToFinal out/india-road-to-wtc-final.mp4 --codec=h264",
+    "render": "remotion render src/index.ts RoadToFinalJourney out/india-road-to-wtc-final-journey.mp4 --codec=h264",
+    "render:slides": "remotion render src/index.ts RoadToFinal out/india-road-to-wtc-final.mp4 --codec=h264",
     "render:v1": "remotion render src/index.ts WTCQualification out/wtc-qualification.mp4 --codec=h264",
     "render:test": "remotion render src/index.ts SmokeTest out/smoke-test.mp4 --codec=h264"
   },
