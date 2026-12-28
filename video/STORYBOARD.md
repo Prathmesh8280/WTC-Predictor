@@ -5,7 +5,7 @@
 **Data:** `data/roadmap.json` (`journey`, `indiaResults`, `fixtures`, `method`). It is written by `python -m wtc story`; never edit it by hand.
 
 The previous slide-based cut (`RoadToFinal`, 90 s) is unchanged: see [STORYBOARD_SLIDES.md](STORYBOARD_SLIDES.md) and `npm run render:slides`.
-The first render of this journey cut, before the Phase 5 opening and closing refinements, is kept for comparison as `out/india-road-to-wtc-final-journey-v1.mp4`.
+The first render of this journey cut, before the Phase 5 opening and closing refinements, is kept for comparison as `out/india-road-to-wtc-final-journey-v1.mp4`. The Phase 5 render with the illustrated stadium close is kept as `out/india-road-to-wtc-final-journey-v2.mp4`.
 
 ## Idea
 One continuous sporting story. The viewer follows one illustrative qualifying season, series by series, in fixture order. Two anchors never leave the screen during the journey:
@@ -30,7 +30,7 @@ The supporting analysis appears at the moment it matters, instead of on separate
 | 51.5-57.5 | Finale | India v South Africa in the final. "Australia finish just 1.35 percentage points behind India." Disclaimer box: one illustrative season, about a 1 in 9,000 chance. Then "So which matches should you watch? →" | Final table 71.43 / 57.41 / 56.06 / 52.08 |
 | 57.5-73.5 | **Watch list** (2 pages × 8 s) | Six fixtures, most important first: teams, dates, **score so far** where under way, CHEER FOR, India's chance if one Test goes each way. Australia v New Zealand carries the condition: "Only while India are winning…". Bangladesh v England is noted as irrelevant. | Per-Test chances from Phase 3 |
 | 73.5-82 | How I built it | Five steps: historical data → match model → every remaining fixture (129 million combinations, exact) → conditional analysis → honest limits. Panel: simulation noise ±0.1 v model uncertainty ±4 points. | 641 Tests; log-loss 0.925 / 0.995 / 0.941; 3-18% |
-| 82-88 | Close | "India's road to the WTC final isn't just about winning their own Tests. It's about what happens across the cricketing world." Calendar mark: "A few key series results through March could decide India's fate." A neutral cricket finale drawn in SVG: a stadium at dusk, floodlights switching on, and an unbranded silver globe trophy rising onto a plinth. No flags or team names. Repo and caveat at the foot. | (none) |
+| 82-88 | Close | "India's road to the WTC final isn't just about winning their own Tests. It's about what happens across the cricketing world." Then "A few key series results through March could decide India's fate." A typography-only card on the plain navy backdrop: a short saffron rule, the statement, one supporting line and lots of empty space. Each line fades up in turn. A footer below a hairline gives the repo and the forecast caveat. There are no images, icons, flags or illustrations. | (none) |
 
 ## Design notes
 - **Actual v hypothetical.** Solid white "Played" chips mark real results. Dashed saffron "What if" chips mark hypothetical ones. The header chip reads "One possible season · not a prediction" for the whole journey. The table header reads "WTC table on 26 Dec" (the real table) until the first hypothetical result lands, then "WTC table in this season".
